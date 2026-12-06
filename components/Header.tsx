@@ -40,59 +40,33 @@ const MENU_PAGES: NavMenuItem[] = [
     href: '/',
   },
   {
-    name: 'My Practice',
-    href: 'about',
-    subItems: [
-      {
-        name: 'About Mr Shivakumar Shankar',
-        description: 'Biography, ethos, and extensive surgical background',
-        href: 'about'
-      },
-      {
-        name: 'Qualifications & Fellowships',
-        description: 'UCL MSc, RNOH Stanmore & Golden Jubilee specialist training',
-        href: 'about'
-      },
-      {
-        name: 'NHS & Academic Roles',
-        description: 'Consultant at Queen\'s Hospital Romford & clinical leadership',
-        href: 'about'
-      },
-      {
-        name: 'Practice Locations',
-        description: 'Spire Hartswood & Nuffield Health Brentwood Hospitals',
-        href: '#locations'
-      },
-      {
-        name: 'Media & Social',
-        description: 'Broadcast features, news milestones, and video tutorials',
-        href: '#media'
-      }
-    ]
-  },
-  {
-    name: 'About',
+    name: 'About Mr Shankar',
     href: 'about-mr-shivakumar-shankar',
     subItems: [
       {
-        name: 'Biography & Credentials',
-        description: 'Consultant Orthopaedic Hip & Knee Surgeon at BHRUT and Brentwood',
+        name: 'Biography & Qualifications',
+        description: 'MBBS, DHA, MRCSEd, MSc (UCL), FRCSEd (Tr & Orth) & GMC 6038414',
         href: 'about-mr-shivakumar-shankar'
       },
       {
-        name: 'Qualifications & Training',
-        description: 'MBBS, DHA, MRCSEd, MSc, FRCSEd (Tr & Orth), PG Diploma Robotic Surgery',
-        href: 'about-mr-shivakumar-shankar'
+        name: 'Fellowships & Surgical Experience',
+        description: 'RNOH Stanmore, Golden Jubilee Glasgow & European fellowships',
+        href: 'about-mr-shivakumar-shankar#fellowships'
       },
       {
-        name: 'NHS & Private Practice',
-        description: 'Queen’s & King George Hospitals (BHRUT) • Spire Hartswood & Nuffield Brentwood',
+        name: 'NHS Leadership & Academic Roles',
+        description: 'BHRUT Clinical Lead, Clinical Director, peer review & QMUL teaching',
+        href: 'about-mr-shivakumar-shankar#leadership'
+      },
+      {
+        name: 'Consulting & Operating Hospitals',
+        description: 'Nuffield Health Brentwood, Spire Hartswood & BHRUT NHS hospitals',
         href: 'hospitals-locations'
       },
       {
-        name: 'Media & Social',
-        description: 'BBC coverage, Mako milestone, and professional channels',
-        href: '#media'
+        name: 'Media & Professional Profiles',
+        description: 'Broadcast features, surgical milestones & official social channels',
+        href: 'media-social'
       }
     ]
   },
@@ -187,6 +161,11 @@ const MENU_PAGES: NavMenuItem[] = [
         name: 'Patient Information Hub',
         description: 'Overview of surgical guides, rehabilitation pathways & advice',
         href: 'patient-information'
+      },
+      {
+        name: 'Patient Education Videos',
+        description: 'Consultant educational videos on hip & knee conditions and treatment',
+        href: 'patient-education-videos'
       },
       {
         name: 'Hip Replacement Recovery',
@@ -289,13 +268,15 @@ export const getCanonicalHref = (href: string) => {
   if (href === 'book') return '/book-consultation';
   if (href.startsWith('#')) return href;
   if (href === 'home' || href === '' || href === '/') return '/';
-  const clean = href.replace(/^\/+|\/+$/g, '');
-  if (clean === 'about') return '/about-mr-shivakumar-shankar';
-  if (clean === 'robotic-surgery') return '/robotic-computer-assisted-surgery';
-  if (clean === 'patient-guides') return '/patient-information';
-  if (clean === 'patient-reviews-outcomes') return '/reviews';
-  if (clean === 'contact-consultation') return '/contact';
-  return `/${clean}`;
+  const [rawPath, hash] = href.split('#');
+  const clean = rawPath.replace(/^\/+|\/+$/g, '');
+  let canonicalPath = `/${clean}`;
+  if (clean === 'about') canonicalPath = '/about-mr-shivakumar-shankar';
+  else if (clean === 'robotic-surgery') canonicalPath = '/robotic-computer-assisted-surgery';
+  else if (clean === 'patient-guides') canonicalPath = '/patient-information';
+  else if (clean === 'patient-reviews-outcomes') canonicalPath = '/reviews';
+  else if (clean === 'contact-consultation') canonicalPath = '/contact';
+  return hash ? `${canonicalPath}#${hash}` : canonicalPath;
 };
 
 const Header: React.FC<HeaderProps> = ({ onBook, onNavigate, currentPage }) => {
@@ -306,6 +287,19 @@ const Header: React.FC<HeaderProps> = ({ onBook, onNavigate, currentPage }) => {
     if (e) e.preventDefault();
     if (href === 'book') {
       onBook();
+    } else if (href.includes('#') && !href.startsWith('#')) {
+      const [baseRoute, hashFragment] = href.split('#');
+      onNavigate(baseRoute);
+      if (hashFragment) {
+        setTimeout(() => {
+          const canonicalBase = getCanonicalHref(baseRoute);
+          if (window.location.pathname === canonicalBase) {
+            window.history.replaceState({}, '', `${canonicalBase}#${hashFragment}`);
+          }
+          const el = document.getElementById(hashFragment);
+          el?.scrollIntoView({ behavior: 'smooth' });
+        }, 150);
+      }
     } else {
       onNavigate(href);
     }
@@ -424,16 +418,15 @@ const Header: React.FC<HeaderProps> = ({ onBook, onNavigate, currentPage }) => {
                 {MENU_PAGES.map((page) => {
                   const isActive = 
                     page.href === currentPage ||
-                    (page.href === 'about' && (currentPage === 'about' || currentPage === 'about-mr-shivakumar-shankar')) || 
+                    (page.href === '/' && currentPage === 'home') ||
+                    (page.href === 'about-mr-shivakumar-shankar' && (currentPage === 'about' || currentPage === 'about-mr-shivakumar-shankar' || currentPage === 'media-social')) || 
                     (page.href === 'reviews' && currentPage === 'reviews') ||
-                    (page.href === 'contact' && currentPage === 'contact') ||
-                    (page.href === 'robotic-surgery' && (currentPage === 'robotic-surgery' || currentPage === 'robotic-computer-assisted-surgery' || currentPage === 'conventional-vs-computer-assisted-vs-robotic-surgery')) ||
+                    (page.href === 'contact' && (currentPage === 'contact' || currentPage === 'book-consultation')) ||
+                    (page.href === 'robotic-computer-assisted-surgery' && (currentPage === 'robotic-surgery' || currentPage === 'robotic-computer-assisted-surgery' || currentPage === 'conventional-vs-computer-assisted-vs-robotic-surgery')) ||
                     (page.href === 'hip-replacement' && (currentPage === 'hip-replacement' || currentPage === 'robotic-hip-replacement' || currentPage === 'computer-assisted-hip-replacement' || currentPage === 'minimally-invasive-hip-replacement' || currentPage === 'revision-hip-replacement')) ||
                     (page.href === 'knee-replacement' && (currentPage === 'knee-replacement' || currentPage === 'robotic-knee-replacement' || currentPage === 'computer-assisted-knee-replacement' || currentPage === 'partial-knee-replacement' || currentPage === 'knee-arthroscopy' || currentPage === 'prp-injection')) ||
-                    (page.href === 'patient-guides' && (currentPage === 'patient-information' || currentPage === 'patient-guides' || currentPage === 'hip-replacement-recovery' || currentPage === 'knee-replacement-recovery' || currentPage === 'preparing-for-surgery' || currentPage === 'frequently-asked-questions' || currentPage === 'physio-protocols')) ||
-                    (page.href === 'hospitals-locations' && (currentPage === 'hospitals-locations' || currentPage === 'london-hip-knee-surgeon' || currentPage === 'essex-hip-knee-surgeon' || currentPage === 'spire-hartswood-hospital' || currentPage === 'nuffield-brentwood-hospital' || currentPage === 'queens-hospital-romford' || currentPage === 'king-george-hospital-goodmayes')) ||
-                    (page.href === 'home' && currentPage === 'home') ||
-                    Boolean(page.subItems && page.subItems.some(sub => sub.href === currentPage));
+                    (page.href === 'patient-information' && (currentPage === 'patient-information' || currentPage === 'patient-guides' || currentPage === 'patient-education-videos' || currentPage === 'hip-replacement-recovery' || currentPage === 'knee-replacement-recovery' || currentPage === 'preparing-for-surgery' || currentPage === 'frequently-asked-questions' || currentPage === 'physio-protocols')) ||
+                    (page.href === 'hospitals-locations' && (currentPage === 'hospitals-locations' || currentPage === 'london-hip-knee-surgeon' || currentPage === 'essex-hip-knee-surgeon' || currentPage === 'spire-hartswood-hospital' || currentPage === 'nuffield-brentwood-hospital' || currentPage === 'queens-hospital-romford' || currentPage === 'king-george-hospital-goodmayes'));
                   const hasSub = page.subItems && page.subItems.length > 0;
                   return (
                     <div 

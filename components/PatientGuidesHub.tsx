@@ -22,14 +22,17 @@ import {
 } from '../patientInfoData';
 import { PROTOCOLS, SURGEON_NAME, SURGEON_ROLE } from '../constants';
 import { Protocol } from '../types';
+import { PATIENT_EDUCATION_VIDEOS } from '../patientEducationVideosData';
+import { PatientEducationVideoLibrary } from './PatientEducationVideoLibrary';
 
-type TabType = 'all' | 'procedures' | 'complications' | 'protocols';
+type TabType = 'all' | 'videos' | 'procedures' | 'complications' | 'protocols';
 
 interface PatientGuidesHubProps {
   onOpenBooking: () => void;
+  onNavigate?: (href: string) => void;
 }
 
-export const PatientGuidesHub: React.FC<PatientGuidesHubProps> = ({ onOpenBooking }) => {
+export const PatientGuidesHub: React.FC<PatientGuidesHubProps> = ({ onOpenBooking, onNavigate }) => {
   const [activeTab, setActiveTab] = useState<TabType>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewingProcedure, setViewingProcedure] = useState<ProcedureRiskInfo | null>(null);
@@ -76,6 +79,14 @@ export const PatientGuidesHub: React.FC<PatientGuidesHubProps> = ({ onOpenBookin
   // Filter items
   const q = searchQuery.toLowerCase().trim();
 
+  const filteredVideos = PATIENT_EDUCATION_VIDEOS.filter(v =>
+    !q ||
+    v.title.toLowerCase().includes(q) ||
+    v.description.toLowerCase().includes(q) ||
+    v.category.toLowerCase().includes(q) ||
+    v.keyTopics.some(t => t.toLowerCase().includes(q))
+  );
+
   const filteredProcedures = PROCEDURE_RISK_DATA.filter(p => 
     !q || p.procedureTitle.toLowerCase().includes(q) || 
     p.shortSummary.toLowerCase().includes(q) || 
@@ -96,6 +107,7 @@ export const PatientGuidesHub: React.FC<PatientGuidesHubProps> = ({ onOpenBookin
   );
 
   const totalCount = 
+    (activeTab === 'all' || activeTab === 'videos' ? filteredVideos.length : 0) +
     (activeTab === 'all' || activeTab === 'procedures' ? filteredProcedures.length : 0) +
     (activeTab === 'all' || activeTab === 'complications' ? filteredComplications.length : 0) +
     (activeTab === 'all' || activeTab === 'protocols' ? filteredProtocols.length : 0);
@@ -160,7 +172,8 @@ export const PatientGuidesHub: React.FC<PatientGuidesHubProps> = ({ onOpenBookin
           {/* Tab Filters */}
           <div className="flex flex-wrap gap-1.5 w-full md:w-auto">
             {[
-              { id: 'all', label: `All Guides (${PROCEDURE_RISK_DATA.length + COMPLICATION_LEAFLETS.length + PROTOCOLS.length})` },
+              { id: 'all', label: `All Guides (${PATIENT_EDUCATION_VIDEOS.length + PROCEDURE_RISK_DATA.length + COMPLICATION_LEAFLETS.length + PROTOCOLS.length})` },
+              { id: 'videos', label: `Video Guides (${PATIENT_EDUCATION_VIDEOS.length})` },
               { id: 'procedures', label: `Procedures & Risks (${PROCEDURE_RISK_DATA.length})` },
               { id: 'complications', label: `Complication Leaflets (${COMPLICATION_LEAFLETS.length})` },
               { id: 'protocols', label: `Rehab Protocols (${PROTOCOLS.length})` }
@@ -199,6 +212,16 @@ export const PatientGuidesHub: React.FC<PatientGuidesHubProps> = ({ onOpenBookin
             )}
           </div>
         </div>
+
+        {/* Section 0: Patient Education Video Guides */}
+        {(activeTab === 'all' || activeTab === 'videos') && filteredVideos.length > 0 && (
+          <PatientEducationVideoLibrary
+            mode="embedded"
+            externalSearchQuery={searchQuery}
+            onNavigate={onNavigate}
+            onBook={onOpenBooking}
+          />
+        )}
 
         {/* Section 1: Procedure & Surgical Risks Guides */}
         {(activeTab === 'all' || activeTab === 'procedures') && filteredProcedures.length > 0 && (

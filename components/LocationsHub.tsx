@@ -67,7 +67,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
         return {
           badge: 'Private Practice Location • Eagle Way, Great Warley, Brentwood',
           h1: 'Mr Shivakumar Shankar at Spire Hartswood Hospital',
-          lead: 'Mr Shivakumar Shankar conducts established private orthopaedic consultations, computer-navigated total knee surgery, and comprehensive joint reconstruction at Spire Hartswood Hospital in Brentwood, Essex. Spire Hartswood provides modern laminar-flow operating suites, advanced optical computer navigation, on-site MRI/CT diagnostics, dedicated inpatient physiotherapy, and comfortable en-suite private rooms in a tranquil parkland setting in Great Warley.',
+          lead: 'Mr Shivakumar Shankar conducts established private orthopaedic consultations, conventional and computer-navigated hip and knee replacement surgery, and comprehensive joint reconstruction at Spire Hartswood Hospital in Brentwood, Essex. Spire Hartswood Hospital offers conventional and computer-navigated hip and knee replacement surgery (MAKO robotic-assisted surgery is not currently available at Spire Hartswood), supported by modern laminar-flow operating suites, advanced optical computer navigation, on-site MRI/CT diagnostics, dedicated inpatient physiotherapy, and comfortable en-suite private rooms in a tranquil parkland setting in Great Warley.',
           isPrivate: true,
           isNHS: false
         };
@@ -83,7 +83,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
         return {
           badge: 'NHS Hospital Location',
           h1: 'Queen\'s Hospital, Romford — BHRUT NHS Trust',
-          lead: 'Substantive NHS Consultant base for Mr Shivakumar Shankar at Barking, Havering and Redbridge University Hospitals NHS Trust. Regional acute trauma and joint reconstruction centre in Romford, Greater London / Essex.',
+          lead: 'Substantive NHS Consultant base for Mr Shivakumar Shankar at Barking, Havering and Redbridge University Hospitals NHS Trust. Regional acute hospital and trauma centre in Romford, Greater London / Essex (planned elective hip and knee replacements and NHS MAKO robotic-assisted surgery are carried out at King George Hospital, Goodmayes).',
           isPrivate: false,
           isNHS: true
         };
@@ -91,7 +91,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
         return {
           badge: 'NHS Hospital Location',
           h1: 'King George Hospital, Goodmayes — BHRUT NHS Trust',
-          lead: 'Elective orthopaedic surgery centre for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). Dedicated clean-air orthopaedic surgical theatres and day surgery facility in Goodmayes, Ilford.',
+          lead: 'Dedicated Elective Surgical Centre for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT), delivering planned hip and knee replacement and MAKO robotic-assisted joint replacement surgery (where Mr Shivakumar Shankar introduced the first MAKO robotic-assisted total hip replacement in 2020) in Goodmayes, Ilford.',
           isPrivate: false,
           isNHS: true
         };
@@ -120,11 +120,11 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
     },
     {
       q: "Do I need a GP referral to see Mr Shankar at Nuffield Health Brentwood Hospital?",
-      a: "If you are self-funding your treatment, a GP referral is welcomed but not mandatory—you may book an outpatient consultation directly with Mr Shankar's medical secretary or via the Nuffield Health online booking portal. If you are using private medical insurance (such as Bupa, AXA Health, Aviva, Vitality, or WPA), most insurers require a formal GP referral letter before authorizing consultation and imaging fees. Mr Shankar maintains close communication with your GP, sending clinical letters regarding your diagnosis and management plan."
+      a: "If you are self-funding your treatment, a GP referral is welcomed but not mandatory—you may book an outpatient consultation directly with Mr Shankar's medical secretary or via the Nuffield Health online booking portal. If you are using private medical insurance (such as Bupa, AXA Health, Aviva, Vitality, or WPA), most insurers require a formal GP referral letter before authorising consultation and imaging fees. Mr Shankar maintains close communication with your GP, sending clinical letters regarding your diagnosis and management plan."
     },
     {
       q: "How does the pre-operative 3D CT robotic planning pathway work at Nuffield Brentwood?",
-      a: "Following your initial consultation, if robotic joint replacement is indicated and agreed, you will undergo a specialized low-dose 3D CT scan at Nuffield Health Brentwood Hospital. The CT protocol captures precise cross-sectional anatomy of your hip, knee, and ankle joints. The imaging data is loaded into the MAKO proprietary planning software, allowing Mr Shankar to generate a patient-specific three-dimensional model of your joint, select exact implant sizing, and determine ideal component orientation and resection depths prior to entering the operating theatre."
+      a: "Following your initial consultation, if robotic joint replacement is indicated and agreed, you will undergo a specialised low-dose 3D CT scan at Nuffield Health Brentwood Hospital. The CT protocol captures precise cross-sectional anatomy of your hip, knee, and ankle joints. The imaging data is loaded into the MAKO proprietary planning software, allowing Mr Shankar to generate a patient-specific three-dimensional model of your joint, select exact implant sizing, and determine ideal component orientation and resection depths prior to entering the operating theatre."
     },
     {
       q: "What travel, public transport, and parking facilities are available at Nuffield Brentwood?",
@@ -140,19 +140,19 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
   const spireFaqs = [
     {
       q: "What procedures does Mr Shankar perform at Spire Hartswood Hospital?",
-      a: "At Spire Hartswood Hospital, Mr Shivakumar Shankar provides outpatient orthopaedic consultations, selected revision hip replacement procedures suitable for private hospital facilities (including procedures for implant loosening, wear, instability or mechanical problems following clinical appraisal), computer-navigated total knee replacement using optical infrared tracking, conventional total hip replacement, conventional total knee replacement, and unicompartmental partial knee replacement. He also performs day-case knee arthroscopy for meniscal tears and mechanical joint symptoms, as well as fluoroscopic and ultrasound-guided hip and knee joint injections for targeted pain management and diagnostic assessment."
+      a: "At Spire Hartswood Hospital, Mr Shivakumar Shankar provides outpatient orthopaedic consultations, selected revision hip replacement procedures suitable for private hospital facilities (including procedures for implant loosening, wear, instability or mechanical problems following clinical appraisal), conventional and computer-navigated total hip replacement, conventional and computer-navigated total knee replacement using optical infrared tracking, and unicompartmental partial knee replacement. He also performs day-case knee arthroscopy for meniscal tears and mechanical joint symptoms, as well as fluoroscopic and ultrasound-guided hip and knee joint injections for targeted pain management and diagnostic assessment. Spire Hartswood Hospital offers conventional and computer-navigated hip and knee replacement surgery. MAKO robotic-assisted surgery is not currently available at Spire Hartswood."
     },
     {
       q: "Is MAKO robotic surgery available at Spire Hartswood Hospital?",
-      a: "No. MAKO robotic surgery is NOT offered at Spire Hartswood Hospital. Spire Hartswood is equipped with optical computer navigation technology for total knee replacement, which utilizes intra-operative infrared tracking without pre-operative CT scans. Patients specifically seeking MAKO robotic-assisted total hip or knee replacement can be treated by Mr Shankar at Nuffield Health Brentwood Hospital, located less than three miles away on Shenfield Road in Brentwood, or within his NHS service at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT)."
+      a: "No. Spire Hartswood Hospital offers conventional and computer-navigated hip and knee replacement surgery. MAKO robotic-assisted surgery is not currently available at Spire Hartswood. Spire Hartswood is equipped with optical computer navigation technology for hip and knee replacement, which utilises intra-operative infrared tracking without pre-operative CT scans. Patients specifically seeking MAKO robotic-assisted total hip or knee replacement can be treated by Mr Shankar at Nuffield Health Brentwood Hospital, located less than three miles away on Shenfield Road in Brentwood, or within his NHS service at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT)."
     },
     {
       q: "Do I need a GP referral to book a consultation at Spire Hartswood Hospital?",
-      a: "Patients self-funding their consultation and treatment do not strictly need a GP referral and can schedule an appointment directly through the Spire Healthcare online booking portal or by contacting Mr Shankar's medical secretary. However, if you are utilizing private medical insurance (including Bupa, AXA Health, Aviva, Vitality, and WPA), your insurance provider will typically require a GP referral letter prior to issuing an authorization code for your appointment."
+      a: "Patients self-funding their consultation and treatment do not strictly need a GP referral and can schedule an appointment directly through the Spire Healthcare online booking portal or by contacting Mr Shankar's medical secretary. However, if you are utilising private medical insurance (including Bupa, AXA Health, Aviva, Vitality, and WPA), your insurance provider will typically require a GP referral letter prior to issuing an authorisation code for your appointment."
     },
     {
       q: "How does optical computer-navigated knee replacement work at Spire Hartswood?",
-      a: "Optical computer navigation utilizes infrared tracking cameras and lightweight reflective marker arrays temporarily attached to the distal femur and proximal tibia. In theatre, Mr Shankar digitises key anatomical landmarks to register your true mechanical Hip-Knee-Ankle axis on a high-resolution display. The system provides real-time millimetric measurements of cutting blocks and dynamic ligament tension through full flexion and extension. A major technical advantage is that optical navigation avoids drilling intramedullary alignment rods into the femoral marrow canal, eliminating canal pressurisation."
+      a: "Optical computer navigation utilises infrared tracking cameras and lightweight reflective marker arrays temporarily attached to the distal femur and proximal tibia. In theatre, Mr Shankar digitises key anatomical landmarks to register your true mechanical Hip-Knee-Ankle axis on a high-resolution display. The system provides real-time millimetric measurements of cutting blocks and dynamic ligament tension through full flexion and extension. A major technical advantage is that optical navigation avoids drilling intramedullary alignment rods into the femoral marrow canal, eliminating canal pressurisation."
     },
     {
       q: "What parking and travel facilities are available at Spire Hartswood Hospital?",
@@ -176,15 +176,15 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
     },
     {
       q: "How is a painful or loose previous hip replacement evaluated in Essex?",
-      a: "Mr Shankar carries out a rigorous, systematic diagnostic evaluation for patients with painful or failing hip replacements. This begins with a detailed surgical history and comprehensive clinical gait and abductor examination. Investigations include specialized weight-bearing radiographs of the pelvis and hip, blood inflammatory markers (ESR and C-reactive protein) to screen for occult infection, and high-resolution CT scanning with Metal Artefact Reduction Software (MARS) to accurately quantify bone loss and component orientation. Where infection is suspected, image-guided synovial fluid aspiration is performed under sterile conditions."
+      a: "Mr Shankar carries out a rigorous, systematic diagnostic evaluation for patients with painful or failing hip replacements. This begins with a detailed surgical history and comprehensive clinical gait and abductor examination. Investigations include specialised weight-bearing radiographs of the pelvis and hip, blood inflammatory markers (ESR and C-reactive protein) to screen for occult infection, and high-resolution CT scanning with Metal Artefact Reduction Software (MARS) to accurately quantify bone loss and component orientation. Where infection is suspected, image-guided synovial fluid aspiration is performed under sterile conditions."
     },
     {
       q: "What is the difference between robotic surgery at Nuffield Brentwood and computer navigation at Spire Hartswood?",
-      a: "Mr Shankar offers distinct technological capabilities across his Essex private hospital locations: At Nuffield Health Brentwood Hospital, he provides Stryker MAKO robotic-arm assisted total hip, total knee, and partial knee replacements utilizing patient-specific 3D CT pre-operative virtual planning and stereotactic haptic guidance. At Spire Hartswood Hospital, he provides optical computer-navigated total knee replacement using intra-operative infrared tracking without pre-operative CT scans. MAKO robotic surgery is not available at Spire Hartswood; private patients seeking robotic joint replacement consult with Mr Shankar at Nuffield Brentwood."
+      a: "Mr Shankar offers distinct technological capabilities across his Essex private hospital locations: At Nuffield Health Brentwood Hospital, he provides Stryker MAKO robotic-arm assisted total hip, total knee, and partial knee replacements utilising patient-specific 3D CT pre-operative virtual planning and stereotactic haptic guidance. At Spire Hartswood Hospital, he provides conventional and computer-navigated hip and knee replacement surgery using intra-operative infrared tracking without pre-operative CT scans. MAKO robotic-assisted surgery is not currently available at Spire Hartswood; private patients seeking robotic joint replacement consult with Mr Shankar at Nuffield Brentwood."
     },
     {
       q: "Do patients from Essex need a GP referral for a private consultation?",
-      a: "For self-funding patients paying for their own consultations or surgery packages, a GP referral is welcomed but not strictly required—appointments can be arranged directly with Mr Shankar's medical secretary or via hospital online booking portals. For patients utilizing private medical insurance (such as Bupa, AXA Health, Aviva, Vitality, or WPA), insurance providers generally require a formal GP referral letter prior to issuing pre-authorisation for outpatient appointments and diagnostic scans."
+      a: "For self-funding patients paying for their own consultations or surgery packages, a GP referral is welcomed but not strictly required—appointments can be arranged directly with Mr Shankar's medical secretary or via hospital online booking portals. For patients utilising private medical insurance (such as Bupa, AXA Health, Aviva, Vitality, or WPA), insurance providers generally require a formal GP referral letter prior to issuing pre-authorisation for outpatient appointments and diagnostic scans."
     },
     {
       q: "What are the recovery and rehabilitation expectations following revision hip surgery?",
@@ -228,7 +228,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
     },
     {
       q: "What orthopaedic services are provided at Queen's Hospital Romford?",
-      a: "Queen's Hospital on Rom Valley Way is BHRUT's acute major hospital and regional trauma centre. Orthopaedic services at Queen's include acute trauma admissions, complex multi-trauma management, fragility fracture care (including neck of femur fracture pathways), peri-prosthetic fracture reconstruction, and comprehensive orthopaedic outpatient clinics. Elective hip and knee joint replacement surgery is coordinated across BHRUT, with routine elective procedures primarily undertaken at King George Hospital's protected elective surgical hub, while acute, emergency, and inpatient trauma care is delivered at Queen's."
+      a: "Queen's Hospital on Rom Valley Way is BHRUT's acute major hospital and regional trauma centre. Orthopaedic services at Queen's include acute trauma admissions, complex multi-trauma management, fragility fracture care (including neck of femur fracture pathways), peri-prosthetic fracture reconstruction, and comprehensive orthopaedic outpatient clinics. Planned elective hip replacement, elective knee replacement, and MAKO robotic-assisted joint replacement surgery are carried out at King George Hospital's protected elective surgical hub in Goodmayes (no elective hip or knee replacement or MAKO robotic surgery is performed at Queen's Hospital), while acute, emergency, and inpatient trauma care is delivered at Queen's."
     },
     {
       q: "How is complex revision hip surgery managed within BHRUT NHS Trust?",
@@ -244,7 +244,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
     },
     {
       q: "What are the differences between NHS treatment at Queen's Hospital and private care in Brentwood?",
-      a: "NHS treatment at Queen's Hospital is fully funded by the NHS without direct patient charge, but is subject to national clinical referral pathways, clinical prioritization, and standard NHS waiting lists. In contrast, Mr Shankar's private practice at Nuffield Health Brentwood Hospital and Spire Hartswood Hospital in Brentwood, Essex, offers expedited consultation scheduling, consultant-delivered continuity where Mr Shankar personally conducts every consultation and procedure, private en-suite bedrooms, and self-pay or health insurance funding (Bupa, AXA Health, Aviva, Vitality, WPA)."
+      a: "NHS treatment at Queen's Hospital is fully funded by the NHS without direct patient charge, but is subject to national clinical referral pathways, clinical prioritisation, and standard NHS waiting lists. In contrast, Mr Shankar's private practice at Nuffield Health Brentwood Hospital and Spire Hartswood Hospital in Brentwood, Essex, offers expedited consultation scheduling, consultant-delivered continuity where Mr Shankar personally conducts every consultation and procedure, private en-suite bedrooms, and self-pay or health insurance funding (Bupa, AXA Health, Aviva, Vitality, WPA)."
     }
   ];
 
@@ -252,11 +252,11 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
   const kingGeorgeFaqs = [
     {
       q: "What is the role of King George Hospital as BHRUT's dedicated Elective Surgical Centre?",
-      a: "King George Hospital in Goodmayes, Ilford, operates as the dedicated Elective Surgical Hub for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). It features protected, ring-fenced clean-air laminar airflow orthopaedic operating theatres and dedicated elective surgical wards that are separate from acute emergency trauma admissions. This specialized elective model protects planned hip and knee joint replacement operations from winter bed pressures and acute emergency cancellations, ensuring reliable, high-volume joint reconstruction for patients across North East London and Essex."
+      a: "King George Hospital in Goodmayes, Ilford, operates as the dedicated Elective Surgical Hub for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). It features protected, ring-fenced clean-air laminar airflow orthopaedic operating theatres and dedicated elective surgical wards that are separate from acute emergency trauma admissions. This specialised elective model protects planned hip and knee joint replacement operations from winter bed pressures and acute emergency cancellations, ensuring reliable, high-volume joint reconstruction for patients across North East London and Essex."
     },
     {
       q: "What surgical procedures does Mr Shankar perform at King George Hospital?",
-      a: "Within his NHS practice at King George Hospital, Mr Shivakumar Shankar performs high-volume primary total hip replacement, total knee replacement, partial (unicompartmental) knee replacement, knee arthroscopy, and revision joint surgery across BHRUT elective pathways. His NHS elective practice benefits from established enhanced recovery arthroplasty protocols, modern multimodal analgesia, and dedicated inpatient physiotherapists who assist patients to mobilise on the day of surgery."
+      a: "Within his NHS practice at King George Hospital, Mr Shivakumar Shankar performs high-volume planned elective total hip replacement, total knee replacement, partial (unicompartmental) knee replacement, MAKO robotic-assisted joint replacement surgery (having introduced the first MAKO robotic-assisted total hip replacement at King George Hospital, Goodmayes, in 2020), knee arthroscopy, and revision joint surgery across BHRUT elective pathways. His NHS elective practice benefits from established enhanced recovery arthroplasty protocols, modern multimodal analgesia, and dedicated inpatient physiotherapists who assist patients to mobilise on the day of surgery."
     },
     {
       q: "What were the 'Bones R Us' and HULK-10 elective recovery initiatives led by Mr Shankar?",
@@ -264,7 +264,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
     },
     {
       q: "How does the clean-air elective surgical pathway at King George protect joint replacement patients?",
-      a: "All joint replacement operations at King George Hospital are carried out in modern laminar airflow ultra-clean ventilation theatres, which create a continuous curtain of sterile, HEPA-filtered positive-pressure air over the sterile field. In addition, as former Infection Control Lead for the department, Mr Shankar enforces rigorous MRSA screening, strict pre-operative skin decolonisation, prophylactic intravenous antibiotics, and specialized barrier draping, maintaining exceptionally low prosthetic joint infection rates across BHRUT elective arthroplasty."
+      a: "All joint replacement operations at King George Hospital are carried out in modern laminar airflow ultra-clean ventilation theatres, which create a continuous curtain of sterile, HEPA-filtered positive-pressure air over the sterile field. In addition, as former Infection Control Lead for the department, Mr Shankar enforces rigorous MRSA screening, strict pre-operative skin decolonisation, prophylactic intravenous antibiotics, and specialised barrier draping, maintaining exceptionally low prosthetic joint infection rates across BHRUT elective arthroplasty."
     },
     {
       q: "How can NHS patients be referred to King George Hospital for hip or knee surgery?",
@@ -497,7 +497,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                         MAKO Robotic-Assisted Total Hip Replacement
                       </h3>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        Utilises pre-operative 3D CT virtual planning to model patient-specific acetabular and femoral anatomy. Intra-operatively, the robotic arm guides reaming and cup impaction within pre-planned stereotactic boundaries, optimizing cup inclination, version, femoral offset, and leg length restoration.
+                        Utilises pre-operative 3D CT virtual planning to model patient-specific acetabular and femoral anatomy. Intra-operatively, the robotic arm guides reaming and cup impaction within pre-planned stereotactic boundaries, optimising cup inclination, version, femoral offset, and leg length restoration.
                       </p>
                       <a href="/robotic-hip-replacement" onClick={(e) => { e.preventDefault(); onNavigate('/robotic-hip-replacement'); }} className="text-xs font-bold text-[#1B4965] hover:underline inline-block pt-1">
                         Learn more about Robotic Hip Surgery &rarr;
@@ -510,7 +510,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                         MAKO Robotic-Assisted Total Knee Replacement
                       </h3>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        Combines pre-operative CT modeling with real-time kinematic soft-tissue balancing across flexion and extension arcs. Stereotactic haptic boundaries guide the oscillating bone saw, preventing bone resections outside pre-planned zones while preserving healthy collateral ligaments.
+                        Combines pre-operative CT modelling with real-time kinematic soft-tissue balancing across flexion and extension arcs. Stereotactic haptic boundaries guide the oscillating bone saw, preventing bone resections outside pre-planned zones while preserving healthy collateral ligaments.
                       </p>
                       <a href="/robotic-knee-replacement" onClick={(e) => { e.preventDefault(); onNavigate('/robotic-knee-replacement'); }} className="text-xs font-bold text-[#1B4965] hover:underline inline-block pt-1">
                         Learn more about Robotic Knee Surgery &rarr;
@@ -611,7 +611,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                       <span className="w-7 h-7 rounded-full bg-[#1B4965] text-white flex items-center justify-center font-bold shrink-0 text-xs">2</span>
                       <div>
                         <strong className="text-slate-900 block text-sm mb-1">Dedicated Low-Dose 3D CT Scan</strong>
-                        If robotic-assisted surgery is agreed, you will undergo a specialized CT scan at Nuffield Brentwood's radiology department using the proprietary Stryker MAKO scanning protocol. This captures precise three-dimensional anatomy of your hip, knee, and ankle joints.
+                        If robotic-assisted surgery is agreed, you will undergo a specialised CT scan at Nuffield Brentwood's radiology department using the proprietary Stryker MAKO scanning protocol. This captures precise three-dimensional anatomy of your hip, knee, and ankle joints.
                       </div>
                     </div>
 
@@ -644,7 +644,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     Operating Theatres, Enhanced Recovery &amp; Dedicated Physiotherapy
                   </h2>
                   <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-                    Nuffield Health Brentwood Hospital offers modern surgical infrastructure designed to maximize patient safety, comfort, and clinical outcomes:
+                    Nuffield Health Brentwood Hospital offers modern surgical infrastructure designed to maximise patient safety, comfort, and clinical outcomes:
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-700 mb-6">
@@ -654,7 +654,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     </div>
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                       <strong className="text-slate-900 block text-sm mb-1">Enhanced Recovery After Surgery (ERAS)</strong>
-                      Standardised multi-modal pain relief, tranexamic acid to minimise surgical blood loss, and early mobilization protocols supporting rapid recovery.
+                      Standardised multi-modal pain relief, tranexamic acid to minimise surgical blood loss, and early mobilisation protocols supporting rapid recovery.
                     </div>
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                       <strong className="text-slate-900 block text-sm mb-1">Dedicated Inpatient Physiotherapists</strong>
@@ -893,14 +893,14 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                   <p className="text-xs text-slate-600 leading-relaxed">Brentwood CM13 3LE. Generous free on-site parking. 5 minutes from M25 (J28/J29) and Brentwood Station.</p>
                 </div>
                 <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
-                  <div className="text-[11px] font-bold uppercase text-[#1B4965] tracking-wider mb-1">Knee Technology</div>
+                  <div className="text-[11px] font-bold uppercase text-[#1B4965] tracking-wider mb-1">Hip &amp; Knee Technology</div>
                   <div className="text-base font-black text-slate-900 mb-1">Optical Computer Navigation</div>
-                  <p className="text-xs text-slate-600 leading-relaxed">Intra-operative infrared kinematic tracking; avoids intramedullary rods; does not routinely require a separate pre-operative planning CT scan.</p>
+                  <p className="text-xs text-slate-600 leading-relaxed">Intra-operative infrared kinematic tracking for hip and knee replacement; does not routinely require a separate pre-operative planning CT scan.</p>
                 </div>
                 <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
                   <div className="text-[11px] font-bold uppercase text-amber-800 tracking-wider mb-1">Technology Note</div>
                   <div className="text-base font-black text-slate-900 mb-1">Optical Navigation Centre</div>
-                  <p className="text-xs text-slate-600 leading-relaxed">Spire offers optical navigation; MAKO robotic surgery is not available at Spire (provided at Nuffield Brentwood).</p>
+                  <p className="text-xs text-slate-600 leading-relaxed">Spire Hartswood Hospital offers conventional and computer-navigated hip and knee replacement surgery. MAKO robotic-assisted surgery is not currently available at Spire Hartswood.</p>
                 </div>
                 <div className="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
                   <div className="text-[11px] font-bold uppercase text-[#1B4965] tracking-wider mb-1">Inpatient Care</div>
@@ -971,10 +971,10 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     <div className="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
                       <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-[#1B4965]"></span>
-                        Conventional Total Hip Replacement
+                        Conventional &amp; Computer-Navigated Total Hip Replacement
                       </h3>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        Proven hip replacement replacing the arthritic femoral head and acetabulum with durable ceramic and cross-linked polyethylene components. Muscle-sparing approaches (direct anterior, Rottinger) and posterior approaches restoring natural hip mechanics.
+                        Proven conventional and computer-navigated hip replacement replacing the arthritic femoral head and acetabulum with durable ceramic and cross-linked polyethylene components. Muscle-sparing approaches (direct anterior, Rottinger) and posterior approaches restoring natural hip mechanics, cup orientation, and leg length balance.
                       </p>
                       <a href="/hip-replacement" onClick={(e) => { e.preventDefault(); onNavigate('/hip-replacement'); }} className="text-xs font-bold text-[#1B4965] hover:underline inline-block pt-1">
                         Explore Total Hip Replacement &rarr;
@@ -1068,7 +1068,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                       Important Notice Regarding MAKO Robotic Surgery:
                     </p>
                     <p className="leading-relaxed">
-                      Spire Hartswood Hospital is equipped with <strong>optical computer navigation technology</strong> for total knee replacement, but does <strong>NOT</strong> have a MAKO robotic surgical system. Computer navigation provides digital angular and gap readouts to assist the surgeon's manual instrumentation without requiring a pre-operative CT scan or robotic arm.
+                      Spire Hartswood Hospital offers <strong>conventional and computer-navigated hip and knee replacement surgery</strong>. <strong>MAKO robotic-assisted surgery is not currently available at Spire Hartswood.</strong> Computer navigation provides digital angular and gap readouts to assist the surgeon's manual instrumentation without requiring a pre-operative CT scan or robotic arm.
                     </p>
                     <p className="leading-relaxed">
                       Patients who specifically seek <strong>Stryker MAKO robotic-arm assisted hip or knee replacement</strong> are treated by Mr Shankar at <strong>Nuffield Health Brentwood Hospital</strong> on Shenfield Road (located less than 3 miles from Spire Hartswood) or within his NHS service at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT).
@@ -1080,16 +1080,16 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                       <strong className="text-slate-900 block text-sm">Spire Hartswood Hospital (Navigation &amp; Conventional)</strong>
                       <ul className="space-y-1">
                         <li>&bull; Optical infrared cameras and tracker arrays in theatre</li>
-                        <li>&bull; Live digital display of mechanical axis and gap balance</li>
+                        <li>&bull; Live digital display of mechanical axis, cup orientation, and gap balance</li>
                         <li>&bull; Avoids breaching the femoral marrow canal (no intramedullary rods)</li>
                         <li>&bull; <strong>No pre-operative CT scan radiation required</strong></li>
-                        <li>&bull; Surgeon uses precision manual cutting guides</li>
+                        <li>&bull; Conventional and computer-navigated hip and knee replacement</li>
                       </ul>
                     </div>
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                       <strong className="text-slate-900 block text-sm">Nuffield Health Brentwood Hospital (MAKO Robotics)</strong>
                       <ul className="space-y-1">
-                        <li>&bull; Pre-operative low-dose 3D CT scan and virtual modeling</li>
+                        <li>&bull; Pre-operative low-dose 3D CT scan and virtual modelling</li>
                         <li>&bull; Surgeon-guided robotic arm with active stereotactic haptic boundaries</li>
                         <li>&bull; Real-time dynamic soft-tissue gap balancing</li>
                         <li>&bull; Available for MAKO Total Hip, Total Knee &amp; Partial Knee</li>
@@ -1116,7 +1116,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-700 mb-6">
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                       <strong className="text-slate-900 block text-sm mb-1">Ultra-Clean Laminar Flow Theatres</strong>
-                      Specialised orthopaedic operating suites equipped with HEPA-filtered laminar airflow canopies, maintaining exceptionally low airborne particulate levels to minimize surgical site infection risk.
+                      Specialised orthopaedic operating suites equipped with HEPA-filtered laminar airflow canopies, maintaining exceptionally low airborne particulate levels to minimise surgical site infection risk.
                     </div>
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                       <strong className="text-slate-900 block text-sm mb-1">On-Site Diagnostic Imaging</strong>
@@ -1124,7 +1124,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     </div>
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                       <strong className="text-slate-900 block text-sm mb-1">Inpatient Physiotherapy Team</strong>
-                      Experienced orthopaedic physiotherapists assist patients with early mobilization on the day of surgery, providing tailored gait training, stair negotiation practice, and home exercise protocols.
+                      Experienced orthopaedic physiotherapists assist patients with early mobilisation on the day of surgery, providing tailored gait training, stair negotiation practice, and home exercise protocols.
                     </div>
                     <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
                       <strong className="text-slate-900 block text-sm mb-1">Private En-Suite Recovery Rooms</strong>
@@ -1159,7 +1159,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                         <li>&bull; <strong>WPA</strong>, <strong>Cigna</strong>, <strong>Healix</strong>, <strong>Police Mutual</strong></li>
                       </ul>
                       <p className="text-xs text-slate-500 italic">
-                        Please obtain an authorization code from your insurer prior to attending. A GP referral letter is generally required by insurers.
+                        Please obtain an authorisation code from your insurer prior to attending. A GP referral letter is generally required by insurers.
                       </p>
                     </div>
 
@@ -1484,13 +1484,13 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
                       <h3 className="font-bold text-slate-900 text-sm mb-1 text-emerald-700">Nuffield Health Brentwood Hospital</h3>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        Features Stryker MAKO robotic-arm assistance utilizing patient-specific 3D CT pre-operative virtual planning and stereotactic haptic guidance for total and partial knee replacement.
+                        Features Stryker MAKO robotic-arm assistance utilising patient-specific 3D CT pre-operative virtual planning and stereotactic haptic guidance for total and partial knee replacement.
                       </p>
                     </div>
                     <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
                       <h3 className="font-bold text-slate-900 text-sm mb-1 text-[#1B4965]">Spire Hartswood Hospital</h3>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        Features optical infrared computer navigation for total knee replacement, providing live intra-operative kinematic alignment without requiring pre-operative CT scans or femoral intramedullary canal violation.
+                        Offers conventional and computer-navigated hip and knee replacement surgery using optical infrared tracking, providing live intra-operative kinematic alignment without requiring pre-operative CT scans or femoral intramedullary canal violation (MAKO robotic-assisted surgery is not currently available at Spire Hartswood).
                       </p>
                     </div>
                   </div>
@@ -1554,7 +1554,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                   <div className="p-4 bg-slate-50 rounded-xl text-xs text-slate-600 space-y-1">
                     <p><strong>Practice Secretary:</strong> Remya Rexlin</p>
                     <p><strong>Mobile:</strong> 07587 765888 &bull; <strong>Landline:</strong> 02035230621</p>
-                    <p><strong>Email:</strong> medicalsecretary@shivakumarshankar.co.uk</p>
+                    <p><strong>Email:</strong> {EMAIL}</p>
                   </div>
                 </div>
               </div>
@@ -1774,7 +1774,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     Specialist Primary Hip &amp; Knee Arthroplasty
                   </h2>
                   <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-                    In addition to revision surgery, Mr Shankar provides comprehensive care for primary hip and knee arthritis, including muscle-sparing hip approaches (Rottinger and Direct Anterior), Stryker MAKO robotic-arm assisted total hip replacement, MAKO robotic-assisted knee replacement, optical computer-navigated total knee arthroplasty, and keyhole knee arthroscopy.
+                    In addition to revision surgery, Mr Shankar provides comprehensive care for primary hip and knee arthritis, including muscle-sparing hip approaches (Rottinger and Direct Anterior), Stryker MAKO robotic-arm assisted total hip replacement, MAKO robotic-assisted knee replacement, optical computer-navigated hip and knee arthroplasty, and keyhole knee arthroscopy.
                   </p>
                   <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
                     Having completed more than 3,000 joint replacement procedures throughout his career, Mr Shankar prioritises patient-specific surgical alignment, meticulous soft-tissue balancing, and enhanced recovery protocols designed to restore functional mobility safely.
@@ -1851,7 +1851,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                   <div className="p-4 bg-slate-50 rounded-xl text-xs text-slate-600 space-y-1">
                     <p><strong>Practice Secretary:</strong> Remya Rexlin</p>
                     <p><strong>Telephone:</strong> 07587 765888 / 02035230621</p>
-                    <p><strong>Email:</strong> medicalsecretary@shivakumarshankar.co.uk</p>
+                    <p><strong>Email:</strong> {EMAIL}</p>
                   </div>
                 </div>
               </div>
@@ -2003,7 +2003,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     Over his tenure at BHRUT, Mr Shankar has undertaken pivotal clinical leadership responsibilities. He has served as <strong>Clinical Director for Trauma and Orthopaedics</strong> and <strong>NHS Clinical Lead for Trauma and Orthopaedics</strong>, overseeing clinical governance, patient safety protocols, surgical training, and clinical effectiveness across the entire orthopaedic directorate. He has also fulfilled departmental lead roles as <strong>Clinical Lead for Femur Fracture Management</strong>—driving multidisciplinary pathway improvements for vulnerable elderly fracture patients—and <strong>Clinical Lead for Infection Control</strong>, implementing rigorous theatre protocols that uphold exemplary patient safety standards.
                   </p>
                   <p className="text-sm sm:text-base text-slate-700 leading-relaxed text-slate-600">
-                    Within the Trust, care is strategically coordinated across BHRUT&apos;s two main hospital sites: acute, emergency trauma, peri-prosthetic fracture management, <a href="/revision-hip-replacement" onClick={(e) => { e.preventDefault(); onNavigate('/revision-hip-replacement'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">complex NHS revision hip reconstruction</a>, and acute outpatient services operate at Queen&apos;s Hospital in Romford, while planned, routine elective <a href="/hip-replacement" onClick={(e) => { e.preventDefault(); onNavigate('/hip-replacement'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">hip replacement</a> and <a href="/knee-replacement" onClick={(e) => { e.preventDefault(); onNavigate('/knee-replacement'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">knee replacement</a> operations are primarily performed at <a href="/king-george-hospital-goodmayes" onClick={(e) => { e.preventDefault(); onNavigate('/king-george-hospital-goodmayes'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">King George Hospital&apos;s protected elective surgical centre in Goodmayes</a>. Private consultations and surgery take place separately in Brentwood at <a href="/nuffield-brentwood-hospital" onClick={(e) => { e.preventDefault(); onNavigate('/nuffield-brentwood-hospital'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Nuffield Health Brentwood Hospital</a> and <a href="/spire-hartswood-hospital" onClick={(e) => { e.preventDefault(); onNavigate('/spire-hartswood-hospital'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Spire Hartswood Hospital</a>.
+                    Within the Trust, care is strategically coordinated across BHRUT&apos;s two main hospital sites: acute, emergency trauma, peri-prosthetic fracture management, <a href="/revision-hip-replacement" onClick={(e) => { e.preventDefault(); onNavigate('/revision-hip-replacement'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">complex NHS revision hip reconstruction</a>, and outpatient assessment services operate at Queen&apos;s Hospital in Romford, while planned elective <a href="/hip-replacement" onClick={(e) => { e.preventDefault(); onNavigate('/hip-replacement'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">hip replacement</a>, <a href="/knee-replacement" onClick={(e) => { e.preventDefault(); onNavigate('/knee-replacement'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">knee replacement</a>, and MAKO robotic-assisted joint replacement operations are carried out at <a href="/king-george-hospital-goodmayes" onClick={(e) => { e.preventDefault(); onNavigate('/king-george-hospital-goodmayes'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">King George Hospital&apos;s protected elective surgical centre in Goodmayes</a> (no elective hip or knee replacement or MAKO robotic surgery is performed at Queen&apos;s Hospital). Private consultations and surgery take place separately in Brentwood at <a href="/nuffield-brentwood-hospital" onClick={(e) => { e.preventDefault(); onNavigate('/nuffield-brentwood-hospital'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Nuffield Health Brentwood Hospital</a> and <a href="/spire-hartswood-hospital" onClick={(e) => { e.preventDefault(); onNavigate('/spire-hartswood-hospital'); }} className="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Spire Hartswood Hospital</a>.
                   </p>
                 </div>
               </div>
@@ -2015,7 +2015,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     Clinical Services
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4 tracking-tight">
-                    NHS Orthopaedic Trauma, Joint Reconstruction &amp; Arthroplasty Services
+                    NHS Orthopaedic Trauma, Fracture Care &amp; Outpatient Services at Queen&apos;s Hospital
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
                     <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
@@ -2025,9 +2025,9 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                       </p>
                     </div>
                     <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
-                      <h3 className="text-base font-bold text-slate-900 mb-2">Hip &amp; Knee Joint Reconstruction</h3>
+                      <h3 className="text-base font-bold text-slate-900 mb-2">Arthroplasty Assessment &amp; BHRUT Elective Pathway</h3>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        Comprehensive investigation, non-operative management, and surgical treatment for severe hip and knee osteoarthritis, inflammatory arthritis, and secondary degenerative joint disease, coordinated through BHRUT multidisciplinary pathways.
+                        Outpatient clinical investigation and non-operative management for hip and knee arthritis at Queen&apos;s Hospital, with planned elective hip and knee replacement and MAKO robotic-assisted surgery carried out at King George Hospital&apos;s dedicated Elective Surgical Centre in Goodmayes.
                       </p>
                     </div>
                     <div className="p-5 rounded-xl bg-slate-50 border border-slate-200">
@@ -2308,10 +2308,10 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     King George Hospital — Dedicated Elective Orthopaedic Surgical Hub
                   </h2>
                   <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-                    King George Hospital in Goodmayes, Ilford, serves as the designated, protected Elective Surgical Centre for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). While acute emergency trauma admissions are concentrated at Queen&apos;s Hospital in Romford, King George Hospital operates as a specialised, high-efficiency hub dedicated to planned inpatient and day-case surgery.
+                    King George Hospital in Goodmayes, Ilford, serves as the designated, protected Elective Surgical Centre for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). While acute emergency trauma admissions are concentrated at Queen&apos;s Hospital in Romford, King George Hospital operates as a specialised, high-efficiency hub dedicated to planned elective hip and knee replacement and MAKO robotic-assisted joint replacement surgery. Mr Shivakumar Shankar introduced the first MAKO robotic-assisted total hip replacement at King George Hospital, Goodmayes, in 2020.
                   </p>
                   <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-                    A cornerstone of the King George elective model is the complete separation of planned elective beds and operating theatres from emergency medical and trauma pressures. Orthopaedic joint replacement lists are hosted in specialized ultra-clean laminar airflow theatre suites equipped with HEPA filtration, creating a sterile air curtain that substantially minimizes surgical site infection risks. Having served as <strong>Clinical Lead for Infection Control</strong> for the department, Mr Shivakumar Shankar enforces meticulous infection prevention protocols, MRSA screening, and enhanced surgical prophylaxis.
+                    A cornerstone of the King George elective model is the complete separation of planned elective beds and operating theatres from emergency medical and trauma pressures. Orthopaedic joint replacement lists are hosted in specialised ultra-clean laminar airflow theatre suites equipped with HEPA filtration, creating a sterile air curtain that substantially minimises surgical site infection risks. Having served as <strong>Clinical Lead for Infection Control</strong> for the department, Mr Shivakumar Shankar enforces meticulous infection prevention protocols, MRSA screening, and enhanced surgical prophylaxis.
                   </p>
                   <p className="text-sm sm:text-base text-slate-700 leading-relaxed text-slate-600">
                     This ring-fenced elective arrangement provides patients across North East London and Essex with outstanding procedural reliability, substantially reduced risk of elective cancellation during seasonal winter bed pressures, and dedicated orthopaedic rehabilitation wards supported by specialist physiotherapists.
@@ -2335,13 +2335,13 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     <div className="p-6 rounded-xl bg-slate-50 border border-slate-200">
                       <h3 className="text-base font-bold text-slate-900 mb-2">&lsquo;Bones R Us&rsquo; Intensive Joint Sprints</h3>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        Mr Shankar spearheaded the celebrated &lsquo;Bones R Us&rsquo; intensive surgical recovery weekends at King George Hospital. By synchronizing multidisciplinary theatre staff, consultant anaesthetists, nursing teams, and dedicated physiotherapists, Mr Shankar personally completed high-volume joint replacement lists across dedicated weekends, dramatically accelerating access for long-waiting hip and knee patients.
+                        Mr Shankar spearheaded the celebrated &lsquo;Bones R Us&rsquo; intensive surgical recovery weekends at King George Hospital. By synchronising multidisciplinary theatre staff, consultant anaesthetists, nursing teams, and dedicated physiotherapists, Mr Shankar personally completed high-volume joint replacement lists across dedicated weekends, dramatically accelerating access for long-waiting hip and knee patients.
                       </p>
                     </div>
                     <div className="p-6 rounded-xl bg-slate-50 border border-slate-200">
                       <h3 className="text-base font-bold text-slate-900 mb-2">HULK-10 Elective Arthroplasty Sprints</h3>
                       <p className="text-xs text-slate-600 leading-relaxed">
-                        Building on this clinical model, Mr Shankar co-led the &lsquo;HULK-10&rsquo; high-intensity elective arthroplasty initiative. By streamlining pre-assessment, standardizing surgical trays, and implementing modern multimodal pain protocols, surgical teams safely carried out high volumes of complex and routine joint replacements, receiving acclaim across NHS London.
+                        Building on this clinical model, Mr Shankar co-led the &lsquo;HULK-10&rsquo; high-intensity elective arthroplasty initiative. By streamlining pre-assessment, standardising surgical trays, and implementing modern multimodal pain protocols, surgical teams safely carried out high volumes of complex and routine joint replacements, receiving acclaim across NHS London.
                       </p>
                     </div>
                   </div>
@@ -2603,7 +2603,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     </div>
 
                     <p className="text-xs text-slate-600 leading-relaxed">
-                      Eagle Way, Great Warley, Brentwood, Essex CM13 3LE. State-of-the-art laminar airflow theatres, optical computer-navigated knee replacement (MAKO robotics not offered at Spire), on-site MRI/CT diagnostics, dedicated inpatient physiotherapy, and en-suite private rooms. 5 minutes from Brentwood Station (Elizabeth Line).
+                      Eagle Way, Great Warley, Brentwood, Essex CM13 3LE. State-of-the-art laminar airflow theatres, conventional and computer-navigated hip and knee replacement surgery (MAKO robotic-assisted surgery is not currently available at Spire Hartswood), on-site MRI/CT diagnostics, dedicated inpatient physiotherapy, and en-suite private rooms. 5 minutes from Brentwood Station (Elizabeth Line).
                     </p>
 
                     <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
@@ -2768,7 +2768,7 @@ export const LocationsHub: React.FC<LocationsHubProps> = ({
                     </div>
 
                     <p className="text-xs text-slate-600 leading-relaxed">
-                      Barley Lane, Goodmayes, Ilford IG3 8YB. Part of Barking, Havering and Redbridge University Hospitals NHS Trust, serving as the high-volume elective orthopaedic surgery hub with clean-air theatre suites and day-case surgery units. Mr Shankar delivers elective joint replacements across BHRUT facilities, with complex revision cases coordinated with specialist multidisciplinary perioperative resources.
+                      Barley Lane, Goodmayes, Ilford IG3 8YB. Part of Barking, Havering and Redbridge University Hospitals NHS Trust, serving as the dedicated high-volume elective orthopaedic surgery hub with clean-air theatre suites and day-case surgery units. Planned elective hip and knee replacement and MAKO robotic-assisted joint replacement surgery (where Mr Shivakumar Shankar introduced the first MAKO robotic-assisted total hip replacement in 2020) are carried out at King George Hospital, with complex revision cases coordinated with specialist multidisciplinary perioperative resources across BHRUT.
                     </p>
 
                     <div className="pt-3 border-t border-slate-100 text-xs text-slate-600">

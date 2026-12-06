@@ -229,6 +229,10 @@
       "destination": "/patient-information/index.html"
     },
     {
+      "source": "/patient-education-videos",
+      "destination": "/patient-education-videos/index.html"
+    },
+    {
       "source": "/hip-replacement-recovery",
       "destination": "/hip-replacement-recovery/index.html"
     },
@@ -287,10 +291,6 @@
     {
       "source": "/book-consultation",
       "destination": "/book-consultation/index.html"
-    },
-    {
-      "source": "/((?!about-mr-shivakumar-shankar|hip-replacement|robotic-hip-replacement|computer-assisted-hip-replacement|minimally-invasive-hip-replacement|revision-hip-replacement|knee-replacement|robotic-knee-replacement|computer-assisted-knee-replacement|partial-knee-replacement|knee-arthroscopy|prp-injection|media-social|robotic-computer-assisted-surgery|conventional-vs-computer-assisted-vs-robotic-surgery|patient-information|hip-replacement-recovery|knee-replacement-recovery|preparing-for-surgery|frequently-asked-questions|physio-protocols|hospitals-locations|london-hip-knee-surgeon|essex-hip-knee-surgeon|spire-hartswood-hospital|nuffield-brentwood-hospital|queens-hospital-romford|king-george-hospital-goodmayes|reviews|contact|book-consultation|sitemap\\.xml|robots\\.txt|f89417282cb246d892a0885e7cba8b1f\\.txt|assets/|.*\\..*).*)",
-      "destination": "/index.html"
     }
   ]
 }

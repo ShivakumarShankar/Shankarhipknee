@@ -2,6 +2,11 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { CLINICAL_PROCEDURES } from '../clinicalProceduresData.js';
+import {
+  PATIENT_EDUCATION_VIDEOS,
+  buildVideoObjectJsonLd,
+  renderStaticVideoLibraryHtml
+} from '../patientEducationVideosData.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,7 +35,7 @@ const renderHeader = (currentPath) => `
         <nav aria-label="Main Navigation" class="overflow-x-auto pb-1 md:pb-0">
           <ul class="flex items-center gap-2 sm:gap-4 text-xs font-bold uppercase tracking-wider text-slate-700 whitespace-nowrap">
             <li><a href="/" class="px-2.5 py-1.5 rounded hover:text-[#1B4965] hover:bg-slate-100 transition-colors ${currentPath === '' ? 'text-[#1B4965] font-extrabold bg-[#EAF1F6]' : ''}">Home</a></li>
-            <li><a href="/about-mr-shivakumar-shankar" class="px-2.5 py-1.5 rounded hover:text-[#1B4965] hover:bg-slate-100 transition-colors ${currentPath.includes('about') ? 'text-[#1B4965] font-extrabold bg-[#EAF1F6]' : ''}">About</a></li>
+            <li><a href="/about-mr-shivakumar-shankar" class="px-2.5 py-1.5 rounded hover:text-[#1B4965] hover:bg-slate-100 transition-colors ${currentPath.includes('about') ? 'text-[#1B4965] font-extrabold bg-[#EAF1F6]' : ''}">About Mr Shankar</a></li>
             <li><a href="/hip-replacement" class="px-2.5 py-1.5 rounded hover:text-[#1B4965] hover:bg-slate-100 transition-colors ${currentPath.includes('hip') ? 'text-[#1B4965] font-extrabold bg-[#EAF1F6]' : ''}">Hip Surgery</a></li>
             <li><a href="/knee-replacement" class="px-2.5 py-1.5 rounded hover:text-[#1B4965] hover:bg-slate-100 transition-colors ${currentPath.includes('knee') || currentPath.includes('prp') ? 'text-[#1B4965] font-extrabold bg-[#EAF1F6]' : ''}">Knee Surgery</a></li>
             <li><a href="/robotic-computer-assisted-surgery" class="px-2.5 py-1.5 rounded hover:text-[#1B4965] hover:bg-slate-100 transition-colors ${currentPath.includes('robotic') ? 'text-[#1B4965] font-extrabold bg-[#EAF1F6]' : ''}">Robotic Tech</a></li>
@@ -74,7 +79,7 @@ const renderFooter = () => `
             <li><a href="/robotic-computer-assisted-surgery" class="text-slate-600 hover:text-[#1B4965] transition-colors">Robotic &amp; Computer-Assisted</a></li>
             <li><a href="/knee-arthroscopy" class="text-slate-600 hover:text-[#1B4965] transition-colors">Knee Arthroscopy &amp; Keyhole</a></li>
             <li><a href="/patient-information" class="text-slate-600 hover:text-[#1B4965] transition-colors">Patient Information Guides</a></li>
-            <li><a href="/#media" class="text-slate-600 hover:text-[#1B4965] transition-colors">Media &amp; Social</a></li>
+            <li><a href="/media-social" class="text-slate-600 hover:text-[#1B4965] transition-colors">Media &amp; Social</a></li>
             <li><a href="/reviews" class="text-[#1B4965] font-bold hover:underline transition-colors">Patient Reviews (Doctify &amp; IWGC)</a></li>
             <li><a href="/book-consultation" class="text-[#1B4965] font-bold hover:text-[#13364B] transition-colors">Book Private Consultation</a></li>
           </ul>
@@ -440,15 +445,15 @@ const ABOUT_FAQS = [
   },
   {
     question: "What is the difference between robotic surgery at Nuffield Brentwood and computer navigation at Spire Hartswood?",
-    answer: "Mr Shankar offers distinct, advanced technologies depending on the hospital facility: At Nuffield Health Brentwood Hospital, he provides MAKO robotic-assisted total hip, total knee, and partial knee replacements utilizing pre-operative 3D CT virtual planning and haptic robotic boundary protection. At Spire Hartswood Hospital in Brentwood, he provides conventional and computer-navigated hip and knee replacements using optical infra-red tracking for real-time limb alignment. Spire Hartswood does not operate a MAKO robotic system; patients specifically seeking MAKO robotic joint replacement are seen for surgery at Nuffield Health Brentwood Hospital or within his NHS practice at BHRUT."
+    answer: "Mr Shankar offers distinct, advanced technologies depending on the hospital facility: At Nuffield Health Brentwood Hospital, he provides MAKO robotic-assisted total hip, total knee, and partial knee replacements utilising pre-operative 3D CT virtual planning and haptic robotic boundary protection. At Spire Hartswood Hospital in Brentwood, he provides conventional and computer-navigated hip and knee replacements using optical infra-red tracking for real-time limb alignment. Spire Hartswood does not operate a MAKO robotic system; patients specifically seeking MAKO robotic joint replacement are seen for surgery at Nuffield Health Brentwood Hospital or within his NHS practice at BHRUT."
   },
   {
     question: "What minimally invasive approaches does Mr Shankar use for hip replacement?",
-    answer: "Mr Shankar has completed specialist international fellowship training in muscle-sparing hip arthroplasty. He utilises the true muscle-preserving Rottinger approach (trained at CABPS Centre, Centre Hospitalier de Haguenau, France) and the direct anterior approach (trained at Rummelsberg Hospital, Germany). These approaches work through natural inter-muscular and inter-nervous planes without detaching key abductor or posterior stabilizing muscles, promoting reduced post-operative discomfort, less soft-tissue trauma, and accelerated early rehabilitation."
+    answer: "Mr Shankar has completed specialist international fellowship training in muscle-sparing hip arthroplasty. He utilises the true muscle-preserving Rottinger approach (trained at CABPS Centre, Centre Hospitalier de Haguenau, France) and the direct anterior approach (trained at Rummelsberg Hospital, Germany). These approaches work through natural inter-muscular and inter-nervous planes without detaching key abductor or posterior stabilising muscles, promoting reduced post-operative discomfort, less soft-tissue trauma, and accelerated early rehabilitation."
   },
   {
     question: "What NHS appointments and clinical leadership roles does Mr Shankar hold?",
-    answer: "Mr Shankar holds a substantive NHS Consultant appointment at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT), operating at Queen's Hospital in Romford and King George Hospital in Goodmayes. He has served as the NHS Clinical Lead and Clinical Director for Trauma and Orthopaedics, Clinical Lead for Femur Fracture Management, Clinical Audit Lead, and Lead for Infection Control within the department. He also leads high-efficiency joint replacement throughput at the trust's Elective Surgical Hub (HULK-10 initiative)."
+    answer: "Mr Shankar holds a substantive NHS Consultant appointment at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT) across Queen's Hospital in Romford (acute trauma, fracture care and outpatient clinics) and King George Hospital in Goodmayes (BHRUT's dedicated Elective Surgical Centre for planned hip and knee replacement and MAKO robotic-assisted surgery). He has served as the NHS Clinical Lead and Clinical Director for Trauma and Orthopaedics, Clinical Lead for Femur Fracture Management, Clinical Audit Lead, and Lead for Infection Control within the department. He also leads high-efficiency joint replacement throughput at the trust's Elective Surgical Hub (HULK-10 initiative)."
   },
   {
     question: "Which private hospitals does Mr Shankar consult and operate at?",
@@ -457,6 +462,10 @@ const ABOUT_FAQS = [
   {
     question: "How can I book a private consultation, and is health insurance accepted?",
     answer: "Private appointments can be booked directly online via Spire Healthcare or Nuffield Health booking portals, or by contacting Mr Shankar's private medical secretary on 07587 765888 or 020 3523 0621 (email: hip.knee_specialist@yahoo.com). Mr Shankar is fee-assured and recognised by all major UK private medical insurers including Bupa, AXA Health, Aviva, Vitality, WPA, and Cigna. Self-funding patients are also welcomed, with transparent consultation fees (£250 initial consultation, £200 follow-up)."
+  },
+  {
+    question: "Does Mr Shankar perform revision hip replacement surgery?",
+    answer: "Yes. Having completed subspecialty fellowship training in complex joint reconstruction at the Royal National Orthopaedic Hospital (RNOH), Stanmore, Mr Shankar performs revision hip replacement surgery across both private and NHS hospital settings. Selected revision hip procedures suitable for the facilities and perioperative support available at private hospitals are undertaken by Mr Shankar at Nuffield Health Brentwood Hospital and Spire Hartswood Hospital following individual clinical assessment (including procedures for implant loosening, wear, instability or other mechanical problems). Mr Shankar also undertakes complex revision hip replacement surgery and complex hip reconstruction within his NHS hospital practice at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT), where complex cases have access to specialist multidisciplinary assessment, complex reconstruction resources and dedicated perioperative support."
   }
 ];
 
@@ -552,6 +561,10 @@ const renderAboutPageContent = () => `
               <p><strong>Subspecialty Accreditation:</strong> Postgraduate Diploma in Principles of Computer-Assisted and Robotic Orthopaedic Surgery &bull; Certificate of Completion of Training (CCT Awarded October 2016).</p>
               <p><strong>General Medical Council:</strong> GMC Reference 6038414 &bull; Registered on the Specialist Register for Trauma and Orthopaedic Surgery.</p>
             </div>
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-slate-700">
+              <p class="font-bold text-slate-900 uppercase tracking-wider mb-1 text-[11px]">Regional Pioneer</p>
+              <p>Mr Shivakumar Shankar introduced the first MAKO robotic-assisted total hip replacement at King George Hospital, Goodmayes, in 2020, and introduced MAKO robotic-assisted joint replacement to his private practice at Nuffield Health Brentwood Hospital in September 2026.</p>
+            </div>
             <div class="flex flex-wrap gap-3 pt-2">
               <a href="/book-consultation" class="bg-[#E8A24C] hover:bg-[#D99136] text-white px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-wider transition-all shadow-md">
                 Book Private Consultation
@@ -598,272 +611,242 @@ const renderAboutPageContent = () => `
         </div>
       </section>
 
-      <!-- 2. CLINICAL OVERVIEW & SCOPE OF PRACTICE -->
+      <!-- 2. EXTENSIVE EXPERIENCE & SURGICAL INNOVATION -->
       <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
+        <div class="inline-flex items-center gap-2 text-[#1B4965] font-bold text-xs uppercase tracking-wider mb-3 bg-[#EAF1F6] px-3 py-1 rounded-full">
+          About Mr. Shivakumar Shankar
+        </div>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
-          Consultant Orthopaedic Hip &amp; Knee Surgeon &mdash; Clinical Overview
+          Extensive Experience &amp; Surgical Innovation
         </h2>
         <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
           <p>
-            Mr Shivakumar Shankar is an experienced Consultant Orthopaedic and Trauma Surgeon whose specialist clinical practice is dedicated exclusively to conditions of the hip and knee. Practising across London and Essex, his surgical focus encompasses primary, complex primary and revision total hip replacement, total knee replacement, partial (unicompartmental) knee replacement, keyhole knee arthroscopy, meniscal repair and biologic joint preservation therapies.
+            Mr. Shivakumar Shankar is a highly experienced Consultant Orthopaedic and Trauma Surgeon based in London and Essex, specialising in hip and knee surgery. Recognised for his commitment to surgical precision and patient-centred care, Mr Shankar has performed manual and computer-assisted joint replacement surgery for approximately 9 years in consultant and senior arthroplasty practice, completing over <strong>3,000 hip and knee replacements</strong> (<a href="/hip-replacement" class="font-bold text-[#1B4965] underline hover:text-[#0A192F]">explore hip replacement surgery</a> &bull; <a href="/knee-replacement" class="font-bold text-[#1B4965] underline hover:text-[#0A192F]">explore knee replacement surgery</a> &bull; <a href="/revision-hip-replacement" class="font-bold text-[#1B4965] underline hover:text-[#0A192F]">explore revision hip surgery</a>) and more than <strong>1,200 knee arthroscopies</strong> across his career.
           </p>
           <p>
-            Recognised for his clinical commitment to patient safety, surgical precision and tissue-preserving techniques, Mr Shankar has performed manual and computer-assisted joint replacements for approximately 9 years in consultant and senior arthroplasty practice, establishing a mature surgical foundation before more recently adopting MAKO robotic-assisted surgery. His overarching objective is restoring pain-free mobility and enabling patients to return confidently to active, independent lifestyles. Every treatment pathway is tailored specifically to the patient's personal functional goals, occupational demands and anatomical requirements.
+            His primary focus is restoring mobility, relieving pain, and helping patients return safely to active, independent lives. He provides comprehensive care across the full spectrum of lower-limb conditions, from non-surgical management and joint preservation to complex primary and revision joint replacement.
           </p>
-          <p>
-            In addition to major joint replacement surgery, Mr Shankar provides comprehensive assessment for sports knee injuries, persistent groin discomfort, patellofemoral pain and early joint degeneration. Where surgery is not immediately indicated, he champions conservative management strategies including targeted physiotherapy protocols, weight optimisation, image-guided corticosteroid or local anaesthetic injections and autologous Platelet-Rich Plasma (PRP) therapy.
-          </p>
-          <p>
-            <strong>Revision Hip Surgery — Private and NHS Scope of Practice:</strong> Mr Shankar performs revision hip replacement surgery across both private and NHS hospital settings. Selected revision hip replacement procedures suitable for the facilities and perioperative support available at private hospitals are undertaken by Mr Shankar at Nuffield Health Brentwood Hospital and Spire Hartswood Hospital following individual clinical assessment and pre-operative investigations (for implant loosening, wear, instability or other mechanical problems). Mr Shankar also undertakes complex revision hip replacement surgery and complex hip reconstruction within his NHS hospital practice at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT), where complex cases have access to specialist multidisciplinary assessment, complex reconstruction resources and dedicated perioperative support.
-          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+            <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 mb-2">
+                  Regional Surgical Innovation &amp; Robotic Experience
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                  Mr Shankar is one of the earliest surgeons in the region to adopt both computer-navigated and robotic-assisted techniques for hip and knee replacement. Mr Shivakumar Shankar introduced the first MAKO robotic-assisted total hip replacement at King George Hospital, Goodmayes, in 2020, and introduced MAKO robotic-assisted joint replacement to his private practice at Nuffield Health Brentwood Hospital in September 2026. Building upon his mature foundation in conventional and computer-navigated arthroplasty, he has personally performed over <strong>100 MAKO robotic joint replacements</strong> (an individual surgeon milestone rather than the total BHRUT trust volume).
+                </p>
+              </div>
+              <div>
+                <a href="/robotic-computer-assisted-surgery" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B4965] hover:text-[#0A192F] underline underline-offset-4">
+                  Explore Robotic &amp; Computer-Assisted Surgery &rarr;
+                </a>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-[#F8FAFC] border border-slate-200 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-slate-900 mb-2">
+                  Minimally Invasive Hip Replacement Training
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
+                  Trained at specialist European centres in Haguenau, France and Rummelsberg, Germany, Mr Shankar offers muscle-sparing hip replacement techniques including the Rottinger anterolateral approach and the Direct Anterior Approach (DAA). Working through natural muscular intervals without detaching key stabilising tendons supports early post-operative mobilisation and rehabilitation.
+                </p>
+              </div>
+              <div>
+                <a href="/minimally-invasive-hip-replacement" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1B4965] hover:text-[#0A192F] underline underline-offset-4">
+                  Explore Minimally Invasive Hip Replacement &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-[#EAF1F6]/60 border border-[#1B4965]/20 mt-4">
+            <h3 class="text-base font-bold text-slate-900 mb-2">
+              Revision Hip Replacement &mdash; Private and NHS Practice
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-4">
+              Mr Shankar undertakes suitable revision hip replacement procedures in private hospitals following individual clinical assessment and consideration of available facilities and perioperative support. Complex revision hip replacement and reconstruction requiring specialist multidisciplinary resources are undertaken within his NHS practice at BHRUT.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2 border-t border-slate-200/80 text-xs font-bold">
+              <a href="/revision-hip-replacement" class="text-[#1B4965] hover:text-[#0A192F] underline underline-offset-4">
+                Revision Hip Replacement Overview &rarr;
+              </a>
+              <a href="/king-george-hospital-goodmayes" class="text-[#1B4965] hover:text-[#0A192F] underline underline-offset-4">
+                King George Hospital, Goodmayes (NHS Elective Hub) &rarr;
+              </a>
+              <a href="/queens-hospital-romford" class="text-[#1B4965] hover:text-[#0A192F] underline underline-offset-4">
+                Queen's Hospital, Romford (NHS BHRUT) &rarr;
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
-      <!-- 3. SPECIALIST TRAINING & INTERNATIONAL FELLOWSHIPS -->
+      <!-- 3. FELLOWSHIP & SUBSPECIALIST TRAINING -->
       <section id="fellowships" class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
-          Specialist Surgical Training &amp; International Arthroplasty Fellowships
-        </h2>
-        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
-          Mr Shankar underwent rigorous higher surgical training within the prestigious London Deanery and North East Thames rotation, followed by world-renowned subspecialty clinical fellowships in joint replacement, navigation and muscle-sparing approaches:
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold text-[#1B4965] uppercase tracking-wider bg-white px-2.5 py-1 rounded border border-slate-200 inline-block mb-2">Prestige UK Arthroplasty Centre</span>
-            <h3 class="text-base font-bold text-slate-900 mb-1">Lower Limb Arthroplasty Fellowship</h3>
-            <p class="text-xs font-semibold text-slate-600 mb-2">Royal National Orthopaedic Hospital (RNOH), Stanmore &amp; St Albans</p>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              Advanced fellowship focusing on primary and complex revision hip and knee arthroplasty, severe bone loss reconstruction, custom implant planning and biomechanical limb alignment under internationally eminent joint reconstruction surgeons (<a href="/revision-hip-replacement" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">learn more about revision hip replacement</a>).
-            </p>
+        <div id="credentials">
+          <div class="inline-flex items-center gap-2 text-[#1B4965] font-bold text-xs uppercase tracking-wider mb-3 bg-[#EAF1F6] px-3 py-1 rounded-full">
+            World-Class Pedigree
           </div>
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold text-[#1B4965] uppercase tracking-wider bg-white px-2.5 py-1 rounded border border-slate-200 inline-block mb-2">Diploma in Robotics &amp; Navigation</span>
-            <h3 class="text-base font-bold text-slate-900 mb-1">Computer-Navigated &amp; Robotic Arthroplasty Fellowship</h3>
-            <p class="text-xs font-semibold text-slate-600 mb-2">Golden Jubilee National Hospital, Glasgow, UK</p>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              Subspecialist surgical training in computer-assisted optical navigation and robotic joint reconstruction, leading to the award of the Postgraduate Diploma in Principles of Computer-Assisted and Robotic Orthopaedic Surgery.
-            </p>
-          </div>
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold text-[#1B4965] uppercase tracking-wider bg-white px-2.5 py-1 rounded border border-slate-200 inline-block mb-2">European Soft-Tissue Sparing</span>
-            <h3 class="text-base font-bold text-slate-900 mb-1">Rottinger Muscle-Sparing Hip Arthroplasty Training</h3>
-            <p class="text-xs font-semibold text-slate-600 mb-2">CABPS Centre, Centre Hospitalier de Haguenau, France</p>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              Intensive international clinical immersion in the true muscle-sparing Rottinger anterolateral approach for total hip replacement, mastering precise inter-nervous and inter-muscular exposure that leaves abductor muscles intact.
-            </p>
-          </div>
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-            <span class="text-[11px] font-bold text-[#1B4965] uppercase tracking-wider bg-white px-2.5 py-1 rounded border border-slate-200 inline-block mb-2">Direct Anterior Hip Expertise</span>
-            <h3 class="text-base font-bold text-slate-900 mb-1">International Arthroplasty Travelling Fellowship</h3>
-            <p class="text-xs font-semibold text-slate-600 mb-2">Orthopaedic Department, Rummelsberg Hospital, Germany</p>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              Specialist fellowship with Professor Wagner's renowned lower limb unit in Germany, gaining extensive experience in direct anterior approach hip arthroplasty, tissue-sparing mechanics and accelerated post-operative mobilisation.
-            </p>
-          </div>
-        </div>
-        <div class="mt-6 p-4 rounded-xl bg-[#EAF1F6] border border-slate-200 text-xs text-slate-700">
-          <strong>Higher Surgical Training Rotation:</strong> Completed through the North East Thames and London Deanery, rotating through major teaching centres including the Royal National Orthopaedic Hospital (RNOH Stanmore), Great Ormond Street Hospital, and The Royal London Hospital Major Trauma Centre, culminating in the award of the Certificate of Completion of Training (CCT) in Trauma &amp; Orthopaedic Surgery in October 2016.
-        </div>
-      </section>
-
-      <!-- 4. ROBOTIC & COMPUTER-ASSISTED SURGERY EXPERIENCE -->
-      <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
-          Robotic-Assisted &amp; Computer-Navigated Joint Replacement
-        </h2>
-        <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
-          <p>
-            Mr Shankar was among the earliest surgeons in Essex and North East London to routinely integrate computer navigation and robotic technology into both NHS and private practice. Building upon his longstanding conventional and computer-navigated surgical experience, he more recently integrated MAKO robotic technology and has personally performed more than 100 MAKO robotic-assisted joint replacements. This milestone represents Mr Shankar's individual surgical series, rather than the total number performed across BHRUT NHS Trust. His technological expertise centres on substantially reducing surgical alignment variation and achieving predictable, patient-specific joint kinematics.
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
+            Fellowship &amp; Subspecialist Training
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+            Mr. Shankar completed higher surgical training in the prestigious London and North East Thames Deanery (including rotations at the Royal National Orthopaedic Hospital in Stanmore, Great Ormond Street Hospital, and the Royal London Hospital), followed by international subspecialist fellowships across the UK and Europe:
           </p>
-          <p>
-            <strong>MAKO Robotic-Assisted Surgery:</strong> Utilises pre-operative 3D CT virtual modelling to assess the patient's unique skeletal anatomy before stepping into the operating theatre. During surgery, real-time optical arrays capture intra-operative ligament tension across the complete arc of motion. Mr Shankar personally guides the robotic arm, which enforces tactile stereotactic haptic boundaries designed to guide bone preparation with high positional accuracy while helping to protect adjacent soft-tissue structures, collateral ligaments, and healthy bone stock.
-          </p>
-          <p>
-            <strong>Computer-Navigated Arthroplasty:</strong> Utilises real-time infrared tracking arrays to continuously calculate limb mechanical axis, joint line orientation and soft-tissue balance during bone preparation. This digital feedback allows micro-adjustments that respect the patient's constitutional alignment. In keeping with evidence-based practice, Mr Shankar advises patients that while robotic and computer-assisted technologies significantly enhance component orientation accuracy, surgeon experience, comprehensive clinical evaluation and dedicated post-operative physiotherapy remain fundamental to achieving outstanding long-term results.
-          </p>
-        </div>
-      </section>
-
-      <!-- 5. MINIMALLY INVASIVE HIP ARTHROPLASTY -->
-      <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
-          Minimally Invasive Hip Replacement &mdash; Muscle-Sparing Approaches
-        </h2>
-        <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
-          <p>
-            A cornerstone of Mr Shankar's hip practice is tissue preservation. Traditional posterior or lateral hip replacement approaches frequently require detaching or dividing stabilizing muscles and tendons, which must then heal post-operatively. Having trained under European pioneers in France and Germany, Mr Shankar routinely offers true muscle-sparing approaches:
-          </p>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-              <h3 class="text-base font-bold text-slate-900 mb-2">The Rottinger Approach (Anterolateral)</h3>
+              <span class="text-[11px] font-bold text-[#1B4965] uppercase tracking-wider bg-white px-2.5 py-1 rounded border border-slate-200 inline-block mb-2">Prestige UK Arthroplasty Centre</span>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Lower Limb Arthroplasty Fellowship</h3>
+              <p class="text-xs font-semibold text-slate-600 mb-2">Royal National Orthopaedic Hospital (RNOH), Stanmore &amp; St Albans</p>
               <p class="text-xs text-slate-700 leading-relaxed">
-                Accessed through a natural inter-nervous plane between the tensor fasciae latae and gluteus medius muscles. The gluteal abductors and posterior external rotators remain completely undisturbed, resulting in enhanced immediate joint stability, reduced risk of dislocation and less post-operative muscle soreness.
+                Advanced fellowship focusing on primary and complex revision hip and knee arthroplasty, severe bone loss reconstruction, custom implant planning and biomechanical limb alignment under internationally eminent joint reconstruction surgeons (<a href="/revision-hip-replacement" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">learn more about revision hip replacement</a>).
               </p>
             </div>
             <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-              <h3 class="text-base font-bold text-slate-900 mb-2">The Direct Anterior Approach (DAA)</h3>
+              <span class="text-[11px] font-bold text-[#1B4965] uppercase tracking-wider bg-white px-2.5 py-1 rounded border border-slate-200 inline-block mb-2">Diploma in Robotics &amp; Navigation</span>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Computer-Navigated &amp; Robotic Arthroplasty Fellowship</h3>
+              <p class="text-xs font-semibold text-slate-600 mb-2">Golden Jubilee National Hospital, Glasgow, UK</p>
               <p class="text-xs text-slate-700 leading-relaxed">
-                Navigates between the tensor fasciae latae and rectus femoris muscles from the front of the hip. Because no major muscles are detached from bone, patients typically experience minimal post-operative movement restrictions and can progress more quickly to unassisted walking during early rehabilitation.
+                Subspecialist surgical training in computer-assisted optical navigation and robotic joint reconstruction, leading to the award of the Postgraduate Diploma in Principles of Computer-Assisted and Robotic Orthopaedic Surgery.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-[11px] font-bold text-[#1B4965] uppercase tracking-wider bg-white px-2.5 py-1 rounded border border-slate-200 inline-block mb-2">European Soft-Tissue Sparing</span>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Rottinger Muscle-Sparing Hip Arthroplasty Training</h3>
+              <p class="text-xs font-semibold text-slate-600 mb-2">CABPS Centre, Centre Hospitalier de Haguenau, France</p>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Intensive international clinical immersion in the true muscle-sparing Rottinger anterolateral approach for total hip replacement, mastering precise inter-nervous and inter-muscular exposure that leaves abductor muscles intact.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-[11px] font-bold text-[#1B4965] uppercase tracking-wider bg-white px-2.5 py-1 rounded border border-slate-200 inline-block mb-2">Direct Anterior Hip Expertise</span>
+              <h3 class="text-base font-bold text-slate-900 mb-1">International Arthroplasty Travelling Fellowship</h3>
+              <p class="text-xs font-semibold text-slate-600 mb-2">Orthopaedic Department, Rummelsberg Hospital, Germany</p>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Specialist fellowship with Professor Wagner's renowned lower limb unit in Germany, gaining extensive experience in direct anterior approach hip arthroplasty, tissue-sparing mechanics and accelerated post-operative mobilisation.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 md:col-span-2">
+              <span class="text-[11px] font-bold text-[#1B4965] uppercase tracking-wider bg-white px-2.5 py-1 rounded border border-slate-200 inline-block mb-2">CCT Awarded 2016</span>
+              <h3 class="text-base font-bold text-slate-900 mb-1">Higher Surgical Training Rotation (London Deanery)</h3>
+              <p class="text-xs font-semibold text-slate-600 mb-2">North East Thames &amp; London Deanery / RNOH Rotation &bull; London &amp; Essex</p>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Comprehensive training through RNOH Stanmore, Great Ormond Street Hospital, The Royal London Major Trauma Centre, and regional Essex centres.
               </p>
             </div>
           </div>
-          <p>
-            These muscle-sparing techniques facilitate modern Enhanced Recovery After Surgery (ERAS) pathways, enabling patients to mobilise within hours of surgery and often achieve safe hospital discharge on day 1 or day 2 post-operatively.
-          </p>
         </div>
       </section>
 
-      <!-- 6. NHS PRACTICE & CLINICAL LEADERSHIP -->
-      <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
-          NHS Practice &amp; Departmental Clinical Leadership
-        </h2>
-        <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
-          <p>
-            Mr Shankar holds a substantive NHS Consultant appointment at <strong>Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT)</strong>, operating and consulting primarily at <strong>Queen's Hospital in Romford</strong> and <strong>King George Hospital in Goodmayes</strong>.
-          </p>
-          <p>
-            Alongside his high-volume trauma and arthroplasty operating commitments, Mr Shankar has contributed extensive clinical governance leadership to the NHS trust across multiple senior appointments:
-          </p>
-          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 pt-1">
-            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2">
-              <span class="text-[#1B4965] font-bold">&bull;</span>
-              <span><strong>Orthopaedic Clinical Lead &amp; Clinical Director:</strong> Leading clinical quality, elective recovery governance and theatre safety across Trauma and Orthopaedics.</span>
-            </li>
-            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2">
-              <span class="text-[#1B4965] font-bold">&bull;</span>
-              <span><strong>Lead for Infection Control:</strong> Developing and enforcing strict surgical theatre protocols and wound care pathways to minimise deep prosthetic joint infections.</span>
-            </li>
-            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2">
-              <span class="text-[#1B4965] font-bold">&bull;</span>
-              <span><strong>Lead for Femur Fracture Management:</strong> Championing multidisciplinary orthogeriatric protocols achieving rapid surgical repair and benchmark survival outcomes.</span>
-            </li>
-            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2">
-              <span class="text-[#1B4965] font-bold">&bull;</span>
-              <span><strong>Elective Surgical Hub Innovator:</strong> Leading high-efficiency dual-theatre joint replacement initiatives (HULK-10) to clear regional surgical backlogs safely.</span>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- 7. PRIVATE PRACTICE & HOSPITAL TECHNOLOGY MAPPING -->
-      <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
-          Private Practice &amp; Technology Availability by Hospital
-        </h2>
-        <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
-          Mr Shankar conducts private outpatient clinics and elective operating lists in Brentwood, Essex. To assist patients and referring doctors, surgical technologies are clearly mapped across hospital locations:
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-2xl bg-slate-50 border-2 border-[#1B4965]/20">
-            <div class="flex justify-between items-center mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-[#1B4965] bg-[#EAF1F6] px-2.5 py-1 rounded">Mako Robotic Centre</span>
-              <span class="text-xs text-slate-500 font-semibold">Brentwood, Essex</span>
+      <!-- 4. NHS LEADERSHIP & ACADEMIC ROLES -->
+      <section id="leadership" class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 text-[#1B4965] font-bold text-xs uppercase tracking-wider bg-[#EAF1F6] px-3 py-1 rounded-full">
+              Clinical Governance
             </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-2">Nuffield Health Brentwood Hospital</h3>
-            <p class="text-xs text-slate-600 mb-4">Shenfield Road, Brentwood, Essex CM15 8EH &bull; Tel: 01277 695 695</p>
-            <div class="space-y-2 text-xs text-slate-700">
-              <p><strong>Available Procedures:</strong> MAKO Robotic-Assisted Total Hip Replacement, MAKO Robotic-Assisted Total Knee Replacement, MAKO Robotic-Assisted Partial Knee Replacement, Conventional Arthroplasty, Muscle-Sparing Approaches.</p>
-              <p><strong>Milestone:</strong> Mr Shankar introduced MAKO robotic-assisted surgery to private practice in Brentwood at Nuffield Health on 29 September 2026.</p>
-              <p class="text-emerald-700 font-semibold">&check; Dedicated Private MAKO Robotic Joint Replacement Suite</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+              Senior NHS Leadership Roles
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Mr. Shankar is a senior NHS Consultant at <strong>Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT)</strong>, practising across <strong>Queen's Hospital in Romford</strong> (acute trauma, fracture care and outpatient clinics) and <strong>King George Hospital in Goodmayes</strong> (BHRUT's dedicated Elective Surgical Centre for planned hip and knee replacement and MAKO robotic-assisted surgery), where he has held several key leadership positions (including leading the high-efficiency HULK-10 elective surgical hub initiative):
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h3 class="text-sm font-bold text-slate-900 mb-1">Interim &amp; Acting Clinical Lead for Trauma and Orthopaedics</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Provided clinical and strategic leadership for the orthopaedic department across Queen's and King George Hospitals (BHRUT NHS Trust).</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h3 class="text-sm font-bold text-slate-900 mb-1">Clinical Director for Trauma and Orthopaedics</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Oversaw clinical governance, surgical standards, and service transformation across one of London's busiest acute NHS trusts.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h3 class="text-sm font-bold text-slate-900 mb-1">Clinical Lead for Femur Fracture Management</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Directed multidisciplinary fracture pathways, improving time-to-surgery and post-operative rehabilitation outcomes.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <h3 class="text-sm font-bold text-slate-900 mb-1">Clinical Lead for Clinical Audit &amp; Elective Orthopaedics</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Spearheaded high-intensity elective surgical recovery programmes (including the 'Bones R Us' and 'HULK-10' surgical hubs) to reduce patient waiting lists.</p>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 sm:col-span-2">
+                <h3 class="text-sm font-bold text-slate-900 mb-1">Clinical Lead for Infection Control in Trauma and Orthopaedics</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Established strict theatre protocols and enhanced surgical site infection prevention standards in joint arthroplasty.</p>
+              </div>
             </div>
           </div>
-          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
-            <div class="flex justify-between items-center mb-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-700 bg-white px-2.5 py-1 rounded border border-slate-200">Computer-Navigated Arthroplasty</span>
-              <span class="text-xs text-slate-500 font-semibold">Brentwood, Essex</span>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="inline-flex items-center gap-2 text-[#1B4965] font-bold text-xs uppercase tracking-wider bg-[#EAF1F6] px-3 py-1 rounded-full">
+              Academic Excellence
             </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-2">Spire Hartswood Hospital</h3>
-            <p class="text-xs text-slate-600 mb-4">Eagle Way, Great Warley, Brentwood, Essex CM13 3LE &bull; Tel: 01277 266 766</p>
-            <div class="space-y-2 text-xs text-slate-700">
-              <p><strong>Available Procedures:</strong> Conventional Total Hip Replacement, Computer-Navigated Total Knee Replacement, Muscle-Sparing Arthroplasty, Knee Arthroscopy, Meniscal Repair, PRP Injections.</p>
-              <p><strong>Important Technology Note:</strong> Spire Hartswood provides optical computer navigation, <em>not MAKO robotic surgery</em>. Patients seeking MAKO robotic surgery consult with Mr Shankar at Nuffield Brentwood or within his NHS service.</p>
-              <p class="text-[#1B4965] font-semibold">&check; Advanced Optical Computer Navigation &amp; Joint Preservation</p>
+            <h2 class="text-xl sm:text-2xl font-bold text-slate-900">
+              Research &amp; Academic Interests
+            </h2>
+            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 mb-1">Journal Peer Reviewer</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Serves as an invited peer reviewer for the prestigious <strong>Indian Journal of Orthopaedics</strong>, evaluating emerging global research.</p>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 mb-1">Medical Student &amp; Trainee Education</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">Actively involved in teaching medical students from <strong>Queen Mary University of London (QMUL)</strong> and training future orthopaedic registrars.</p>
+              </div>
+              <div class="pt-3 border-t border-slate-200">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-[#1B4965] mb-2">Academic Focus Areas</p>
+                <ul class="space-y-1.5 text-xs text-slate-700">
+                  <li>&bull; Minimally invasive &amp; muscle-sparing arthroplasty</li>
+                  <li>&bull; Computer-assisted and robotic joint surgery</li>
+                  <li>&bull; Enhanced Recovery After Surgery (ERAS) protocols</li>
+                  <li>&bull; Orthopaedic trauma &amp; periprosthetic fracture fixation</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 8. ACADEMIC, TEACHING & PROFESSIONAL INTERESTS -->
+      <!-- 5. PRACTICE IDENTITY & VERIFIED PLATFORMS -->
       <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
-          Academic Research, Peer Review &amp; Medical Education
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-            <h3 class="text-base font-bold text-slate-900 mb-2">Journal Peer Reviewer</h3>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              Appointed reviewer for the <strong>Indian Journal of Orthopaedics</strong>, regularly reviewing original clinical, surgical and biomechanical papers on joint replacement and trauma surgery.
+        <div class="mb-8 p-6 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#1B4965] mb-1">Practice Identity</p>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">London Essex Hip and Knee Surgeon</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <strong>London Essex Hip and Knee Surgeon</strong> is the private practice brand of <strong>Mr Shivakumar Shankar</strong>, Consultant Trauma and Orthopaedic Surgeon (GMC: 6038414), serving patients across Brentwood, Romford, Shenfield, Hornchurch, Chelmsford, Essex, and North East London.
             </p>
           </div>
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-            <h3 class="text-base font-bold text-slate-900 mb-2">Undergraduate Medical Educator</h3>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              Clinical educator for medical students from <strong>Barts and The London School of Medicine &amp; Dentistry, Queen Mary University of London (QMUL)</strong>, teaching bedside diagnostics and musculoskeletal examination.
-            </p>
-          </div>
-          <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
-            <h3 class="text-base font-bold text-slate-900 mb-2">Surgical Skills &amp; Cadaveric Faculty</h3>
-            <p class="text-xs text-slate-700 leading-relaxed">
-              Instructs on post-graduate computer-navigated arthroplasty cadaveric masterclasses, surgical registrar trauma courses and primary care GP orthopaedic diagnostic seminars.
-            </p>
+          <div class="px-4 py-3 rounded-xl bg-white border border-slate-200 text-xs font-bold text-[#1B4965] shrink-0">
+            GMC Specialist Register: 6038414
           </div>
         </div>
-      </section>
 
-      <!-- 9. FREQUENTLY ASKED QUESTIONS -->
-      <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
-          Frequently Asked Questions &mdash; About Mr Shivakumar Shankar
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-600 mb-6">
-          Authoritative answers to common patient questions regarding credentials, surgical techniques, hospital locations and consultation pathways.
-        </p>
-        <div class="space-y-4">
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">What are Mr Shankar's medical qualifications and specialist credentials?</h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shivakumar Shankar is a Consultant Orthopaedic Surgeon specialising in hip and knee surgery. He holds MBBS, DHA, MRCSEd, MSc in Trauma &amp; Orthopaedics from University College London (UCL), and FRCSEd (Tr &amp; Orth) from the Royal College of Surgeons of Edinburgh. He holds a specialist Postgraduate Diploma in Principles of Computer-Assisted and Robotic Orthopaedic Surgery and was awarded his Certificate of Completion of Training (CCT) in October 2016. He is fully registered on the GMC Specialist Register (GMC reference: 6038414).</p>
-          </div>
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">How much surgical experience does Mr Shankar have in joint replacement?</h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shankar has performed manual and computer-assisted hip and knee replacement surgery for approximately 9 years in consultant and senior arthroplasty practice, completing over 3,000 hip and knee replacements and more than 1,200 knee arthroscopies. Building upon this extensive conventional and computer-assisted foundation, Mr Shankar more recently adopted MAKO robotic-assisted surgery and has personally performed more than 100 MAKO robotic joint replacements—a milestone reflecting his individual surgical caseload rather than the total performed by BHRUT NHS Trust.</p>
-          </div>
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">What is the difference between robotic surgery at Nuffield Brentwood and computer navigation at Spire Hartswood?</h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shankar offers distinct, advanced technologies depending on the hospital facility: At Nuffield Health Brentwood Hospital, he provides MAKO robotic-assisted total hip, total knee, and partial knee replacements utilizing pre-operative 3D CT virtual planning and haptic robotic boundary protection. At Spire Hartswood Hospital in Brentwood, he provides conventional and computer-navigated hip and knee replacements using optical infra-red tracking for real-time limb alignment. Spire Hartswood does not operate a MAKO robotic system; patients specifically seeking MAKO robotic joint replacement are seen for surgery at Nuffield Health Brentwood Hospital or within his NHS practice at BHRUT.</p>
-          </div>
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">What minimally invasive approaches does Mr Shankar use for hip replacement?</h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shankar has completed specialist international fellowship training in muscle-sparing hip arthroplasty. He utilises the true muscle-preserving Rottinger approach (trained at CABPS Centre, Centre Hospitalier de Haguenau, France) and the direct anterior approach (trained at Rummelsberg Hospital, Germany). These approaches work through natural inter-muscular and inter-nervous planes without detaching key abductor or posterior stabilizing muscles, promoting reduced post-operative discomfort, less soft-tissue trauma, and accelerated early rehabilitation.</p>
-          </div>
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">What NHS appointments and clinical leadership roles does Mr Shankar hold?</h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shankar holds a substantive NHS Consultant appointment at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT), operating at Queen's Hospital in Romford and King George Hospital in Goodmayes. He has served as the NHS Clinical Lead and Clinical Director for Trauma and Orthopaedics, Clinical Lead for Femur Fracture Management, Clinical Audit Lead, and Lead for Infection Control within the department. He also leads high-efficiency joint replacement throughput at the trust's Elective Surgical Hub (HULK-10 initiative).</p>
-          </div>
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Which private hospitals does Mr Shankar consult and operate at?</h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shankar conducts private consultations and elective operating lists in Brentwood, Essex at two premier facilities: Nuffield Health Brentwood Hospital (Shenfield Road, Brentwood, CM15 8EH) and Spire Hartswood Hospital (Eagle Way, Great Warley, Brentwood, CM13 3LE). Both hospitals feature laminar-flow ultra-clean theatres, on-site MRI/CT diagnostics, dedicated inpatient physiotherapy, and private en-suite recovery rooms.</p>
-          </div>
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">How can I book a private consultation, and is health insurance accepted?</h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Private appointments can be booked directly online via Spire Healthcare or Nuffield Health booking portals, or by contacting Mr Shankar's private medical secretary on 07587 765888 or 020 3523 0621 (email: hip.knee_specialist@yahoo.com). Mr Shankar is fee-assured and recognised by all major UK private medical insurers including Bupa, AXA Health, Aviva, Vitality, WPA, and Cigna. Self-funding patients are also welcomed, with transparent consultation fees (£250 initial consultation, £200 follow-up).</p>
-          </div>
-          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Does Mr Shankar perform revision hip replacement surgery?</h3>
-            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Yes. Having completed subspecialty fellowship training in complex joint reconstruction at the Royal National Orthopaedic Hospital (RNOH), Stanmore, Mr Shankar performs revision hip replacement surgery across both private and NHS hospital settings. Selected revision hip procedures suitable for the facilities and perioperative support available at private hospitals are undertaken by Mr Shankar at Nuffield Health Brentwood Hospital and Spire Hartswood Hospital following individual clinical assessment (including procedures for implant loosening, wear, instability or other mechanical problems). Mr Shankar also undertakes complex revision hip replacement surgery and complex hip reconstruction within his NHS hospital practice at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT), where complex cases have access to specialist multidisciplinary assessment, complex reconstruction resources and dedicated perioperative support.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 10. VERIFIED ACCREDITED PROFILES & BOOKING PATHWAYS -->
-      <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">
-          Verified Professional Profiles &amp; Booking Pathways
-        </h2>
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
+          Connect &amp; Verify Mr Shankar Across Official Platforms
+        </h3>
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
-          Patients and referring general practitioners can verify Mr Shankar's medical credentials and schedule consultations across official healthcare platforms:
+          Verify credentials on the Bupa Consultant Finder or follow clinical updates and surgical innovations on LinkedIn and X:
         </p>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <a href="https://finder.bupa.co.uk/Consultant/mr-shivakumar-shankar-orthopaedic-surgery-brentwood-romford" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#1B4965] transition-colors">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#0079C8] block mb-1">Bupa Fee-Assured</span>
+            <span class="text-sm font-bold text-slate-900 block">Bupa Consultant Profile</span>
+            <span class="text-xs text-slate-600">Recognised Bupa Orthopaedic Hip &amp; Knee Specialist.</span>
+          </a>
+          <a href="https://www.linkedin.com/in/shivakumar-shankar-25758026/recent-activity/all/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#1B4965] transition-colors">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#0A66C2] block mb-1">Professional Network</span>
+            <span class="text-sm font-bold text-slate-900 block">LinkedIn Profile</span>
+            <span class="text-xs text-slate-600">Academic background, clinical leadership at BHRUT, and robotic milestones.</span>
+          </a>
+          <a href="https://x.com/ShankarHipKnee" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#1B4965] transition-colors">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-700 block mb-1">@ShankarHipKnee</span>
+            <span class="text-sm font-bold text-slate-900 block">Official X (Twitter)</span>
+            <span class="text-xs text-slate-600">Updates on MAKO robotic surgery, HULK-10 surgical hubs, and insights.</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-4 border-t border-slate-200">
           <a href="https://www.gmc-uk.org/registrants/6038414" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center hover:border-[#1B4965] transition-colors">
             <span class="text-[11px] font-bold text-slate-900 block">GMC Register</span>
             <span class="text-[10px] text-slate-500">6038414</span>
@@ -890,6 +873,131 @@ const renderAboutPageContent = () => `
           </a>
         </div>
       </section>
+
+      <!-- 6. WHY CHOOSE MR SHANKAR -->
+      <section class="bg-[#1B4965] rounded-3xl p-6 sm:p-10 text-white shadow-sm mb-12">
+        <p class="text-[#E8A24C] font-bold text-xs uppercase tracking-wider mb-2">Patient-Centred Excellence</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-white mb-6">Why Choose Mr. Shankar?</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white/10 p-5 rounded-2xl border border-white/15">
+            <h3 class="text-sm font-bold text-white mb-1.5">First Robotic Hip Surgeon in Essex &amp; NE London</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">The regional pioneer who introduced computer-assisted and robotic total hip replacement to the Essex and North East London region.</p>
+          </div>
+          <div class="bg-white/10 p-5 rounded-2xl border border-white/15">
+            <h3 class="text-sm font-bold text-white mb-1.5">High-Volume Arthroplasty &amp; NJR Verified</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">Audited National Joint Registry activity for Hip (H) and Knee (K) joint replacements with more than 3,000 replacements performed.</p>
+          </div>
+          <div class="bg-white/10 p-5 rounded-2xl border border-white/15">
+            <h3 class="text-sm font-bold text-white mb-1.5">Diploma in Robotic &amp; Computer-Assisted Surgery</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">Holds a Postgraduate Diploma in Computer and Robot-Assisted Orthopaedic Surgery with fellowship training at Golden Jubilee Hospital, Glasgow.</p>
+          </div>
+          <div class="bg-white/10 p-5 rounded-2xl border border-white/15">
+            <h3 class="text-sm font-bold text-white mb-1.5">Dual UK Fellowships (RNOH Stanmore &amp; Golden Jubilee)</h3>
+            <p class="text-xs text-slate-200 leading-relaxed">Subspecialty trained at the UK's premier orthopaedic centres in complex joint reconstruction, navigation, and revision surgery.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. FREQUENTLY ASKED QUESTIONS -->
+      <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mb-6">
+          Clear, factual answers regarding Mr Shankar's qualifications, surgical volume, hospital technology, and consultation pathways.
+        </p>
+        <div class="space-y-4">
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">What are Mr Shankar's medical qualifications and specialist credentials?</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shivakumar Shankar is a Consultant Orthopaedic Surgeon specialising in hip and knee surgery. He holds MBBS, DHA, MRCSEd, MSc in Trauma &amp; Orthopaedics from University College London (UCL), and FRCSEd (Tr &amp; Orth) from the Royal College of Surgeons of Edinburgh. He holds a specialist Postgraduate Diploma in Principles of Computer-Assisted and Robotic Orthopaedic Surgery and was awarded his Certificate of Completion of Training (CCT) in October 2016. He is fully registered on the GMC Specialist Register (GMC reference: 6038414).</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">How much surgical experience does Mr Shankar have in joint replacement?</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shankar has performed manual and computer-assisted hip and knee replacement surgery for approximately 9 years in consultant and senior arthroplasty practice, completing over 3,000 hip and knee replacements and more than 1,200 knee arthroscopies. Building upon this extensive conventional and computer-assisted foundation, Mr Shankar more recently adopted MAKO robotic-assisted surgery and has personally performed more than 100 MAKO robotic joint replacements—a milestone reflecting his individual surgical caseload rather than the total performed by BHRUT NHS Trust.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">What is the difference between robotic surgery at Nuffield Brentwood and computer navigation at Spire Hartswood?</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shankar offers distinct, advanced technologies depending on the hospital facility: At Nuffield Health Brentwood Hospital, he provides MAKO robotic-assisted total hip, total knee, and partial knee replacements utilising pre-operative 3D CT virtual planning and haptic robotic boundary protection. At Spire Hartswood Hospital in Brentwood, he provides conventional and computer-navigated hip and knee replacements using optical infra-red tracking for real-time limb alignment. Spire Hartswood does not operate a MAKO robotic system; patients specifically seeking MAKO robotic joint replacement are seen for surgery at Nuffield Health Brentwood Hospital or within his NHS practice at BHRUT.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">What minimally invasive approaches does Mr Shankar use for hip replacement?</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shankar has completed specialist international fellowship training in muscle-sparing hip arthroplasty. He utilises the true muscle-preserving Rottinger approach (trained at CABPS Centre, Centre Hospitalier de Haguenau, France) and the direct anterior approach (trained at Rummelsberg Hospital, Germany). These approaches work through natural inter-muscular and inter-nervous planes without detaching key abductor or posterior stabilising muscles, promoting reduced post-operative discomfort, less soft-tissue trauma, and accelerated early rehabilitation.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">What NHS appointments and clinical leadership roles does Mr Shankar hold?</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shankar holds a substantive NHS Consultant appointment at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT) across Queen's Hospital in Romford (acute trauma, fracture care and outpatient clinics) and King George Hospital in Goodmayes (BHRUT's dedicated Elective Surgical Centre for planned hip and knee replacement and MAKO robotic-assisted surgery). He has served as the NHS Clinical Lead and Clinical Director for Trauma and Orthopaedics, Clinical Lead for Femur Fracture Management, Clinical Audit Lead, and Lead for Infection Control within the department. He also leads high-efficiency joint replacement throughput at the trust's Elective Surgical Hub (HULK-10 initiative).</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Which private hospitals does Mr Shankar consult and operate at?</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Mr Shankar conducts private consultations and elective operating lists in Brentwood, Essex at two premier facilities: Nuffield Health Brentwood Hospital (Shenfield Road, Brentwood, CM15 8EH) and Spire Hartswood Hospital (Eagle Way, Great Warley, Brentwood, CM13 3LE). Both hospitals feature laminar-flow ultra-clean theatres, on-site MRI/CT diagnostics, dedicated inpatient physiotherapy, and private en-suite recovery rooms.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">How can I book a private consultation, and is health insurance accepted?</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Private appointments can be booked directly online via Spire Healthcare or Nuffield Health booking portals, or by contacting Mr Shankar's private medical secretary on 07587 765888 or 020 3523 0621 (email: hip.knee_specialist@yahoo.com). Mr Shankar is fee-assured and recognised by all major UK private medical insurers including Bupa, AXA Health, Aviva, Vitality, WPA, and Cigna. Self-funding patients are also welcomed, with transparent consultation fees (£250 initial consultation, £200 follow-up).</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-2">Does Mr Shankar perform revision hip replacement surgery?</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">Yes. Having completed subspecialty fellowship training in complex joint reconstruction at the Royal National Orthopaedic Hospital (RNOH), Stanmore, Mr Shankar performs revision hip replacement surgery across both private and NHS hospital settings. Selected revision hip procedures suitable for the facilities and perioperative support available at private hospitals are undertaken by Mr Shankar at Nuffield Health Brentwood Hospital and Spire Hartswood Hospital following individual clinical assessment (including procedures for implant loosening, wear, instability or other mechanical problems). Mr Shankar also undertakes complex revision hip replacement surgery and complex hip reconstruction within his NHS hospital practice at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT), where complex cases have access to specialist multidisciplinary assessment, complex reconstruction resources and dedicated perioperative support.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. WHERE MR SHANKAR PRACTISES (CONCISE GATEWAY SECTION) -->
+      <section class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-12">
+        <div class="inline-flex items-center gap-2 text-[#1B4965] font-bold text-xs uppercase tracking-wider mb-3 bg-[#EAF1F6] px-3 py-1 rounded-full">
+          Private &amp; NHS Practice Locations
+        </div>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-4">
+          Where Mr Shankar Practises
+        </h2>
+        <div class="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed mb-8">
+          <p>
+            Mr Shivakumar Shankar provides private outpatient consultations and surgery at <a href="/spire-hartswood-hospital" class="text-[#1B4965] font-semibold hover:underline">Spire Hartswood Hospital</a> and <a href="/nuffield-brentwood-hospital" class="text-[#1B4965] font-semibold hover:underline">Nuffield Health Brentwood Hospital</a> in Brentwood, Essex, and holds his substantive NHS Consultant Orthopaedic Surgeon appointment at Barking, Havering and Redbridge University Hospitals NHS Trust (<a href="/queens-hospital-romford" class="text-[#1B4965] font-semibold hover:underline">Queen's Hospital, Romford</a> and <a href="/king-george-hospital-goodmayes" class="text-[#1B4965] font-semibold hover:underline">King George Hospital, Goodmayes</a>).
+          </p>
+          <p>
+            For private patients in Brentwood, <a href="/nuffield-brentwood-hospital" class="text-[#1B4965] font-semibold hover:underline">Nuffield Health Brentwood Hospital</a> offers Stryker MAKO robotic-assisted hip, total knee and partial knee replacement alongside conventional joint surgery, while <a href="/spire-hartswood-hospital" class="text-[#1B4965] font-semibold hover:underline">Spire Hartswood Hospital</a> offers conventional and computer-navigated hip and knee replacement and keyhole knee arthroscopy (MAKO robotic surgery is not available at Spire Hartswood).
+          </p>
+          <p>
+            Selected <a href="/revision-hip-replacement" class="text-[#1B4965] font-semibold hover:underline">revision hip replacement</a> procedures suitable for private hospital facilities are undertaken at Nuffield Health Brentwood and Spire Hartswood following individual clinical assessment, while complex revision hip replacement and complex reconstruction are undertaken within Mr Shankar's NHS practice at BHRUT.
+          </p>
+          <p>
+            Private appointments are available for both insured patients (Bupa, AXA Health, Aviva, Vitality, WPA and major UK insurers) and self-funding patients (initial consultation &pound;250, follow-up &pound;200).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="/hospitals-locations" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#1B4965] transition-colors block">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#1B4965] block mb-1">Locations Hub</span>
+            <span class="text-sm font-bold text-slate-900 block">View All Hospitals &amp; Locations &rarr;</span>
+            <span class="text-xs text-slate-500">Compare hospital facilities, technology &amp; travel access</span>
+          </a>
+          <a href="/nuffield-brentwood-hospital" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#1B4965] transition-colors block">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#1B4965] block mb-1">Private &bull; Brentwood CM15 8EH</span>
+            <span class="text-sm font-bold text-slate-900 block">Nuffield Health Brentwood Hospital &rarr;</span>
+            <span class="text-xs text-slate-500">MAKO robotic-assisted &amp; conventional joint replacement</span>
+          </a>
+          <a href="/spire-hartswood-hospital" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#1B4965] transition-colors block">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#1B4965] block mb-1">Private &bull; Brentwood CM13 3LE</span>
+            <span class="text-sm font-bold text-slate-900 block">Spire Hartswood Hospital &rarr;</span>
+            <span class="text-xs text-slate-500">Computer-navigated arthroplasty &amp; knee arthroscopy</span>
+          </a>
+          <a href="/queens-hospital-romford" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#1B4965] transition-colors block">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#1B4965] block mb-1">NHS &bull; Romford RM7 0AG</span>
+            <span class="text-sm font-bold text-slate-900 block">Queen's Hospital Romford (BHRUT) &rarr;</span>
+            <span class="text-xs text-slate-500">NHS trauma, outpatient care & complex revision hip reconstruction</span>
+          </a>
+          <a href="/king-george-hospital-goodmayes" class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#1B4965] transition-colors block">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-[#1B4965] block mb-1">NHS &bull; Goodmayes IG3 8YB</span>
+            <span class="text-sm font-bold text-slate-900 block">King George Hospital Goodmayes &rarr;</span>
+            <span class="text-xs text-slate-500">BHRUT Elective Surgical Hub &amp; orthopaedic services</span>
+          </a>
+          <a href="/book-consultation" class="p-4 rounded-xl bg-[#E8A24C] hover:bg-[#D99136] text-white transition-colors block">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-white/90 block mb-1">Appointments</span>
+            <span class="text-sm font-bold text-white block">Book a Consultation &rarr;</span>
+            <span class="text-xs text-white/90">Arrange a private appointment in Brentwood, Essex</span>
+          </a>
+        </div>
+      </section>
 `;
 
 // Helper to generate full structured schema for clinical procedures
@@ -902,7 +1010,8 @@ const generateProcedureJsonLd = ({
   procedureName,
   bodyLocation,
   howPerformed,
-  breadcrumbs = []
+  breadcrumbs = [],
+  extraGraphEntities = []
 }) => {
   const breadcrumbElements = [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.shivakumarshankar.co.uk/" }
@@ -988,7 +1097,8 @@ const generateProcedureJsonLd = ({
             "text": faq.answer
           }
         }))
-      }
+      },
+      ...extraGraphEntities
     ]
   };
 };
@@ -1000,7 +1110,8 @@ const generateStandardPageJsonLd = ({
   description,
   breadcrumbs = [],
   faqs = [],
-  medicalProcedure = null
+  medicalProcedure = null,
+  extraGraphEntities = []
 }) => {
   const breadcrumbElements = [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.shivakumarshankar.co.uk/" }
@@ -1082,6 +1193,10 @@ const generateStandardPageJsonLd = ({
         }
       }))
     });
+  }
+
+  if (extraGraphEntities && extraGraphEntities.length > 0) {
+    graph.push(...extraGraphEntities);
   }
 
   return {
@@ -1306,6 +1421,8 @@ const renderClinicalProcedurePage = (data, breadcrumbs = []) => {
                 </div>
               </div>
 
+              ${slug === 'hip-replacement' ? renderStaticVideoLibraryHtml('callout') : ''}
+
               <!-- 3. EXPLANATION OF THE PROCEDURE -->
               <div id="procedure-details" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5">
                 <h2 class="text-2xl font-black text-slate-900">
@@ -1466,8 +1583,8 @@ const renderClinicalProcedurePage = (data, breadcrumbs = []) => {
                   <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
                     <h3 class="text-sm font-bold text-slate-900 mb-1">BHRUT NHS Trust</h3>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-[#1B4965] bg-[#EAF1F6] px-2 py-0.5 rounded inline-block mb-2">NHS Practice</span>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-2">Queen's Hospital Romford &amp; King George Hospital Goodmayes, where Mr Shankar serves as substantive NHS Consultant and Clinical Lead.</p>
-                    <a href="/queens-hospital-romford" class="text-xs font-bold text-[#1B4965] hover:underline">Hospital details &rarr;</a>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-2">King George Hospital Elective Surgical Hub in Goodmayes (planned hip &amp; knee replacement and MAKO robotic surgery) &amp; Queen's Hospital Romford (acute trauma &amp; outpatient clinics).</p>
+                    <a href="/king-george-hospital-goodmayes" class="text-xs font-bold text-[#1B4965] hover:underline">Hospital details &rarr;</a>
                   </div>
                 </div>
               </div>
@@ -1631,11 +1748,11 @@ const NUFFIELD_BRENTWOOD_FAQS = [
   },
   {
     question: "Do I need a GP referral to see Mr Shankar at Nuffield Health Brentwood Hospital?",
-    answer: "If you are self-funding your treatment, a GP referral is welcomed but not mandatory—you may book an outpatient consultation directly with Mr Shankar's medical secretary or via the Nuffield Health online booking portal. If you are using private medical insurance (such as Bupa, AXA Health, Aviva, Vitality, or WPA), most insurers require a formal GP referral letter before authorizing consultation and imaging fees. Mr Shankar maintains close communication with your GP, sending clinical letters regarding your diagnosis and management plan."
+    answer: "If you are self-funding your treatment, a GP referral is welcomed but not mandatory—you may book an outpatient consultation directly with Mr Shankar's medical secretary or via the Nuffield Health online booking portal. If you are using private medical insurance (such as Bupa, AXA Health, Aviva, Vitality, or WPA), most insurers require a formal GP referral letter before authorising consultation and imaging fees. Mr Shankar maintains close communication with your GP, sending clinical letters regarding your diagnosis and management plan."
   },
   {
     question: "How does the pre-operative 3D CT robotic planning pathway work at Nuffield Brentwood?",
-    answer: "Following your initial consultation, if robotic joint replacement is indicated and agreed, you will undergo a specialized low-dose 3D CT scan at Nuffield Health Brentwood Hospital. The CT protocol captures precise cross-sectional anatomy of your hip, knee, and ankle joints. The imaging data is loaded into the MAKO proprietary planning software, allowing Mr Shankar to generate a patient-specific three-dimensional model of your joint, select exact implant sizing, and determine ideal component orientation and resection depths prior to entering the operating theatre."
+    answer: "Following your initial consultation, if robotic joint replacement is indicated and agreed, you will undergo a specialised low-dose 3D CT scan at Nuffield Health Brentwood Hospital. The CT protocol captures precise cross-sectional anatomy of your hip, knee, and ankle joints. The imaging data is loaded into the MAKO proprietary planning software, allowing Mr Shankar to generate a patient-specific three-dimensional model of your joint, select exact implant sizing, and determine ideal component orientation and resection depths prior to entering the operating theatre."
   },
   {
     question: "What travel, public transport, and parking facilities are available at Nuffield Brentwood?",
@@ -1650,19 +1767,19 @@ const NUFFIELD_BRENTWOOD_FAQS = [
 const SPIRE_HARTSWOOD_FAQS = [
   {
     question: "What procedures does Mr Shankar perform at Spire Hartswood Hospital?",
-    answer: "At Spire Hartswood Hospital, Mr Shivakumar Shankar provides outpatient orthopaedic consultations, selected revision hip replacement procedures suitable for private hospital facilities (including procedures for implant loosening, wear, instability or mechanical issues following individual clinical assessment), computer-navigated total knee replacement using optical infrared tracking, conventional total hip replacement, conventional total knee replacement, and unicompartmental partial knee replacement. He also performs day-case knee arthroscopy for meniscal tears and mechanical joint symptoms, as well as fluoroscopic and ultrasound-guided hip and knee joint injections for targeted pain management and diagnostic assessment."
+    answer: "At Spire Hartswood Hospital, Mr Shivakumar Shankar provides outpatient orthopaedic consultations, selected revision hip replacement procedures suitable for private hospital facilities (including procedures for implant loosening, wear, instability or mechanical issues following individual clinical assessment), conventional and computer-navigated hip and knee replacement using optical infrared tracking, and unicompartmental partial knee replacement. He also performs day-case knee arthroscopy for meniscal tears and mechanical joint symptoms, as well as fluoroscopic and ultrasound-guided hip and knee joint injections for targeted pain management and diagnostic assessment."
   },
   {
     question: "Is MAKO robotic surgery available at Spire Hartswood Hospital?",
-    answer: "No. MAKO robotic surgery is NOT offered at Spire Hartswood Hospital. Spire Hartswood is equipped with optical computer navigation technology for total knee replacement, which utilizes intra-operative infrared tracking without pre-operative CT scans. Patients specifically seeking MAKO robotic-assisted total hip or knee replacement can be treated by Mr Shankar at Nuffield Health Brentwood Hospital, located less than three miles away on Shenfield Road in Brentwood, or within his NHS service at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT)."
+    answer: "No. MAKO robotic-assisted surgery is not currently available at Spire Hartswood Hospital. Spire Hartswood is equipped for conventional and optical computer-navigated hip and knee replacement surgery, which utilises intra-operative infrared tracking without pre-operative CT scans. Patients specifically seeking MAKO robotic-assisted total hip or knee replacement can be treated by Mr Shankar at Nuffield Health Brentwood Hospital, located less than three miles away on Shenfield Road in Brentwood, or within his NHS service at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT)."
   },
   {
     question: "Do I need a GP referral to book a consultation at Spire Hartswood Hospital?",
-    answer: "Patients self-funding their consultation and treatment do not strictly need a GP referral and can schedule an appointment directly through the Spire Healthcare online booking portal or by contacting Mr Shankar's medical secretary. However, if you are utilizing private medical insurance (including Bupa, AXA Health, Aviva, Vitality, and WPA), your insurance provider will typically require a GP referral letter prior to issuing an authorization code for your appointment."
+    answer: "Patients self-funding their consultation and treatment do not strictly need a GP referral and can schedule an appointment directly through the Spire Healthcare online booking portal or by contacting Mr Shankar's medical secretary. However, if you are utilising private medical insurance (including Bupa, AXA Health, Aviva, Vitality, and WPA), your insurance provider will typically require a GP referral letter prior to issuing an authorisation code for your appointment."
   },
   {
     question: "How does optical computer-navigated knee replacement work at Spire Hartswood?",
-    answer: "Optical computer navigation utilizes infrared tracking cameras and lightweight reflective marker arrays temporarily attached to the distal femur and proximal tibia. In theatre, Mr Shankar digitises key anatomical landmarks to register your true mechanical Hip-Knee-Ankle axis on a high-resolution display. The system provides real-time millimetric measurements of cutting blocks and dynamic ligament tension through full flexion and extension. A major technical advantage is that optical navigation avoids drilling intramedullary alignment rods into the femoral marrow canal, eliminating canal pressurisation."
+    answer: "Optical computer navigation utilises infrared tracking cameras and lightweight reflective marker arrays temporarily attached to the distal femur and proximal tibia. In theatre, Mr Shankar digitises key anatomical landmarks to register your true mechanical Hip-Knee-Ankle axis on a high-resolution display. The system provides real-time millimetric measurements of cutting blocks and dynamic ligament tension through full flexion and extension. A major technical advantage is that optical navigation avoids drilling intramedullary alignment rods into the femoral marrow canal, eliminating canal pressurisation."
   },
   {
     question: "What parking and travel facilities are available at Spire Hartswood Hospital?",
@@ -1719,7 +1836,7 @@ const SPIRE_HARTSWOOD_HOSPITAL_DATA = {
     longitude: 0.2882
   },
   availableServices: [
-    "Optical Computer-Navigated Total Knee Replacement",
+    "Optical Computer-Navigated Hip & Knee Replacement",
     "Selected Revision Hip Replacement Surgery",
     "Conventional Total Hip Replacement",
     "Conventional Total Knee Replacement",
@@ -1750,7 +1867,7 @@ const QUEENS_HOSPITAL_DATA = {
     "Substantive NHS Consultant Orthopaedic Care",
     "Acute Orthopaedic Trauma & Fracture Reconstruction",
     "Complex Revision Hip Surgery (NHS Practice at BHRUT)",
-    "Hip & Knee Joint Replacement Services",
+    "Outpatient Orthopaedic & Arthroplasty Assessment Clinics",
     "Fragility Neck of Femur Fracture Care",
     "Peri-Prosthetic Fracture Reconstruction",
     "Specialist Outpatient Fracture & Arthroplasty Clinics",
@@ -1765,7 +1882,7 @@ const QUEENS_HOSPITAL_FAQS = [
   },
   {
     question: "What orthopaedic services are provided at Queen's Hospital Romford?",
-    answer: "Queen's Hospital on Rom Valley Way is BHRUT's acute major hospital and regional trauma centre. Orthopaedic services at Queen's include acute trauma admissions, complex multi-trauma management, fragility fracture care (including neck of femur fracture pathways), peri-prosthetic fracture reconstruction, and comprehensive orthopaedic outpatient clinics. Elective hip and knee joint replacement surgery is coordinated across BHRUT, with routine elective procedures primarily undertaken at King George Hospital's protected elective surgical hub, while acute, emergency, and inpatient trauma care is delivered at Queen's."
+    answer: "Queen's Hospital on Rom Valley Way is BHRUT's acute major hospital and regional trauma centre. Orthopaedic services at Queen's include acute trauma admissions, complex multi-trauma management, fragility fracture care (including neck of femur fracture pathways), peri-prosthetic fracture reconstruction, and comprehensive orthopaedic outpatient clinics. Planned elective hip replacement, elective knee replacement, and MAKO robotic-assisted joint replacement surgery are carried out at King George Hospital's protected elective surgical hub in Goodmayes (no elective hip or knee replacement or MAKO robotic surgery is performed at Queen's Hospital), while acute, emergency, and inpatient trauma care is delivered at Queen's."
   },
   {
     question: "How is complex revision hip surgery managed within BHRUT NHS Trust?",
@@ -1781,7 +1898,7 @@ const QUEENS_HOSPITAL_FAQS = [
   },
   {
     question: "What are the differences between NHS treatment at Queen's Hospital and private care in Brentwood?",
-    answer: "NHS treatment at Queen's Hospital is fully funded by the NHS without direct patient charge, but is subject to national clinical referral pathways, clinical prioritization, and standard NHS waiting lists. In contrast, Mr Shankar's private practice at Nuffield Health Brentwood Hospital and Spire Hartswood Hospital in Brentwood, Essex, offers expedited consultation scheduling, consultant-delivered continuity where Mr Shankar personally conducts every consultation and procedure, private en-suite bedrooms, and self-pay or health insurance funding (Bupa, AXA Health, Aviva, Vitality, WPA)."
+    answer: "NHS treatment at Queen's Hospital is fully funded by the NHS without direct patient charge, but is subject to national clinical referral pathways, clinical prioritisation, and standard NHS waiting lists. In contrast, Mr Shankar's private practice at Nuffield Health Brentwood Hospital and Spire Hartswood Hospital in Brentwood, Essex, offers expedited consultation scheduling, consultant-delivered continuity where Mr Shankar personally conducts every consultation and procedure, private en-suite bedrooms, and self-pay or health insurance funding (Bupa, AXA Health, Aviva, Vitality, WPA)."
   }
 ];
 
@@ -1801,6 +1918,7 @@ const KING_GEORGE_HOSPITAL_DATA = {
   },
   availableServices: [
     "Dedicated BHRUT Elective Surgical Centre",
+    "MAKO Robotic-Assisted Hip & Knee Replacement Surgery",
     "Protected Clean-Air Elective Total Hip Replacement",
     "Protected Clean-Air Elective Total Knee Replacement",
     "Partial (Unicompartmental) Knee Replacement",
@@ -1814,11 +1932,11 @@ const KING_GEORGE_HOSPITAL_DATA = {
 const KING_GEORGE_HOSPITAL_FAQS = [
   {
     question: "What is the role of King George Hospital as BHRUT's dedicated Elective Surgical Centre?",
-    answer: "King George Hospital in Goodmayes, Ilford, operates as the dedicated Elective Surgical Hub for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). It features protected, ring-fenced clean-air laminar airflow orthopaedic operating theatres and dedicated elective surgical wards that are separate from acute emergency trauma admissions. This specialized elective model protects planned hip and knee joint replacement operations from winter bed pressures and acute emergency cancellations, ensuring reliable, high-volume joint reconstruction for patients across North East London and Essex."
+    answer: "King George Hospital in Goodmayes, Ilford, operates as the dedicated Elective Surgical Hub for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). It features protected, ring-fenced clean-air laminar airflow orthopaedic operating theatres and dedicated elective surgical wards that are separate from acute emergency trauma admissions. This specialised elective model protects planned hip and knee joint replacement operations from winter bed pressures and acute emergency cancellations, ensuring reliable, high-volume joint reconstruction for patients across North East London and Essex."
   },
   {
     question: "What surgical procedures does Mr Shankar perform at King George Hospital?",
-    answer: "Within his NHS practice at King George Hospital, Mr Shivakumar Shankar performs high-volume primary total hip replacement, total knee replacement, partial (unicompartmental) knee replacement, knee arthroscopy, and revision joint surgery across BHRUT elective pathways. His NHS elective practice benefits from established enhanced recovery arthroplasty protocols, modern multimodal analgesia, and dedicated inpatient physiotherapists who assist patients to mobilise on the day of surgery."
+    answer: "Within his NHS practice at King George Hospital, Mr Shivakumar Shankar performs high-volume planned elective total hip replacement, total knee replacement, partial (unicompartmental) knee replacement, MAKO robotic-assisted joint replacement surgery (having introduced the first MAKO robotic-assisted total hip replacement at King George Hospital, Goodmayes, in 2020), knee arthroscopy, and revision joint surgery across BHRUT elective pathways. His NHS elective practice benefits from established enhanced recovery arthroplasty protocols, modern multimodal analgesia, and dedicated inpatient physiotherapists who assist patients to mobilise on the day of surgery."
   },
   {
     question: "What were the 'Bones R Us' and HULK-10 elective recovery initiatives led by Mr Shankar?",
@@ -1826,7 +1944,7 @@ const KING_GEORGE_HOSPITAL_FAQS = [
   },
   {
     question: "How does the clean-air elective surgical pathway at King George protect joint replacement patients?",
-    answer: "All joint replacement operations at King George Hospital are carried out in modern laminar airflow ultra-clean ventilation theatres, which create a continuous curtain of sterile, HEPA-filtered positive-pressure air over the sterile field. In addition, as former Infection Control Lead for the department, Mr Shankar enforces rigorous MRSA screening, strict pre-operative skin decolonisation, prophylactic intravenous antibiotics, and specialized barrier draping, maintaining exceptionally low prosthetic joint infection rates across BHRUT elective arthroplasty."
+    answer: "All joint replacement operations at King George Hospital are carried out in modern laminar airflow ultra-clean ventilation theatres, which create a continuous curtain of sterile, HEPA-filtered positive-pressure air over the sterile field. In addition, as former Infection Control Lead for the department, Mr Shankar enforces rigorous MRSA screening, strict pre-operative skin decolonisation, prophylactic intravenous antibiotics, and specialised barrier draping, maintaining exceptionally low prosthetic joint infection rates across BHRUT elective arthroplasty."
   },
   {
     question: "How can NHS patients be referred to King George Hospital for hip or knee surgery?",
@@ -2109,7 +2227,7 @@ const renderNuffieldBrentwoodContent = () => `
             MAKO Robotic-Assisted Total Hip Replacement
           </h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Utilises pre-operative 3D CT virtual planning to model patient-specific acetabular and femoral anatomy. Intra-operatively, the robotic arm guides reaming and cup impaction within pre-planned stereotactic boundaries, optimizing cup inclination, version, femoral offset, and leg length restoration.
+            Utilises pre-operative 3D CT virtual planning to model patient-specific acetabular and femoral anatomy. Intra-operatively, the robotic arm guides reaming and cup impaction within pre-planned stereotactic boundaries, optimising cup inclination, version, femoral offset, and leg length restoration.
           </p>
           <a href="/robotic-hip-replacement" class="text-xs font-bold text-[#1B4965] hover:underline inline-block pt-1">
             Learn more about Robotic Hip Surgery &rarr;
@@ -2122,7 +2240,7 @@ const renderNuffieldBrentwoodContent = () => `
             MAKO Robotic-Assisted Total Knee Replacement
           </h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Combines pre-operative CT modeling with real-time kinematic soft-tissue balancing across flexion and extension arcs. Stereotactic haptic boundaries guide the oscillating bone saw, preventing bone resections outside pre-planned zones while preserving healthy collateral ligaments.
+            Combines pre-operative CT modelling with real-time kinematic soft-tissue balancing across flexion and extension arcs. Stereotactic haptic boundaries guide the oscillating bone saw, preventing bone resections outside pre-planned zones while preserving healthy collateral ligaments.
           </p>
           <a href="/robotic-knee-replacement" class="text-xs font-bold text-[#1B4965] hover:underline inline-block pt-1">
             Learn more about Robotic Knee Surgery &rarr;
@@ -2223,7 +2341,7 @@ const renderNuffieldBrentwoodContent = () => `
           <span class="w-7 h-7 rounded-full bg-[#1B4965] text-white flex items-center justify-center font-bold shrink-0 text-xs">2</span>
           <div>
             <strong class="text-slate-900 block text-sm mb-1">Dedicated Low-Dose 3D CT Scan</strong>
-            If robotic-assisted surgery is agreed, you will undergo a specialized CT scan at Nuffield Brentwood's radiology department using the proprietary Stryker MAKO scanning protocol. This captures precise three-dimensional anatomy of your hip, knee, and ankle joints.
+            If robotic-assisted surgery is agreed, you will undergo a specialised CT scan at Nuffield Brentwood's radiology department using the proprietary Stryker MAKO scanning protocol. This captures precise three-dimensional anatomy of your hip, knee, and ankle joints.
           </div>
         </div>
 
@@ -2256,7 +2374,7 @@ const renderNuffieldBrentwoodContent = () => `
         Operating Theatres, Enhanced Recovery &amp; Dedicated Physiotherapy
       </h2>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-        Nuffield Health Brentwood Hospital offers modern surgical infrastructure designed to maximize patient safety, comfort, and clinical outcomes:
+        Nuffield Health Brentwood Hospital offers modern surgical infrastructure designed to maximise patient safety, comfort, and clinical outcomes:
       </p>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-700 mb-6">
@@ -2266,7 +2384,7 @@ const renderNuffieldBrentwoodContent = () => `
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
           <strong class="text-slate-900 block text-sm mb-1">Enhanced Recovery After Surgery (ERAS)</strong>
-          Standardised multi-modal pain relief, tranexamic acid to minimise surgical blood loss, and early mobilization protocols supporting rapid recovery.
+          Standardised multi-modal pain relief, tranexamic acid to minimise surgical blood loss, and early mobilisation protocols supporting rapid recovery.
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
           <strong class="text-slate-900 block text-sm mb-1">Dedicated Inpatient Physiotherapists</strong>
@@ -2489,14 +2607,14 @@ const renderSpireHartswoodContent = () => `
       <p class="text-xs text-slate-600 leading-relaxed">Brentwood CM13 3LE. Generous free on-site parking. 5 minutes from M25 (J28/J29) and Brentwood Station.</p>
     </div>
     <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
-      <div class="text-[11px] font-bold uppercase text-[#1B4965] tracking-wider mb-1">Knee Technology</div>
+      <div class="text-[11px] font-bold uppercase text-[#1B4965] tracking-wider mb-1">Hip &amp; Knee Technology</div>
       <div class="text-base font-black text-slate-900 mb-1">Optical Computer Navigation</div>
-      <p class="text-xs text-slate-600 leading-relaxed">Intra-operative infrared kinematic tracking; avoids intramedullary rods; does not routinely require a separate pre-operative planning CT scan.</p>
+      <p class="text-xs text-slate-600 leading-relaxed">Conventional and computer-navigated hip and knee replacement; avoids intramedullary rods; does not routinely require a separate pre-operative planning CT scan.</p>
     </div>
     <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
       <div class="text-[11px] font-bold uppercase text-amber-800 tracking-wider mb-1">Technology Note</div>
       <div class="text-base font-black text-slate-900 mb-1">Optical Navigation Centre</div>
-      <p class="text-xs text-slate-600 leading-relaxed">Spire offers optical navigation; MAKO robotic surgery is not available at Spire (provided at Nuffield Brentwood).</p>
+      <p class="text-xs text-slate-600 leading-relaxed">Spire offers conventional and computer-navigated hip and knee replacement; MAKO robotic-assisted surgery is not currently available at Spire Hartswood.</p>
     </div>
     <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
       <div class="text-[11px] font-bold uppercase text-[#1B4965] tracking-wider mb-1">Inpatient Care</div>
@@ -2554,10 +2672,10 @@ const renderSpireHartswoodContent = () => `
         <div class="p-5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
           <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-[#1B4965]"></span>
-            Computer-Navigated Total Knee Replacement
+            Computer-Navigated Hip &amp; Knee Replacement
           </h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Intra-operative optical infrared tracking calculating live limb mechanical axes and joint gap symmetry. Avoids breaching the femoral intramedullary canal, lowering intramedullary pressure rises. Requires no pre-operative CT scan radiation.
+            Intra-operative optical infrared tracking calculating live limb mechanical axes, component orientation, and joint gap symmetry. Avoids breaching the femoral intramedullary canal, lowering intramedullary pressure rises. Requires no pre-operative CT scan radiation.
           </p>
           <a href="/computer-assisted-knee-replacement" class="text-xs font-bold text-[#1B4965] hover:underline inline-block pt-1">
             Learn more about Computer Navigation &rarr;
@@ -2663,7 +2781,7 @@ const renderSpireHartswoodContent = () => `
           Important Notice Regarding MAKO Robotic Surgery:
         </p>
         <p class="leading-relaxed">
-          Spire Hartswood Hospital is equipped with <strong>optical computer navigation technology</strong> for total knee replacement, but does <strong>NOT</strong> have a MAKO robotic surgical system. Computer navigation provides digital angular and gap readouts to assist the surgeon's manual instrumentation without requiring a pre-operative CT scan or robotic arm.
+          Spire Hartswood Hospital offers <strong>conventional and optical computer-navigated hip and knee replacement surgery</strong>; <strong>MAKO robotic-assisted surgery is not currently available at Spire Hartswood</strong>. Computer navigation provides digital angular and gap readouts to assist the surgeon's manual instrumentation without requiring a pre-operative CT scan or robotic arm.
         </p>
         <p class="leading-relaxed">
           Patients who specifically seek <strong>Stryker MAKO robotic-arm assisted hip or knee replacement</strong> are treated by Mr Shankar at <strong>Nuffield Health Brentwood Hospital</strong> on Shenfield Road (located less than 3 miles from Spire Hartswood) or within his NHS service at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT).
@@ -2674,17 +2792,18 @@ const renderSpireHartswoodContent = () => `
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <strong class="text-slate-900 block text-sm">Spire Hartswood Hospital (Navigation &amp; Conventional)</strong>
           <ul class="space-y-1">
+            <li>&bull; Conventional and computer-navigated hip and knee replacement</li>
             <li>&bull; Optical infrared cameras and tracker arrays in theatre</li>
             <li>&bull; Live digital display of mechanical axis and gap balance</li>
             <li>&bull; Avoids breaching the femoral marrow canal (no intramedullary rods)</li>
             <li>&bull; <strong>No pre-operative CT scan radiation required</strong></li>
-            <li>&bull; Surgeon uses precision manual cutting guides</li>
+            <li>&bull; MAKO robotic-assisted surgery not currently available at Spire Hartswood</li>
           </ul>
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <strong class="text-slate-900 block text-sm">Nuffield Health Brentwood Hospital (MAKO Robotics)</strong>
           <ul class="space-y-1">
-            <li>&bull; Pre-operative low-dose 3D CT scan and virtual modeling</li>
+            <li>&bull; Pre-operative low-dose 3D CT scan and virtual modelling</li>
             <li>&bull; Surgeon-guided robotic arm with active stereotactic haptic boundaries</li>
             <li>&bull; Real-time dynamic soft-tissue gap balancing</li>
             <li>&bull; Available for MAKO Total Hip, Total Knee &amp; Partial Knee</li>
@@ -2711,7 +2830,7 @@ const renderSpireHartswoodContent = () => `
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-700 mb-6">
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
           <strong class="text-slate-900 block text-sm mb-1">Ultra-Clean Laminar Flow Theatres</strong>
-          Specialised orthopaedic operating suites equipped with HEPA-filtered laminar airflow canopies, maintaining exceptionally low airborne particulate levels to minimize surgical site infection risk.
+          Specialised orthopaedic operating suites equipped with HEPA-filtered laminar airflow canopies, maintaining exceptionally low airborne particulate levels to minimise surgical site infection risk.
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
           <strong class="text-slate-900 block text-sm mb-1">On-Site Diagnostic Imaging</strong>
@@ -2719,7 +2838,7 @@ const renderSpireHartswoodContent = () => `
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
           <strong class="text-slate-900 block text-sm mb-1">Inpatient Physiotherapy Team</strong>
-          Experienced orthopaedic physiotherapists assist patients with early mobilization on the day of surgery, providing tailored gait training, stair negotiation practice, and home exercise protocols.
+          Experienced orthopaedic physiotherapists assist patients with early mobilisation on the day of surgery, providing tailored gait training, stair negotiation practice, and home exercise protocols.
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
           <strong class="text-slate-900 block text-sm mb-1">Private En-Suite Recovery Rooms</strong>
@@ -2754,7 +2873,7 @@ const renderSpireHartswoodContent = () => `
             <li>&bull; <strong>WPA</strong>, <strong>Cigna</strong>, <strong>Healix</strong>, <strong>Police Mutual</strong></li>
           </ul>
           <p class="text-xs text-slate-500 italic">
-            Please obtain an authorization code from your insurer prior to attending. A GP referral letter is generally required by insurers.
+            Please obtain an authorisation code from your insurer prior to attending. A GP referral letter is generally required by insurers.
           </p>
         </div>
 
@@ -2968,7 +3087,7 @@ const renderQueensHospitalContent = () => `
         Over his tenure at BHRUT, Mr Shankar has undertaken pivotal clinical leadership responsibilities. He has served as <strong>Clinical Director for Trauma and Orthopaedics</strong> and <strong>NHS Clinical Lead for Trauma and Orthopaedics</strong>, overseeing clinical governance, patient safety protocols, surgical training, and clinical effectiveness across the entire orthopaedic directorate. He has also fulfilled departmental lead roles as <strong>Clinical Lead for Femur Fracture Management</strong>—driving multidisciplinary pathway improvements for vulnerable elderly fracture patients—and <strong>Clinical Lead for Infection Control</strong>, implementing rigorous theatre protocols that uphold exemplary patient safety standards.
       </p>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed text-slate-600">
-        Within the Trust, care is strategically coordinated across BHRUT's two main hospital sites: acute, emergency trauma, peri-prosthetic fracture management, <a href="/revision-hip-replacement" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">complex NHS revision hip reconstruction</a>, and acute outpatient services operate at Queen's Hospital in Romford, while planned, routine elective <a href="/hip-replacement" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">hip replacement</a> and <a href="/knee-replacement" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">knee replacement</a> operations are primarily performed at <a href="/king-george-hospital-goodmayes" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">King George Hospital's protected elective surgical centre in Goodmayes</a>. Private consultations and surgery take place separately in Brentwood at <a href="/nuffield-brentwood-hospital" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Nuffield Health Brentwood Hospital</a> and <a href="/spire-hartswood-hospital" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Spire Hartswood Hospital</a>.
+        Within the Trust, care is strategically coordinated across BHRUT's two main hospital sites: acute, emergency trauma, peri-prosthetic fracture management, <a href="/revision-hip-replacement" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">complex NHS revision hip reconstruction</a>, and outpatient assessment services operate at Queen's Hospital in Romford, while planned elective <a href="/hip-replacement" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">hip replacement</a>, <a href="/knee-replacement" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">knee replacement</a>, and MAKO robotic-assisted joint replacement operations are carried out at <a href="/king-george-hospital-goodmayes" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">King George Hospital's protected elective surgical centre in Goodmayes</a> (no elective hip or knee replacement or MAKO robotic surgery is performed at Queen's Hospital). Private consultations and surgery take place separately in Brentwood at <a href="/nuffield-brentwood-hospital" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Nuffield Health Brentwood Hospital</a> and <a href="/spire-hartswood-hospital" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Spire Hartswood Hospital</a>.
       </p>
     </div>
   </section>
@@ -2980,10 +3099,10 @@ const renderQueensHospitalContent = () => `
         Clinical Services
       </span>
       <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4 tracking-tight">
-        NHS Orthopaedic Trauma, Joint Reconstruction &amp; Arthroplasty Services
+        NHS Orthopaedic Trauma, Fracture Care &amp; Outpatient Services at Queen's Hospital
       </h2>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
-        As one of North East London's major acute hospitals and regional trauma centres, Queen's Hospital delivers comprehensive emergency and planned orthopaedic care:
+        As one of North East London's major acute hospitals and regional trauma centres, Queen's Hospital delivers comprehensive emergency trauma, fracture, and outpatient orthopaedic care:
       </p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
@@ -2993,9 +3112,9 @@ const renderQueensHospitalContent = () => `
           </p>
         </div>
         <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
-          <h3 class="text-base font-bold text-slate-900 mb-2">Hip &amp; Knee Joint Reconstruction</h3>
+          <h3 class="text-base font-bold text-slate-900 mb-2">Arthroplasty Assessment &amp; BHRUT Elective Pathway</h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Comprehensive investigation, non-operative management, and surgical treatment for severe hip and knee osteoarthritis, inflammatory arthritis, and secondary degenerative joint disease, coordinated through BHRUT multidisciplinary pathways.
+            Outpatient clinical investigation and non-operative management for hip and knee arthritis at Queen's Hospital, with planned elective hip and knee replacement and MAKO robotic-assisted surgery carried out at King George Hospital's dedicated Elective Surgical Centre in Goodmayes.
           </p>
         </div>
         <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
@@ -3273,10 +3392,10 @@ const renderKingGeorgeHospitalContent = () => `
         King George Hospital — Dedicated Elective Orthopaedic Surgical Hub
       </h2>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-        King George Hospital in Goodmayes, Ilford, serves as the designated, protected Elective Surgical Centre for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). While acute emergency trauma admissions are concentrated at Queen's Hospital in Romford, King George Hospital operates as a specialised, high-efficiency hub dedicated to planned inpatient and day-case surgery.
+        King George Hospital in Goodmayes, Ilford, serves as the designated, protected Elective Surgical Centre for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). While acute emergency trauma admissions are concentrated at Queen's Hospital in Romford, King George Hospital operates as a specialised, high-efficiency hub dedicated to planned elective hip and knee replacement and MAKO robotic-assisted joint replacement surgery. Mr Shivakumar Shankar introduced the first MAKO robotic-assisted total hip replacement at King George Hospital, Goodmayes, in 2020.
       </p>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-        A cornerstone of the King George elective model is the complete separation of planned elective beds and operating theatres from emergency medical and trauma pressures. Orthopaedic joint replacement lists are hosted in specialized ultra-clean laminar airflow theatre suites equipped with HEPA filtration, creating a sterile air curtain that substantially minimizes surgical site infection risks. Having served as <strong>Clinical Lead for Infection Control</strong> for the department, Mr Shivakumar Shankar enforces meticulous infection prevention protocols, MRSA screening, and enhanced surgical prophylaxis.
+        A cornerstone of the King George elective model is the complete separation of planned elective beds and operating theatres from emergency medical and trauma pressures. Orthopaedic joint replacement lists are hosted in specialised ultra-clean laminar airflow theatre suites equipped with HEPA filtration, creating a sterile air curtain that substantially minimises surgical site infection risks. Having served as <strong>Clinical Lead for Infection Control</strong> for the department, Mr Shivakumar Shankar enforces meticulous infection prevention protocols, MRSA screening, and enhanced surgical prophylaxis.
       </p>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed text-slate-600">
         This ring-fenced elective arrangement provides patients across North East London and Essex with outstanding procedural reliability, substantially reduced risk of elective cancellation during seasonal winter bed pressures, and dedicated orthopaedic rehabilitation wards supported by specialist physiotherapists.
@@ -3300,13 +3419,13 @@ const renderKingGeorgeHospitalContent = () => `
         <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
           <h3 class="text-base font-bold text-slate-900 mb-2">&lsquo;Bones R Us&rsquo; Intensive Joint Sprints</h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Mr Shankar spearheaded the celebrated &lsquo;Bones R Us&rsquo; intensive surgical recovery weekends at King George Hospital. By synchronizing multidisciplinary theatre staff, consultant anaesthetists, nursing teams, and dedicated physiotherapists, Mr Shankar personally completed high-volume joint replacement lists across dedicated weekends, dramatically accelerating access for long-waiting hip and knee patients.
+            Mr Shankar spearheaded the celebrated &lsquo;Bones R Us&rsquo; intensive surgical recovery weekends at King George Hospital. By synchronising multidisciplinary theatre staff, consultant anaesthetists, nursing teams, and dedicated physiotherapists, Mr Shankar personally completed high-volume joint replacement lists across dedicated weekends, dramatically accelerating access for long-waiting hip and knee patients.
           </p>
         </div>
         <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
           <h3 class="text-base font-bold text-slate-900 mb-2">HULK-10 Elective Arthroplasty Sprints</h3>
           <p class="text-xs text-slate-600 leading-relaxed">
-            Building on this clinical model, Mr Shankar co-led the &lsquo;HULK-10&rsquo; high-intensity elective arthroplasty initiative. By streamlining pre-assessment, standardizing surgical trays, and implementing modern multimodal pain protocols, surgical teams safely carried out high volumes of complex and routine joint replacements, receiving acclaim across NHS London.
+            Building on this clinical model, Mr Shankar co-led the &lsquo;HULK-10&rsquo; high-intensity elective arthroplasty initiative. By streamlining pre-assessment, standardising surgical trays, and implementing modern multimodal pain protocols, surgical teams safely carried out high volumes of complex and routine joint replacements, receiving acclaim across NHS London.
           </p>
         </div>
       </div>
@@ -3522,15 +3641,15 @@ const ESSEX_FAQS = [
   },
   {
     question: "How is a painful or loose previous hip replacement evaluated in Essex?",
-    answer: "Mr Shankar carries out a rigorous, systematic diagnostic evaluation for patients with painful or failing hip replacements. This begins with a detailed surgical history and comprehensive clinical gait and abductor examination. Investigations include specialized weight-bearing radiographs of the pelvis and hip, blood inflammatory markers (ESR and C-reactive protein) to screen for occult infection, and high-resolution CT scanning with Metal Artefact Reduction Software (MARS) to accurately quantify bone loss and component orientation. Where infection is suspected, image-guided synovial fluid aspiration is performed under sterile conditions."
+    answer: "Mr Shankar carries out a rigorous, systematic diagnostic evaluation for patients with painful or failing hip replacements. This begins with a detailed surgical history and comprehensive clinical gait and abductor examination. Investigations include specialised weight-bearing radiographs of the pelvis and hip, blood inflammatory markers (ESR and C-reactive protein) to screen for occult infection, and high-resolution CT scanning with Metal Artefact Reduction Software (MARS) to accurately quantify bone loss and component orientation. Where infection is suspected, image-guided synovial fluid aspiration is performed under sterile conditions."
   },
   {
     question: "What is the difference between robotic surgery at Nuffield Brentwood and computer navigation at Spire Hartswood?",
-    answer: "Mr Shankar offers distinct technological capabilities across his Essex private hospital locations: At Nuffield Health Brentwood Hospital, he provides Stryker MAKO robotic-arm assisted total hip, total knee, and partial knee replacements utilizing patient-specific 3D CT pre-operative virtual planning and stereotactic haptic guidance. At Spire Hartswood Hospital, he provides optical computer-navigated total knee replacement using intra-operative infrared tracking without pre-operative CT scans. MAKO robotic surgery is not available at Spire Hartswood; private patients seeking robotic joint replacement consult with Mr Shankar at Nuffield Brentwood."
+    answer: "Mr Shankar offers distinct technological capabilities across his Essex private hospital locations: At Nuffield Health Brentwood Hospital, he provides Stryker MAKO robotic-arm assisted total hip, total knee, and partial knee replacements utilising patient-specific 3D CT pre-operative virtual planning and stereotactic haptic guidance. At Spire Hartswood Hospital, he provides conventional and optical computer-navigated hip and knee replacement using intra-operative infrared tracking without pre-operative CT scans. MAKO robotic-assisted surgery is not currently available at Spire Hartswood; private patients seeking robotic joint replacement consult with Mr Shankar at Nuffield Brentwood."
   },
   {
     question: "Do patients from Essex need a GP referral for a private consultation?",
-    answer: "For self-funding patients paying for their own consultations or surgery packages, a GP referral is welcomed but not strictly required—appointments can be arranged directly with Mr Shankar's medical secretary or via hospital online booking portals. For patients utilizing private medical insurance (such as Bupa, AXA Health, Aviva, Vitality, or WPA), insurance providers generally require a formal GP referral letter prior to issuing pre-authorisation for outpatient appointments and diagnostic scans."
+    answer: "For self-funding patients paying for their own consultations or surgery packages, a GP referral is welcomed but not strictly required—appointments can be arranged directly with Mr Shankar's medical secretary or via hospital online booking portals. For patients utilising private medical insurance (such as Bupa, AXA Health, Aviva, Vitality, or WPA), insurance providers generally require a formal GP referral letter prior to issuing pre-authorisation for outpatient appointments and diagnostic scans."
   },
   {
     question: "What are the recovery and rehabilitation expectations following revision hip surgery?",
@@ -3553,7 +3672,7 @@ const LONDON_FAQS = [
   },
   {
     question: "How are patients with painful or failing hip replacements investigated and treated?",
-    answer: "Drawing on his advanced subspecialty fellowship training at the Royal National Orthopaedic Hospital (RNOH), Stanmore—the UK's premier tertiary orthopaedic centre—Mr Shankar provides comprehensive diagnostic investigation for problematic hip replacements. Patients undergo detailed clinical evaluation, serological inflammatory markers (ESR/CRP), specialized low-dose radiographs, and MARS CT imaging. Depending on the underlying cause (aseptic loosening, polyethylene wear, instability, or bone loss), management ranges from targeted non-surgical measures to modular component exchange or full acetabular and femoral revision reconstruction."
+    answer: "Drawing on his advanced subspecialty fellowship training at the Royal National Orthopaedic Hospital (RNOH), Stanmore—the UK's premier tertiary orthopaedic centre—Mr Shankar provides comprehensive diagnostic investigation for problematic hip replacements. Patients undergo detailed clinical evaluation, serological inflammatory markers (ESR/CRP), specialised low-dose radiographs, and MARS CT imaging. Depending on the underlying cause (aseptic loosening, polyethylene wear, instability, or bone loss), management ranges from targeted non-surgical measures to modular component exchange or full acetabular and femoral revision reconstruction."
   },
   {
     question: "How do London patients travel to Mr Shankar's private hospitals in Brentwood?",
@@ -3721,7 +3840,7 @@ const renderEssexPageContent = () => `
     <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
       <div class="text-[11px] font-bold uppercase text-[#1B4965] tracking-wider mb-1">Computer Navigation</div>
       <div class="text-base font-black text-slate-900 mb-1">Spire Hartswood Centre</div>
-      <p class="text-xs text-slate-600 leading-relaxed">Optical infrared navigation for knee replacement avoiding intramedullary rods and separate pre-operative planning CT scans.</p>
+      <p class="text-xs text-slate-600 leading-relaxed">Conventional and optical computer-navigated hip and knee replacement avoiding intramedullary rods and separate pre-operative planning CT scans.</p>
     </div>
     <div class="p-5 bg-white rounded-xl border border-slate-200 shadow-2xs">
       <div class="text-[11px] font-bold uppercase text-purple-700 tracking-wider mb-1">Tertiary Hip Expertise</div>
@@ -3743,7 +3862,7 @@ const renderEssexPageContent = () => `
         Mr Shivakumar Shankar provides consultant-delivered orthopaedic <a href="/hip-replacement" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">hip replacement</a>, <a href="/knee-replacement" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">knee replacement</a>, and <a href="/revision-hip-replacement" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">revision hip surgery</a> for patients throughout Essex. His private practice is based in Brentwood at <a href="/nuffield-brentwood-hospital" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Nuffield Health Brentwood Hospital</a> on Shenfield Road (offering Stryker MAKO robotic-assisted joint replacement) and <a href="/spire-hartswood-hospital" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Spire Hartswood Hospital</a> on Eagle Way in Great Warley (offering conventional and computer-navigated joint replacement). These locations provide rapid road and rail access for patients attending from Brentwood, Shenfield, Billericay, Romford, Upminster, Chelmsford, Basildon, Epping, and wider Essex communities.
       </p>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-        Holding substantive NHS consultant appointments at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT)—operating at <a href="/queens-hospital-romford" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Queen's Hospital in Romford</a> and <a href="/king-george-hospital-goodmayes" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">King George Hospital in Goodmayes</a>—Mr Shankar provides seasoned clinical acumen combined with advanced joint reconstruction technology. Whether assessing primary hip and knee osteoarthritis or conducting detailed investigations for patients with painful, failing, or unstable previous joint replacements, care is delivered with strict adherence to evidence-based practice and personalized patient focus.
+        Holding substantive NHS consultant appointments at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT)—practising across <a href="/queens-hospital-romford" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">Queen's Hospital in Romford</a> (acute trauma, fracture care and outpatient clinics) and <a href="/king-george-hospital-goodmayes" class="font-bold underline text-[#1B4965] hover:text-[#0A192F]">King George Hospital in Goodmayes</a> (dedicated Elective Surgical Centre for planned hip and knee replacement and MAKO robotic-assisted surgery)—Mr Shankar provides seasoned clinical acumen combined with advanced joint reconstruction technology. Whether assessing primary hip and knee osteoarthritis or conducting detailed investigations for patients with painful, failing, or unstable previous joint replacements, care is delivered with strict adherence to evidence-based practice and personalised patient focus.
       </p>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-slate-100 text-xs text-slate-700">
         <div class="p-3 bg-slate-50 rounded-lg">
@@ -3772,7 +3891,7 @@ const renderEssexPageContent = () => `
         Primary Total Hip Replacement Surgery in Essex
       </h2>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-        Hip replacement is one of the most successful surgical interventions in modern healthcare, relieving severe groin, buttock, and thigh pain caused by end-stage hip osteoarthritis, avascular necrosis, or inflammatory joint disease. Mr Shankar utilizes contemporary surgical approaches and modern implant biomaterials—such as ceramic articulation and highly cross-linked polyethylene bearings—engineered for exceptional durability and natural joint biomechanics.
+        Hip replacement is one of the most successful surgical interventions in modern healthcare, relieving severe groin, buttock, and thigh pain caused by end-stage hip osteoarthritis, avascular necrosis, or inflammatory joint disease. Mr Shankar utilises contemporary surgical approaches and modern implant biomaterials—such as ceramic articulation and highly cross-linked polyethylene bearings—engineered for exceptional durability and natural joint biomechanics.
       </p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-700 mb-4">
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
@@ -3847,7 +3966,7 @@ const renderEssexPageContent = () => `
             </div>
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
               <strong class="text-slate-900 block mb-1">Instability &amp; Recurrent Dislocation</strong>
-              Implant malposition, soft-tissue laxity, abductor muscle deficiency, or component impingement can lead to the femoral head dislodging from the acetabular cup, requiring surgical stabilization.
+              Implant malposition, soft-tissue laxity, abductor muscle deficiency, or component impingement can lead to the femoral head dislodging from the acetabular cup, requiring surgical stabilisation.
             </div>
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
               <strong class="text-slate-900 block mb-1">Periprosthetic Fracture</strong>
@@ -3855,7 +3974,7 @@ const renderEssexPageContent = () => `
             </div>
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
               <strong class="text-slate-900 block mb-1">Suspected Prosthetic Joint Infection</strong>
-              Bacterial colonization of the prosthetic surfaces requires meticulous exclusion through serology and sterile joint aspiration before any mechanical revision is undertaken.
+              Bacterial colonisation of the prosthetic surfaces requires meticulous exclusion through serology and sterile joint aspiration before any mechanical revision is undertaken.
             </div>
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
               <strong class="text-slate-900 block mb-1">Persistent Unexplained Pain</strong>
@@ -3882,7 +4001,7 @@ const renderEssexPageContent = () => `
             </li>
             <li class="flex items-start gap-2">
               <span class="text-purple-700 font-bold">&bull;</span>
-              <span><strong>Specialized Plain Radiographs:</strong> Comparing serial anteroposterior pelvis, shoot-through lateral hip, and Judet views to detect subtle component migration, radiolucent lines, or osteolytic cavitary bone loss.</span>
+              <span><strong>Specialised Plain Radiographs:</strong> Comparing serial anteroposterior pelvis, shoot-through lateral hip, and Judet views to detect subtle component migration, radiolucent lines, or osteolytic cavitary bone loss.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-purple-700 font-bold">&bull;</span>
@@ -3905,7 +4024,7 @@ const renderEssexPageContent = () => `
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700">
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
               <strong class="text-slate-900 block mb-1">Isolated Component / Modular Exchange</strong>
-              When the well-fixed metal cup and stem remain securely osseointegrated, revision may be limited to exchanging a worn polyethylene liner and modular femoral head, minimizing operative trauma.
+              When the well-fixed metal cup and stem remain securely osseointegrated, revision may be limited to exchanging a worn polyethylene liner and modular femoral head, minimising operative trauma.
             </div>
             <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200">
               <strong class="text-slate-900 block mb-1">Acetabular Cup Reconstruction</strong>
@@ -3925,7 +4044,7 @@ const renderEssexPageContent = () => `
         <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 text-xs sm:text-sm text-purple-950 space-y-1.5">
           <strong class="block text-sm">Risks, Complexity &amp; Recovery Expectations Following Revision Surgery</strong>
           <p class="leading-relaxed">
-            Patients should be aware that revision total hip replacement is a substantially more demanding operation than a primary hip replacement. Because previous implants must be removed and scar tissue mobilized, surgery carries higher risks of bleeding, nerve irritation, fracture, and dislocation. Hospital stays and recovery timelines are typically longer, often requiring protected weight-bearing with crutches for 6 to 12 weeks to safeguard implant fixation and bone healing.
+            Patients should be aware that revision total hip replacement is a substantially more demanding operation than a primary hip replacement. Because previous implants must be removed and scar tissue mobilised, surgery carries higher risks of bleeding, nerve irritation, fracture, and dislocation. Hospital stays and recovery timelines are typically longer, often requiring protected weight-bearing with crutches for 6 to 12 weeks to safeguard implant fixation and bone healing.
           </p>
         </div>
       </div>
@@ -3988,7 +4107,7 @@ const renderEssexPageContent = () => `
           </p>
           <ul class="text-xs text-slate-700 space-y-1">
             <li>&bull; MAKO Robotic-assisted Total Hip, Total Knee &amp; Partial Knee surgery</li>
-            <li>&bull; On-site low-dose 3D CT scanner for pre-operative virtual modeling</li>
+            <li>&bull; On-site low-dose 3D CT scanner for pre-operative virtual modelling</li>
             <li>&bull; Conventional joint replacement &amp; muscle-sparing approaches</li>
             <li>&bull; 1 mile from Shenfield Station (Elizabeth Line); free on-site parking</li>
           </ul>
@@ -4007,10 +4126,10 @@ const renderEssexPageContent = () => `
             Eagle Way, Great Warley, Brentwood, Essex CM13 3LE. Tel: <strong>01277 266 766</strong> (Appointments: <strong>01277 266 777</strong>).
           </p>
           <ul class="text-xs text-slate-700 space-y-1">
-            <li>&bull; Optical infrared computer-navigated knee replacement</li>
+            <li>&bull; Conventional and optical infrared computer-navigated hip and knee replacement</li>
             <li>&bull; Avoids femoral intramedullary rods; requires no pre-operative CT scan</li>
-            <li>&bull; Conventional total hip replacement &amp; partial knee surgery</li>
-            <li>&bull; <em>Note: MAKO robotic surgery is not offered at Spire Hartswood</em></li>
+            <li>&bull; Partial knee surgery &amp; keyhole knee arthroscopy</li>
+            <li>&bull; <em>Note: MAKO robotic-assisted surgery is not currently available at Spire Hartswood</em></li>
           </ul>
           <a href="/spire-hartswood-hospital" class="text-xs font-bold text-[#1B4965] hover:underline block pt-1">
             View Spire Hartswood Details &rarr;
@@ -4035,7 +4154,7 @@ const renderEssexPageContent = () => `
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs text-slate-700 mb-6">
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <strong class="text-slate-900 block text-sm">Private Medical Insurance</strong>
-          Fee-assured with all major UK insurers: Bupa, AXA Health, Aviva, Vitality, WPA, Cigna, Healix, Police Mutual. Most insurers require a GP referral letter prior to issuing authorization codes.
+          Fee-assured with all major UK insurers: Bupa, AXA Health, Aviva, Vitality, WPA, Cigna, Healix, Police Mutual. Most insurers require a GP referral letter prior to issuing authorisation codes.
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <strong class="text-slate-900 block text-sm">Self-Funding Fixed Prices</strong>
@@ -4200,11 +4319,11 @@ const renderLondonPageContent = () => `
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-slate-100 text-xs text-slate-700">
         <div class="p-3 bg-slate-50 rounded-lg">
           <strong class="block text-slate-900 mb-0.5">Queen's Hospital Romford</strong>
-          Regional acute trauma and joint reconstruction centre in Romford, Greater London (BHRUT).
+          Major regional acute hospital and trauma centre in Romford, Greater London (BHRUT).
         </div>
         <div class="p-3 bg-slate-50 rounded-lg">
           <strong class="block text-slate-900 mb-0.5">King George Hospital Goodmayes</strong>
-          High-volume elective orthopaedic surgery hub with dedicated clean-air laminar flow theatres.
+          High-volume elective orthopaedic surgery hub for planned hip &amp; knee replacement and MAKO robotic surgery.
         </div>
         <div class="p-3 bg-slate-50 rounded-lg">
           <strong class="block text-slate-900 mb-0.5">NHS Waiting-List Innovator</strong>
@@ -4253,10 +4372,10 @@ const renderLondonPageContent = () => `
         Revision Hip Replacement Surgeon for London and North East London Patients
       </h2>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-        For patients living in London and North East London who are experiencing ongoing pain, instability, or mechanical issues with an existing artificial hip joint, specialized tertiary-level assessment is essential. A hip replacement that has performed reliably for many years can deteriorate, loose fixation, or suffer bone loss around the implants.
+        For patients living in London and North East London who are experiencing ongoing pain, instability, or mechanical issues with an existing artificial hip joint, specialised tertiary-level assessment is essential. A hip replacement that has performed reliably for many years can deteriorate, lose fixation, or suffer bone loss around the implants.
       </p>
       <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
-        Mr Shivakumar Shankar provides thorough, systematic evaluation for patients with problematic previous hip replacements, utilizing the diagnostic protocols and surgical techniques honed during his subspecialist fellowship at RNOH Stanmore:
+        Mr Shivakumar Shankar provides thorough, systematic evaluation for patients with problematic previous hip replacements, utilising the diagnostic protocols and surgical techniques honed during his subspecialist fellowship at RNOH Stanmore:
       </p>
 
       <div class="p-5 bg-purple-50/50 rounded-2xl border border-purple-200 mb-6 space-y-3 text-xs sm:text-sm text-slate-700">
@@ -4314,7 +4433,7 @@ const renderLondonPageContent = () => `
             Reconstructive Surgical Strategies
           </h3>
           <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
-            Surgical revision is customized to the specific structural deficits:
+            Surgical revision is customised to the specific structural deficits:
           </p>
           <ul class="text-xs sm:text-sm text-slate-700 space-y-2 mb-4">
             <li class="flex items-start gap-2">
@@ -4884,7 +5003,10 @@ const pageDefinitions = [
       procedureName: 'Total Hip Replacement Surgery',
       bodyLocation: 'Hip joint',
       howPerformed: 'Pre-operative digital templating, muscle-preserving surgical exposure, precision acetabular reaming, uncemented hydroxyapatite-coated titanium cup seating, high-performance ceramic-on-polyethylene bearing placement, femoral canal preparation, anatomical stem impaction, and intra-operative stability and leg length verification.',
-      breadcrumbs: []
+      breadcrumbs: [],
+      extraGraphEntities: PATIENT_EDUCATION_VIDEOS.map(v =>
+        buildVideoObjectJsonLd(v, 'https://www.shivakumarshankar.co.uk/hip-replacement')
+      )
     }),
     bodyHtml: renderClinicalProcedurePage(
       CLINICAL_PROCEDURES['hip-replacement'],
@@ -4976,14 +5098,14 @@ const pageDefinitions = [
   // 8. Revision Hip Replacement
   {
     path: 'revision-hip-replacement',
-    title: 'Revision Hip Surgeon & Replacement Essex & London | Mr Shivakumar Shankar',
-    description: 'Specialist Revision Hip Surgeon in Essex & London. Mr Shivakumar Shankar undertakes private revision hip surgery in Brentwood & complex NHS revision at BHRUT.',
+    title: 'Revision Hip Replacement Surgeon in Essex | Mr Shivakumar Shankar',
+    description: 'Revision hip surgery with Mr Shivakumar Shankar in Essex and London. Suitable revision procedures are undertaken privately; complex cases are treated in the NHS.',
     canonical: 'https://www.shivakumarshankar.co.uk/revision-hip-replacement',
     customJsonLd: generateProcedureJsonLd({
       path: 'revision-hip-replacement',
       data: CLINICAL_PROCEDURES['revision-hip-replacement'],
-      title: 'Revision Hip Surgeon & Replacement Essex & London | Mr Shivakumar Shankar',
-      description: 'Specialist Revision Hip Surgeon in Essex & London. Mr Shivakumar Shankar undertakes private revision hip surgery in Brentwood & complex NHS revision at BHRUT.',
+      title: 'Revision Hip Replacement Surgeon in Essex | Mr Shivakumar Shankar',
+      description: 'Revision hip surgery with Mr Shivakumar Shankar in Essex and London. Suitable revision procedures are undertaken privately; complex cases are treated in the NHS.',
       canonical: 'https://www.shivakumarshankar.co.uk/revision-hip-replacement',
       procedureName: 'Revision Total Hip Replacement Surgery',
       bodyLocation: 'Hip joint',
@@ -5026,8 +5148,8 @@ const pageDefinitions = [
   // 9. Robotic Knee Replacement
   {
     path: 'robotic-knee-replacement',
-    title: 'Robotic Knee Replacement London & Essex | MAKO Surgery | Mr Shivakumar Shankar',
-    description: 'Consultant-led MAKO robotic total & partial knee replacement in Brentwood, Essex, Romford & London with Mr Shivakumar Shankar at Nuffield Health Brentwood.',
+    title: 'MAKO Robotic Knee Replacement in Brentwood, Essex | Mr Shivakumar Shankar',
+    description: 'MAKO robotic-assisted total and partial knee replacement with Mr Shivakumar Shankar at Nuffield Health Brentwood Hospital, Essex. Learn about planning and treatment.',
     canonical: 'https://www.shivakumarshankar.co.uk/robotic-knee-replacement',
     customJsonLd: {
       "@context": "https://schema.org",
@@ -5080,8 +5202,8 @@ const pageDefinitions = [
           "@type": "MedicalWebPage",
           "@id": "https://www.shivakumarshankar.co.uk/robotic-knee-replacement#webpage",
           "url": "https://www.shivakumarshankar.co.uk/robotic-knee-replacement",
-          "name": "Robotic Knee Replacement London & Essex | MAKO Surgery | Mr Shivakumar Shankar",
-          "description": "Consultant-led MAKO robotic total & partial knee replacement in Brentwood, Essex, Romford & London with Mr Shivakumar Shankar at Nuffield Health Brentwood.",
+          "name": "MAKO Robotic Knee Replacement in Brentwood, Essex | Mr Shivakumar Shankar",
+          "description": "MAKO robotic-assisted total and partial knee replacement with Mr Shivakumar Shankar at Nuffield Health Brentwood Hospital, Essex. Learn about planning and treatment.",
           "inLanguage": "en-GB",
           "author": {
             "@id": "https://www.shivakumarshankar.co.uk/#physician"
@@ -5515,10 +5637,10 @@ const pageDefinitions = [
                     <a href="/nuffield-brentwood-hospital" class="text-xs font-bold text-[#1B4965] hover:underline">Hospital details &rarr;</a>
                   </div>
                   <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                    <h3 class="text-sm font-bold text-slate-900 mb-1">BHRUT NHS Trust</h3>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#1B4965] bg-[#EAF1F6] px-2 py-0.5 rounded inline-block mb-2">NHS Robotic Services</span>
-                    <p class="text-xs text-slate-600 leading-relaxed mb-2">King George Hospital Elective Surgical Hub &amp; Queen's Hospital Romford, where Mr Shankar has personally performed over 100 MAKO joint replacements.</p>
-                    <a href="/queens-hospital-romford" class="text-xs font-bold text-[#1B4965] hover:underline">Hospital details &rarr;</a>
+                    <h3 class="text-sm font-bold text-slate-900 mb-1">King George Hospital (BHRUT NHS)</h3>
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-[#1B4965] bg-[#EAF1F6] px-2 py-0.5 rounded inline-block mb-2">NHS Robotic &amp; Elective Hub</span>
+                    <p class="text-xs text-slate-600 leading-relaxed mb-2">King George Hospital Elective Surgical Hub in Goodmayes (BHRUT), where Mr Shankar introduced the first MAKO robotic-assisted total hip replacement in 2020 and has personally performed over 100 MAKO joint replacements.</p>
+                    <a href="/king-george-hospital-goodmayes" class="text-xs font-bold text-[#1B4965] hover:underline">Hospital details &rarr;</a>
                   </div>
                   <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
                     <h3 class="text-sm font-bold text-slate-900 mb-1">Spire Hartswood Hospital</h3>
@@ -6139,28 +6261,217 @@ const pageDefinitions = [
       breadcrumbs: [
         { name: 'Patient Information', href: '/patient-information' }
       ],
-      faqs: []
+      faqs: [],
+      extraGraphEntities: PATIENT_EDUCATION_VIDEOS.map(v =>
+        buildVideoObjectJsonLd(v, 'https://www.shivakumarshankar.co.uk/patient-information')
+      )
     }),
     bodyHtml: renderPageShell(
       'patient-information',
-      'Informed Consent & Rehabilitation Guides',
-      'Patient Information Guides &amp; Surgical Protocols',
-      'Comprehensive educational resources, preparation checklists, recovery timelines, non-operative options, and downloadable physiotherapy protocols authored by Mr Shivakumar Shankar.',
+      'Patient Information Hub',
+      'Patient Information &amp; Surgical Education Guides',
+      'Clear, factual guidance for patients undergoing hip or knee surgery under the care of Mr Shivakumar Shankar in London and Essex.',
       `
-      ${renderCardGrid([
-        {
-          title: 'Surgical Preparation',
-          desc: 'Pre-assessment guidance, medication reviews, and practical home setup tips for safe post-operative discharge.'
-        },
-        {
-          title: 'Transparent Risk Profile',
-          desc: 'Clear explanations of blood clot prevention, infection precautions, and joint-specific surgical considerations.'
-        },
-        {
-          title: 'Physiotherapy Protocols',
-          desc: 'Downloadable clinical PDF exercise protocols guiding step-by-step rehabilitation from hospital to daily activities.'
-        }
-      ])}
+      <section class="mb-8 p-4 bg-[#FFFBEB] rounded-xl border border-[#FDE68A] text-xs text-amber-900 leading-relaxed">
+        <strong>Important Clinical Notice:</strong> Recovery rates vary from person to person depending on general health, bone quality, muscular strength, and surgical approach. Always follow the explicit instructions and post-operative guidance given by your treating clinical and surgical team.
+      </section>
+
+      <nav aria-label="Patient Information Hub Sections" class="mb-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <a href="/patient-education-videos" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Education Videos</a>
+        <a href="/hip-replacement-recovery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Hip Recovery</a>
+        <a href="/knee-replacement-recovery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Knee Recovery</a>
+        <a href="/preparing-for-surgery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Preparing for Surgery</a>
+        <a href="/frequently-asked-questions" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Patient FAQs</a>
+        <a href="/physio-protocols" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Physio Protocols</a>
+      </nav>
+
+      ${renderStaticVideoLibraryHtml('embedded')}
+
+      <section class="mb-10 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+        <h2 class="text-2xl font-black text-slate-900">Hip Replacement Recovery Milestones &amp; Practical Advice</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Enhanced Recovery After Surgery (ERAS) protocols combine spinal anaesthesia, targeted local anaesthetic infiltration, and muscle-sparing surgical exposure so that most patients stand and walk with a physiotherapist on the day of their hip replacement. While individual progress depends on pre-operative fitness, bone quality, and whether surgery is primary or revision, the structured timeline below outlines typical post-operative milestones.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm text-[#1B4965]">Day 0 to Week 2</h3>
+            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+              <li>&bull; Same-day mobilisation with two crutches or a frame under physiotherapy supervision.</li>
+              <li>&bull; Safe stair negotiation practice (up with the non-operated leg first, down with the crutches and operated leg first) prior to hospital discharge.</li>
+              <li>&bull; Keep your waterproof surgical dressing undisturbed, clean, and dry; shower only as instructed by the ward team.</li>
+              <li>&bull; Scheduled multimodal analgesia and venous thromboembolism (VTE) prophylaxis tablets or injections.</li>
+            </ul>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm text-[#1B4965]">Weeks 2 to 6</h3>
+            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+              <li>&bull; Progressive transition from two crutches to a single walking stick held in the hand opposite the operated hip.</li>
+              <li>&bull; Surgical wound check and clip or suture review by the outpatient nursing team at day 10 to 14.</li>
+              <li>&bull; Gradual increase in outdoor walking on even pavements and targeted hip abductor (gluteus medius) strengthening.</li>
+              <li>&bull; Sleeping comfortably on your back or on the non-operated side with a firm pillow placed between the knees.</li>
+            </ul>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm text-[#1B4965]">Weeks 6 to 12+</h3>
+            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+              <li>&bull; Consultant clinical and radiological follow-up review at approximately 6 weeks post-operation.</li>
+              <li>&bull; Return to driving (typically 4 to 6 weeks) once completely off strong opioid medication and able to perform a firm emergency stop.</li>
+              <li>&bull; Return to desk-based work at 4 to 6 weeks, or physically demanding manual work at 8 to 12 weeks.</li>
+              <li>&bull; Graduated resumption of low-impact activities including swimming (once the wound is fully sealed), static cycling, golf, and country walking.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs">
+          <span class="font-bold text-slate-700">Related Hip Procedures:</span>
+          <a href="/hip-replacement" class="font-bold text-[#1B4965] hover:underline">Total Hip Replacement &rarr;</a>
+          <a href="/robotic-hip-replacement" class="font-bold text-[#1B4965] hover:underline">MAKO Robotic Hip Replacement &rarr;</a>
+          <a href="/minimally-invasive-hip-replacement" class="font-bold text-[#1B4965] hover:underline">Minimally Invasive Hip Surgery &rarr;</a>
+          <a href="/revision-hip-replacement" class="font-bold text-[#1B4965] hover:underline">Revision Hip Replacement &rarr;</a>
+        </div>
+      </section>
+
+      <section class="mb-10 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+        <h2 class="text-2xl font-black text-slate-900">Knee Replacement Rehabilitation &amp; Mobility Focus</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Successful recovery after total or partial knee replacement relies on active patient participation in daily physiotherapy, disciplined swelling control, and progressive range-of-motion exercises. Unlike the hip, the knee joint requires dedicated daily work to prevent scar tissue stiffness and restore both full straightening (extension) and smooth bending (flexion).
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm text-[#1B4965]">Restoring Extension (0&deg;)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Straightening the knee completely (0 degrees) is the critical early objective for an efficient, limp-free walking gait. Practise pressing the back of the knee firmly down into the mattress and resting your heel on a rolled towel with nothing supporting the back of the knee.
+            </p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm text-[#1B4965]">Swelling &amp; Ice Management</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Post-operative swelling and mild warmth around the knee are normal physiological responses for 3 to 6 months. Regular cryotherapy (ice packs wrapped in a damp towel for 15–20 minutes, 4 times daily) and high leg elevation after exercise control joint effusion.
+            </p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm text-[#1B4965]">Achieving Flexion (90&deg; to 115&deg;+)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Aim for 90 degrees of knee bend before or shortly after week 2, progressing towards 110–120+ degrees over weeks 6 to 12. Seated heel slides and gentle upright stationary cycling (once flexion reaches ~95&deg;) safely build flexion and quadriceps endurance.
+            </p>
+          </div>
+        </div>
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs">
+          <span class="font-bold text-slate-700">Related Knee Procedures:</span>
+          <a href="/knee-replacement" class="font-bold text-[#1B4965] hover:underline">Total Knee Replacement &rarr;</a>
+          <a href="/robotic-knee-replacement" class="font-bold text-[#1B4965] hover:underline">MAKO Robotic Knee Replacement &rarr;</a>
+          <a href="/partial-knee-replacement" class="font-bold text-[#1B4965] hover:underline">Partial Knee Replacement &rarr;</a>
+          <a href="/computer-assisted-knee-replacement" class="font-bold text-[#1B4965] hover:underline">Computer-Navigated Knee Surgery &rarr;</a>
+        </div>
+      </section>
+
+      <section class="mb-10 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+        <h2 class="text-2xl font-black text-slate-900">Preparing for Joint Replacement: Checklist &amp; Advice</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-5 bg-slate-50 rounded-xl border border-slate-100 space-y-3">
+            <h3 class="font-bold text-slate-900 text-sm">What to Prepare at Home</h3>
+            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+              <li>&bull; Remove loose rugs, cables, and trip hazards from main walkways.</li>
+              <li>&bull; Arrange non-slip mats in the bathroom and consider a stable shower stool.</li>
+              <li>&bull; Stock up on easy-to-prepare meals and store essentials at waist height.</li>
+              <li>&bull; Ensure a stable chair with arms and firm cushion is available.</li>
+            </ul>
+          </div>
+          <div class="p-5 bg-slate-50 rounded-xl border border-slate-100 space-y-3">
+            <h3 class="font-bold text-slate-900 text-sm">What to Bring to Hospital</h3>
+            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+              <li>&bull; All current medications in their original labelled pharmacy boxes.</li>
+              <li>&bull; Supportive, flat walking shoes or slippers with firm non-slip rubber soles.</li>
+              <li>&bull; Loose, comfortable day clothes that easily accommodate joint dressings.</li>
+              <li>&bull; Personal toiletries, phone, and long charging lead.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-10 bg-rose-50/70 p-6 sm:p-8 rounded-2xl border border-rose-200 shadow-xs space-y-4">
+        <h3 class="text-lg font-black text-rose-950">When to Contact the Clinical Team Immediately</h3>
+        <p class="text-xs text-rose-900 leading-relaxed">
+          While serious complications are uncommon, you must contact the hospital ward, Mr Shankar's secretary, or emergency services immediately if you experience:
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-rose-900">
+          <li>&bull; Sudden, severe pain or swelling in the calf of either leg (potential DVT).</li>
+          <li>&bull; Sudden breathlessness, shortness of breath, or sharp chest pain (potential PE).</li>
+          <li>&bull; Spreading redness, heat, worsening wound leakage, foul discharge, or high fever (&gt;38&deg;C).</li>
+          <li>&bull; Sudden inability to bear weight through the operated leg or acute joint dislocation.</li>
+        </ul>
+      </section>
+
+      <section class="mb-10 space-y-6">
+        <div class="flex justify-between items-center">
+          <h2 class="text-2xl font-black text-slate-900">Downloadable Clinical Rehabilitation Protocols</h2>
+          <span class="text-xs text-slate-500 hidden sm:inline">PDF format &bull; Clinically approved</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] uppercase font-bold text-[#1B4965] bg-[#EAF1F6] px-2.5 py-0.5 rounded">Hip Joint</span>
+              <span class="text-xs text-slate-400 font-semibold">Day 0 to Week 12</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Total Hip Replacement Rehabilitation</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Comprehensive day-by-day mobilisation guide, stair technique, sleeping postures, and safe hip precautions following anterior, posterior, or Rottinger approach.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] uppercase font-bold text-[#1B4965] bg-[#EAF1F6] px-2.5 py-0.5 rounded">Knee Joint</span>
+              <span class="text-xs text-slate-400 font-semibold">Day 0 to Week 12+</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Total &amp; Robotic Knee Arthroplasty Protocol</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Structured recovery pathway focusing on early extension restoration, swelling control, quad reactivation, and progressive flexion milestones.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] uppercase font-bold text-[#1B4965] bg-[#EAF1F6] px-2.5 py-0.5 rounded">Knee Joint</span>
+              <span class="text-xs text-slate-400 font-semibold">Day 0 to Week 8</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Partial (Unicompartmental) Knee Protocol</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Structured recovery programme taking advantage of preserved cruciate ligaments and minimal muscle disruption.</p>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] uppercase font-bold text-[#1B4965] bg-[#EAF1F6] px-2.5 py-0.5 rounded">Knee Joint</span>
+              <span class="text-xs text-slate-400 font-semibold">Day 0 to Week 6</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Knee Arthroscopy &amp; Meniscal Repair Protocol</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Post-operative guide following keyhole knee surgery, meniscal debridement or suture repair, and biological cartilage care.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-10 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+        <h2 class="text-2xl font-black text-slate-900">Patient FAQs</h2>
+        <div class="space-y-4">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">Why should I consider private treatment?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Private appointments and treatment can usually be arranged with minimal delay at Spire Hartswood Hospital or Nuffield Health Brentwood Hospital. The consultant you choose—Mr Shankar—personally oversees every stage of your clinical pathway, including clinical assessment, detailed review of investigations (weight-bearing X-rays, MRI, CT), performing the surgery itself, and conducting all follow-up care. Where inpatient hospital care is required, private hospitals provide comfortable, en-suite private rooms with dedicated nursing and dedicated post-operative physiotherapy.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">What happens at my first visit?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">During your initial consultation, Mr Shankar will take a full medical history, discuss your joint symptoms, mobility limitations, and lifestyle expectations, and perform a thorough clinical examination of your hip or knee. If imaging is required, weight-bearing digital X-rays can be arranged on the day of your consultation at the hospital; if an MRI scan is indicated, it might take place on the same day or be scheduled for another day depending on scanner availability and insurance authorisation. Mr Shankar will discuss your diagnosis in clear terms, outline both non-surgical and surgical options, and provide personalised recommendations with follow-up arranged as needed.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">Do I need a GP referral to book a private consultation?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">If you have private medical insurance, most insurance policies require a GP referral letter prior to authorising your consultation. However, if you are self-funding your treatment, a GP referral is welcomed but not strictly essential—you can book directly with Mr Shankar's secretary. In all cases, Mr Shankar keeps your GP informed of all findings, investigations, and treatment plans with your consent.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">Where does Mr Shankar hold his private consultations and operating lists?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Mr Shankar conducts private consultations and surgery at Spire Hartswood Hospital and Nuffield Health Brentwood Hospital in Brentwood, Essex. Both hospitals offer rapid on-site diagnostic imaging (MRI, CT, ultrasound, digital X-ray), advanced laminar-flow ultra-clean operating theatres, dedicated joint replacement surgical teams, and private en-suite rooms.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">How much does a private self-funded consultation cost?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">For patients self-funding their care without private medical insurance, Mr Shankar's outpatient consultation fees are transparent and capped: First Appointment (Initial Consultation) is &pound;250, and Follow-Up Appointment is &pound;200. If diagnostic investigations (such as weight-bearing X-rays or MRI) are indicated, or if surgical treatment is recommended, these are quoted transparently by the hospital (Spire Hartswood or Nuffield Health Brentwood) with no hidden fees.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">Will my private health insurance cover the cost of my treatment?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Often, yes—subject to the specific terms and excess of your policy. Mr Shankar is fee-assured and fully recognised by all major UK private medical insurance companies, including Bupa, AXA Health, Aviva, Vitality, WPA, Cigna, Healix, and Police Mutual. Please contact your insurer prior to your appointment to obtain pre-authorisation and confirm that Mr Shankar and your chosen hospital (Spire Hartswood or Nuffield Brentwood) are covered. Our practice team can assist with procedural codes and practical paperwork where needed.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs mb-10">
         <h2 class="text-xl font-bold text-slate-900 mb-4">Dedicated Patient Guides &amp; Hospital Pathways</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -6181,13 +6492,13 @@ const pageDefinitions = [
   // 17. Hip Replacement Recovery
   {
     path: 'hip-replacement-recovery',
-    title: 'Hip Replacement Recovery & Rehabilitation Guide | Mr Shivakumar Shankar',
-    description: 'Evidence-based hip replacement recovery and rehabilitation guide by Mr Shivakumar Shankar in London & Essex: walking milestones, physiotherapy, driving, and return to work.',
+    title: 'Hip Replacement Recovery Timeline & Guide | Mr Shivakumar Shankar',
+    description: 'Hip replacement recovery guide by Mr Shivakumar Shankar, covering walking, physiotherapy, recovery milestones, driving and returning to everyday activities.',
     canonical: 'https://www.shivakumarshankar.co.uk/hip-replacement-recovery',
     customJsonLd: generateStandardPageJsonLd({
       canonical: 'https://www.shivakumarshankar.co.uk/hip-replacement-recovery',
-      title: 'Hip Replacement Recovery & Rehabilitation Guide | Mr Shivakumar Shankar',
-      description: 'Evidence-based hip replacement recovery and rehabilitation guide by Mr Shivakumar Shankar in London & Essex: walking milestones, physiotherapy, driving, and return to work.',
+      title: 'Hip Replacement Recovery Timeline & Guide | Mr Shivakumar Shankar',
+      description: 'Hip replacement recovery guide by Mr Shivakumar Shankar, covering walking, physiotherapy, recovery milestones, driving and returning to everyday activities.',
       breadcrumbs: [
         { name: 'Patient Information', href: '/patient-information' },
         { name: 'Hip Replacement Recovery Guide', href: '/hip-replacement-recovery' }
@@ -6305,13 +6616,13 @@ const pageDefinitions = [
   // 18. Knee Replacement Recovery
   {
     path: 'knee-replacement-recovery',
-    title: 'Knee Replacement Rehabilitation & Recovery Guide | Mr Shivakumar Shankar',
-    description: 'Comprehensive knee replacement rehabilitation and recovery timeline by Mr Shivakumar Shankar in London & Essex: knee extension, flexion exercises, swelling control, and driving.',
+    title: 'Knee Replacement Recovery Timeline & Guide | Mr Shivakumar Shankar',
+    description: 'Knee replacement recovery guide by Mr Shivakumar Shankar, covering rehabilitation milestones, swelling, knee movement, physiotherapy and returning to daily activities.',
     canonical: 'https://www.shivakumarshankar.co.uk/knee-replacement-recovery',
     customJsonLd: generateStandardPageJsonLd({
       canonical: 'https://www.shivakumarshankar.co.uk/knee-replacement-recovery',
-      title: 'Knee Replacement Rehabilitation & Recovery Guide | Mr Shivakumar Shankar',
-      description: 'Comprehensive knee replacement rehabilitation and recovery timeline by Mr Shivakumar Shankar in London & Essex: knee extension, flexion exercises, swelling control, and driving.',
+      title: 'Knee Replacement Recovery Timeline & Guide | Mr Shivakumar Shankar',
+      description: 'Knee replacement recovery guide by Mr Shivakumar Shankar, covering rehabilitation milestones, swelling, knee movement, physiotherapy and returning to daily activities.',
       breadcrumbs: [
         { name: 'Patient Information', href: '/patient-information' },
         { name: 'Knee Replacement Recovery Guide', href: '/knee-replacement-recovery' }
@@ -6449,24 +6760,59 @@ const pageDefinitions = [
     }),
     bodyHtml: renderPageShell(
       'preparing-for-surgery',
-      'Patient Preparation Guide • Hospital Pathway',
-      'Preparing for Hip or Knee Surgery',
-      'Essential guidance for patients undergoing joint replacement: pre-assessment checks, stopping medications safely, preparing your home, and what to pack for hospital.',
+      'Pre-Operative Preparation',
+      'Preparing for Joint Replacement Surgery',
+      'Everything you need to know before coming to hospital: pre-assessment medical checks, medication management, home environment preparation, hospital packing list, and smoking cessation.',
       `
-      ${renderCardGrid([
-        {
-          title: 'Pre-Assessment Clinic',
-          desc: 'Blood tests, ECG, MRSA swabs, and consultation with the anaesthetic team to ensure medical fitness for surgery.'
-        },
-        {
-          title: 'Home Preparation',
-          desc: 'Clear pathways, remove loose rugs, arrange ground-floor recovery sleeping if stairs are difficult, and organise assistance.'
-        },
-        {
-          title: 'Hospital Bag Checklist',
-          desc: 'Loose comfortable clothing, supportive flat shoes, current medications in original boxes, and toiletries.'
-        }
-      ])}
+      <section class="mb-8 p-4 bg-[#FFFBEB] rounded-xl border border-[#FDE68A] text-xs text-amber-900 leading-relaxed">
+        <strong>Important Clinical Notice:</strong> Recovery rates vary from person to person depending on general health, bone quality, muscular strength, and surgical approach. Always follow the explicit instructions and post-operative guidance given by your treating clinical and surgical team.
+      </section>
+
+      <nav aria-label="Patient Information Hub Sections" class="mb-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <a href="/hip-replacement-recovery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Hip Recovery</a>
+        <a href="/knee-replacement-recovery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Knee Recovery</a>
+        <a href="/preparing-for-surgery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-[#1B4965] text-white border-[#1B4965] shadow-xs">Preparing for Surgery</a>
+        <a href="/frequently-asked-questions" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Patient FAQs</a>
+        <a href="/physio-protocols" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200 col-span-2 sm:col-span-1">Physio Protocols</a>
+      </nav>
+
+      <section class="mb-10 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-6">
+        <h2 class="text-2xl font-black text-slate-900">Preparing for Joint Replacement: Checklist &amp; Advice</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-5 bg-slate-50 rounded-xl border border-slate-100 space-y-3">
+            <h3 class="font-bold text-slate-900 text-sm">What to Prepare at Home</h3>
+            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+              <li>&bull; Remove loose rugs, cables, and trip hazards from main walkways.</li>
+              <li>&bull; Arrange non-slip mats in the bathroom and consider a stable shower stool.</li>
+              <li>&bull; Stock up on easy-to-prepare meals and store essentials at waist height.</li>
+              <li>&bull; Ensure a stable chair with arms and firm cushion is available.</li>
+            </ul>
+          </div>
+          <div class="p-5 bg-slate-50 rounded-xl border border-slate-100 space-y-3">
+            <h3 class="font-bold text-slate-900 text-sm">What to Bring to Hospital</h3>
+            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+              <li>&bull; All current medications in their original labelled pharmacy boxes.</li>
+              <li>&bull; Supportive, flat walking shoes or slippers with firm non-slip rubber soles.</li>
+              <li>&bull; Loose, comfortable day clothes that easily accommodate joint dressings.</li>
+              <li>&bull; Personal toiletries, phone, and long charging lead.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-10 bg-rose-50/70 p-6 sm:p-8 rounded-2xl border border-rose-200 shadow-xs space-y-4">
+        <h3 class="text-lg font-black text-rose-950">When to Contact the Clinical Team Immediately</h3>
+        <p class="text-xs text-rose-900 leading-relaxed">
+          While serious complications are uncommon, you must contact the hospital ward, Mr Shankar's secretary, or emergency services immediately if you experience:
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-rose-900">
+          <li>&bull; Sudden, severe pain or swelling in the calf of either leg (potential DVT).</li>
+          <li>&bull; Sudden breathlessness, shortness of breath, or sharp chest pain (potential PE).</li>
+          <li>&bull; Spreading redness, heat, worsening wound leakage, foul discharge, or high fever (&gt;38&deg;C).</li>
+          <li>&bull; Sudden inability to bear weight through the operated leg or acute joint dislocation.</li>
+        </ul>
+      </section>
+
       <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs mb-10 space-y-3">
         <h2 class="text-xl font-bold text-slate-900">Hospital Pre-Admission Support in Brentwood</h2>
         <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -6495,27 +6841,114 @@ const pageDefinitions = [
     }),
     bodyHtml: renderPageShell(
       'frequently-asked-questions',
-      'Frequently Asked Questions • Practice FAQ',
+      'Patient Questions',
       'Frequently Asked Questions (FAQs)',
-      'Clear, authoritative answers to common patient questions covering private medical insurance pre-authorisation, self-pay fixed price packages, hospital stay, anaesthesia, and post-operative recovery.',
+      'Clear, expert answers to common questions regarding private consultations, fees, health insurance, surgical planning, hospital stays, and aftercare under Mr Shivakumar Shankar.',
       `
-      ${renderCardGrid([
-        {
-          title: 'Private Health Insurance',
-          desc: 'Mr Shankar is recognised by all major UK medical insurers including Bupa, AXA Health, Aviva, Vitality, and WPA.'
-        },
-        {
-          title: 'Self-Pay Package Quotes',
-          desc: 'Fixed-price surgical packages with zero hidden costs are provided directly by Spire Hartswood and Nuffield Health Brentwood.'
-        },
-        {
-          title: 'Anaesthetic Choices',
-          desc: 'Most joint replacements are performed using spinal anaesthesia with light sedation, avoiding general anaesthetic grogginess.'
-        }
-      ])}
-      <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs mb-10 space-y-4">
-        <h2 class="text-2xl font-black text-slate-900">Patient Questions &amp; Answers</h2>
+      <section class="mb-8 p-4 bg-[#FFFBEB] rounded-xl border border-[#FDE68A] text-xs text-amber-900 leading-relaxed">
+        <strong>Important Clinical Notice:</strong> Recovery rates vary from person to person depending on general health, bone quality, muscular strength, and surgical approach. Always follow the explicit instructions and post-operative guidance given by your treating clinical and surgical team.
+      </section>
+
+      <nav aria-label="Patient Information Hub Sections" class="mb-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <a href="/hip-replacement-recovery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Hip Recovery</a>
+        <a href="/knee-replacement-recovery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Knee Recovery</a>
+        <a href="/preparing-for-surgery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Preparing for Surgery</a>
+        <a href="/frequently-asked-questions" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-[#1B4965] text-white border-[#1B4965] shadow-xs">Patient FAQs</a>
+        <a href="/physio-protocols" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200 col-span-2 sm:col-span-1">Physio Protocols</a>
+      </nav>
+
+      <section class="mb-10 bg-rose-50/70 p-6 sm:p-8 rounded-2xl border border-rose-200 shadow-xs space-y-4">
+        <h3 class="text-lg font-black text-rose-950">When to Contact the Clinical Team Immediately</h3>
+        <p class="text-xs text-rose-900 leading-relaxed">
+          While serious complications are uncommon, you must contact the hospital ward, Mr Shankar's secretary, or emergency services immediately if you experience:
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-rose-900">
+          <li>&bull; Sudden, severe pain or swelling in the calf of either leg (potential DVT).</li>
+          <li>&bull; Sudden breathlessness, shortness of breath, or sharp chest pain (potential PE).</li>
+          <li>&bull; Spreading redness, heat, worsening wound leakage, foul discharge, or high fever (&gt;38&deg;C).</li>
+          <li>&bull; Sudden inability to bear weight through the operated leg or acute joint dislocation.</li>
+        </ul>
+      </section>
+
+      <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs mb-10 space-y-6">
+        <h2 class="text-2xl font-black text-slate-900">Patient FAQs</h2>
         <div class="space-y-4">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">Why should I consider private treatment?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Private appointments and treatment can usually be arranged with minimal delay at Spire Hartswood Hospital or Nuffield Health Brentwood Hospital. The consultant you choose—Mr Shankar—personally oversees every stage of your clinical pathway, including clinical assessment, detailed review of investigations (weight-bearing X-rays, MRI, CT), performing the surgery itself, and conducting all follow-up care. Where inpatient hospital care is required, private hospitals provide comfortable, en-suite private rooms with dedicated nursing and dedicated post-operative physiotherapy.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">What happens at my first visit?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">During your initial consultation, Mr Shankar will take a full medical history, discuss your joint symptoms, mobility limitations, and lifestyle expectations, and perform a thorough clinical examination of your hip or knee. If imaging is required, weight-bearing digital X-rays can be arranged on the day of your consultation at the hospital; if an MRI scan is indicated, it might take place on the same day or be scheduled for another day depending on scanner availability and insurance authorisation. Mr Shankar will discuss your diagnosis in clear terms, outline both non-surgical and surgical options, and provide personalised recommendations with follow-up arranged as needed.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">Do I need a GP referral to book a private consultation?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">If you have private medical insurance, most insurance policies require a GP referral letter prior to authorising your consultation. However, if you are self-funding your treatment, a GP referral is welcomed but not strictly essential—you can book directly with Mr Shankar's secretary. In all cases, Mr Shankar keeps your GP informed of all findings, investigations, and treatment plans with your consent.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">Where does Mr Shankar hold his private consultations and operating lists?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Mr Shankar conducts private consultations and surgery at Spire Hartswood Hospital and Nuffield Health Brentwood Hospital in Brentwood, Essex. Both hospitals offer rapid on-site diagnostic imaging (MRI, CT, ultrasound, digital X-ray), advanced laminar-flow ultra-clean operating theatres, dedicated joint replacement surgical teams, and private en-suite rooms.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">How much does a private self-funded consultation cost?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">For patients self-funding their care without private medical insurance, Mr Shankar's outpatient consultation fees are transparent and capped: First Appointment (Initial Consultation) is &pound;250, and Follow-Up Appointment is &pound;200. If diagnostic investigations (such as weight-bearing X-rays or MRI) are indicated, or if surgical treatment is recommended, these are quoted transparently by the hospital (Spire Hartswood or Nuffield Health Brentwood) with no hidden fees.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">Will my private health insurance cover the cost of my treatment?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Often, yes—subject to the specific terms and excess of your policy. Mr Shankar is fee-assured and fully recognised by all major UK private medical insurance companies, including Bupa, AXA Health, Aviva, Vitality, WPA, Cigna, Healix, and Police Mutual. Please contact your insurer prior to your appointment to obtain pre-authorisation and confirm that Mr Shankar and your chosen hospital (Spire Hartswood or Nuffield Brentwood) are covered. Our practice team can assist with procedural codes and practical paperwork where needed.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">I do not have private medical insurance but would like private care (Self-funding options)?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Self-funded appointments and treatments are warmly welcomed. Outpatient consultations are fixed at &pound;250 for your first visit and &pound;200 for follow-up appointments. For surgical procedures—such as conventional and computer-navigated joint replacement at Spire Hartswood, or MAKO robotic-assisted joint replacement at Nuffield Brentwood, as well as partial knee replacement and knee arthroscopy—both hospitals provide transparent 'fixed-price packages'. These packages bundle the consultant surgeon fee, anaesthetist fee, hospital stay, implants, drugs, standard aftercare, and follow-up with no unexpected surprises. Both hospitals also offer flexible finance options to spread hospital charges over time (subject to status).</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">How is my surgery planned?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">After consultation and review of your diagnostic imaging, Mr Shankar will discuss all management options, from physiotherapy and targeted joint injections to surgical repair or replacement. If surgery is agreed, a convenient date is arranged with the hospital. A pre-operative assessment is completed by the hospital nursing and anaesthetic team to ensure medical readiness, check routine bloods, and review your health history. If robotic-assisted surgery is chosen, specialised 3D CT modelling is obtained prior to surgery to map your individual anatomy. You will also meet your consultant anaesthetist on the day of surgery.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">Who actually performs the surgery?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Your surgery is performed personally by your treating consultant, Mr Shivakumar Shankar, supported by an experienced hospital surgical team and consultant anaesthetist. In private care, your operation is never delegated to junior surgical trainees; Mr Shankar carries out the procedure himself and visits you on the ward to review your immediate progress.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">What shall I bring into hospital on the day of admission?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Please bring your current medications (in their original labelled pharmacy boxes, including inhalers and eye drops), comfortable nightwear, loose-fitting clothing that is easy to put on over dressings, toiletries, and supportive flat shoes or slippers with good non-slip rubber grip for walking practice. You may bring a mobile phone, tablet, and charger. Please avoid bringing valuable jewellery or large sums of cash. The hospital provides all essential towels, bedding, crutches, and mobility aids.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">Will I have scars after surgery?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Joint replacement and keyhole surgery do require skin incisions, but Mr Shankar utilises refined minimally invasive and muscle-sparing approaches designed to keep surgical incisions as neat and small as safely possible. Wounds are meticulously closed using subcuticular (under-the-skin) dissolvable sutures and modern surgical adhesives where appropriate, avoiding external clips or stitches that need painful removal. Waterproof dressings protect the incision while showering, and clear advice on wound care, scar massage, and healing is provided before discharge.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">What are the risks of surgery?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">All surgical procedures carry potential risks, which Mr Shankar discusses thoroughly and candidly with you as part of informed consent. While modern joint replacement and arthroscopy are among the most successful, life-transforming operations in modern medicine, potential risks include infection, blood clots (deep vein thrombosis / pulmonary embolism), nerve or blood vessel injury, stiffness, bleeding, or component loosening over the longer term. Serious complications are uncommon, and rigorous protocols—including ultra-clean laminar airflow theatres, antibiotic prophylaxis, mechanical calf pumps, and chemical blood-thinners—are routinely implemented to minimise risk.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">What happens after surgery and during hospital recovery?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Immediately after your procedure, you will be cared for in the recovery suite before returning to your private room. Under modern Enhanced Recovery After Surgery (ERAS) protocols, early mobilisation is encouraged: our dedicated orthopaedic physiotherapist will help you stand and take your first steps—often on the day of surgery or early the following morning. You will be given clear written aftercare instructions, pain relief medication, and home exercise plans before discharge. If you have any questions after returning home, 24/7 ward telephone support is available directly from the hospital, alongside ongoing support from Mr Shankar's secretary.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">How much time do I need off work and driving?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Recovery timelines depend on your procedure and the physical nature of your occupation. For keyhole knee arthroscopy, patients in sedentary desk roles often return within 1 to 2 weeks. For hip or knee replacement, patients with desk-based or remote work frequently resume within 4 to 6 weeks, whereas those in physically demanding or manual jobs may require 8 to 12 weeks. Return to driving typically occurs around 4 to 6 weeks for joint replacement, once you have discontinued strong pain medications and can perform an emergency brake safely. Mr Shankar will provide tailored advice and medical fit certificates.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">How does smoking or vaping affect the operation and healing?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Smoking and nicotine (including e-cigarettes and nicotine patches) reduce blood flow, impair tissue oxygenation, slow wound healing, and significantly increase the risk of chest infections and deep wound complications. In joint replacement, nicotine also impairs the biological bonding of bone to the implant surface. Stopping smoking as early as possible prior to surgery—and remaining smoke-free during the healing phase—greatly reduces anaesthetic and surgical risks and improves long-term outcomes. Mr Shankar can advise on support and cessation resources.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">What is the difference between robotic-assisted surgery and conventional joint replacement?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Robotic technology does not replace the surgeon; rather, it serves as a precision navigational instrument guided by Mr Shankar. It uses pre-operative 3D CT modelling and intra-operative sensory mapping to support precise execution of the planned implant position, balance soft tissues throughout full movement, and preserve bone.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">Why was Mr Shankar's robotic hip surgery recognised as a regional first?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Mr Shankar was the first orthopaedic surgeon in the Essex and North East London region to perform computer-assisted and robotic total hip replacement. His international fellowship training at the Golden Jubilee National Hospital in Glasgow and European centres gave him dedicated expertise in computer navigation and robotic arthroplasty.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">What are the advantages of minimally invasive and muscle-sparing hip surgery?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Approaches like the Direct Anterior Approach (which Mr Shankar refined in Germany) and the Rottinger muscle-sparing approach (France) access the hip joint by working between natural muscular planes rather than detaching or cutting major muscles. This results in less soft tissue trauma, lower blood loss, reduced post-operative pain, greater joint stability, and quicker return to unassisted walking.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
+            <h3 class="font-bold text-slate-900 text-sm">How do I know if I need a Total Knee Replacement or a Partial Knee Replacement?</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">If arthritis is confined strictly to one compartment of your knee (such as the medial inside or patellofemoral kneecap) and your cruciate ligaments are healthy, you may be an excellent candidate for a partial (unicompartmental) knee replacement. If multiple compartments are arthritic, a total knee replacement provides the most reliable and durable pain relief. Mr Shankar conducts careful clinical examination and specialised weight-bearing imaging to recommend the ideal solution.</p>
+          </div>
           ${HOMEPAGE_AND_HUB_FAQS.map(faq => `
             <div class="p-4 bg-slate-50 rounded-xl border border-slate-100 space-y-2">
               <h3 class="font-bold text-slate-900 text-sm">${faq.question}</h3>
@@ -6551,24 +6984,100 @@ const pageDefinitions = [
     }),
     bodyHtml: renderPageShell(
       'physio-protocols',
-      'Downloadable PDF Protocols • Rehabilitation',
-      'Physiotherapy Protocols &amp; Rehabilitation Guidelines',
-      'Downloadable step-by-step physiotherapy protocols authored by Mr Shivakumar Shankar to guide your post-operative recovery and optimise joint range of motion.',
+      'Physiotherapy &amp; Rehabilitation',
+      'Physiotherapy Protocols &amp; Rehabilitation Guides',
+      'Structured clinical physiotherapy pathways and downloadable patient PDF protocols for hip replacement, total knee replacement, partial knee replacement, and knee arthroscopy.',
       `
-      ${renderCardGrid([
-        {
-          title: 'Total Hip Replacement Protocol',
-          desc: 'Phase 1 to Phase 4 progressive rehabilitation from initial bed exercises to advanced gait and balance training.'
-        },
-        {
-          title: 'Total Knee Replacement Protocol',
-          desc: 'Active extension restoration, quadriceps reactivation, and progressive knee flexion milestones.'
-        },
-        {
-          title: 'Knee Arthroscopy Protocol',
-          desc: 'Rapid keyhole meniscal recovery guidelines for immediate day-case discharge and return to sports.'
-        }
-      ])}
+      <section class="mb-8 p-4 bg-[#FFFBEB] rounded-xl border border-[#FDE68A] text-xs text-amber-900 leading-relaxed">
+        <strong>Important Clinical Notice:</strong> Recovery rates vary from person to person depending on general health, bone quality, muscular strength, and surgical approach. Always follow the explicit instructions and post-operative guidance given by your treating clinical and surgical team.
+      </section>
+
+      <nav aria-label="Patient Information Hub Sections" class="mb-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <a href="/hip-replacement-recovery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Hip Recovery</a>
+        <a href="/knee-replacement-recovery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Knee Recovery</a>
+        <a href="/preparing-for-surgery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Preparing for Surgery</a>
+        <a href="/frequently-asked-questions" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Patient FAQs</a>
+        <a href="/physio-protocols" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-[#1B4965] text-white border-[#1B4965] shadow-xs col-span-2 sm:col-span-1">Physio Protocols</a>
+      </nav>
+
+      <section class="mb-10 bg-rose-50/70 p-6 sm:p-8 rounded-2xl border border-rose-200 shadow-xs space-y-4">
+        <h3 class="text-lg font-black text-rose-950">When to Contact the Clinical Team Immediately</h3>
+        <p class="text-xs text-rose-900 leading-relaxed">
+          While serious complications are uncommon, you must contact the hospital ward, Mr Shankar's secretary, or emergency services immediately if you experience:
+        </p>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-rose-900">
+          <li>&bull; Sudden, severe pain or swelling in the calf of either leg (potential DVT).</li>
+          <li>&bull; Sudden breathlessness, shortness of breath, or sharp chest pain (potential PE).</li>
+          <li>&bull; Spreading redness, heat, worsening wound leakage, foul discharge, or high fever (&gt;38&deg;C).</li>
+          <li>&bull; Sudden inability to bear weight through the operated leg or acute joint dislocation.</li>
+        </ul>
+      </section>
+
+      <section class="mb-10 space-y-6">
+        <div class="flex justify-between items-center">
+          <h2 class="text-2xl font-black text-slate-900">Downloadable Clinical Rehabilitation Protocols</h2>
+          <span class="text-xs text-slate-500 hidden sm:inline">PDF format &bull; Clinically approved</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] uppercase font-bold text-[#1B4965] bg-[#EAF1F6] px-2.5 py-0.5 rounded">Hip Joint</span>
+              <span class="text-xs text-slate-400 font-semibold">Day 0 to Week 12</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Total Hip Replacement Rehabilitation</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Comprehensive day-by-day mobilisation guide, stair technique, sleeping postures, and safe hip precautions following anterior, posterior, or Rottinger approach.</p>
+            <ul class="text-xs text-slate-600 space-y-1 pt-2 border-t border-slate-100">
+              <li>&bull; Same-day bed-to-chair transfer and assisted walking with crutches</li>
+              <li>&bull; Independent stair negotiation prior to hospital discharge</li>
+              <li>&bull; Transition to single crutch/cane at 2 to 4 weeks</li>
+              <li>&bull; Unrestricted gentle walking around 4 weeks and return to driving after 6 weeks</li>
+            </ul>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] uppercase font-bold text-[#1B4965] bg-[#EAF1F6] px-2.5 py-0.5 rounded">Knee Joint</span>
+              <span class="text-xs text-slate-400 font-semibold">Day 0 to Week 12+</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Total &amp; Robotic Knee Arthroplasty Protocol</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Structured recovery pathway focusing on early extension restoration, swelling control, quad reactivation, and progressive flexion milestones.</p>
+            <ul class="text-xs text-slate-600 space-y-1 pt-2 border-t border-slate-100">
+              <li>&bull; Immediate full knee extension and passive flexion to 90 degrees</li>
+              <li>&bull; Active straight leg raise without extensor lag by Day 3</li>
+              <li>&bull; Static exercise bike cycling and return to driving after 6 weeks</li>
+              <li>&bull; Return to recreational walking, swimming, and golf at 8 to 12 weeks</li>
+            </ul>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] uppercase font-bold text-[#1B4965] bg-[#EAF1F6] px-2.5 py-0.5 rounded">Knee Joint</span>
+              <span class="text-xs text-slate-400 font-semibold">Day 0 to Week 8</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Partial (Unicompartmental) Knee Protocol</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Structured recovery programme taking advantage of preserved cruciate ligaments and minimal muscle disruption.</p>
+            <ul class="text-xs text-slate-600 space-y-1 pt-2 border-t border-slate-100">
+              <li>&bull; Weight-bearing as tolerated within hours of surgery</li>
+              <li>&bull; Rapid quad firing with minimal post-operative bruising</li>
+              <li>&bull; Weaning off crutches typically by Week 2 to 3</li>
+              <li>&bull; Return to driving after 6 weeks and low-impact sports by Week 6 to 8</li>
+            </ul>
+          </div>
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex justify-between items-center">
+              <span class="text-[10px] uppercase font-bold text-[#1B4965] bg-[#EAF1F6] px-2.5 py-0.5 rounded">Knee Joint</span>
+              <span class="text-xs text-slate-400 font-semibold">Day 0 to Week 6</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-base">Knee Arthroscopy &amp; Meniscal Repair Protocol</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Post-operative guide following keyhole knee surgery, meniscal debridement or suture repair, and biological cartilage care.</p>
+            <ul class="text-xs text-slate-600 space-y-1 pt-2 border-t border-slate-100">
+              <li>&bull; Ice, elevation, and compression for initial 48-72 hours</li>
+              <li>&bull; Immediate active range-of-motion exercises</li>
+              <li>&bull; Normal gait restoration within 7 to 14 days</li>
+              <li>&bull; Return to running and sports-specific drills at 4 to 8 weeks</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs mb-10 space-y-3">
         <h2 class="text-xl font-bold text-slate-900">Related Recovery Guides &amp; Hospital Physiotherapy</h2>
         <div class="flex flex-wrap gap-3 text-xs">
@@ -6600,59 +7109,132 @@ const pageDefinitions = [
     }),
     bodyHtml: renderPageShell(
       'hospitals-overview',
-      'Consulting Locations • London & Essex',
-      'Hospitals &amp; Consulting Locations',
-      'Mr Shivakumar Shankar consults and operates across private and NHS hospital facilities in Essex and North East London, providing convenient access for London and Essex patients.',
+      'Hospital Affiliations',
+      'Hospitals &amp; Practice Locations in London &amp; Essex',
+      'Clear overview of Mr Shivakumar Shankar\'s NHS and private hospital locations across London and Essex. Mr Shankar holds a substantive NHS consultant appointment at BHRUT and conducts private practice at Spire Hartswood and Nuffield Brentwood Hospitals.',
       `
-      <section id="private-practice-locations" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs mb-10">
-        <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Private Practice Locations</h2>
-        <p class="text-xs sm:text-sm text-slate-600 mb-6">
-          Mr Shivakumar Shankar holds independent practising privileges for private outpatient consultations and surgery at two private hospitals in Brentwood, Essex:
-        </p>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-3">
-            <h3 class="text-lg font-bold text-slate-900"><a href="/nuffield-brentwood-hospital" class="hover:text-[#1B4965] hover:underline">Nuffield Health Brentwood Hospital</a></h3>
-            <p class="text-xs text-slate-700 font-semibold">Shenfield Road, Brentwood, Essex CM15 8EH &bull; Tel: 01277 695 695</p>
-            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
-              <li>MAKO robotic-assisted hip and knee replacement.</li>
-              <li>Conventional and other appropriate hip and knee procedures.</li>
-            </ul>
-            <div class="flex flex-wrap gap-2 pt-2">
-              <a href="https://www.nuffieldhealth.com/consultants/mr-shivakumar-shankar" target="_blank" rel="noopener noreferrer" class="bg-white border border-slate-300 text-[#1B4965] px-3 py-1.5 rounded-lg text-xs font-bold">Official Nuffield Profile &rarr;</a>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=Nuffield+Health+Brentwood+Hospital,Shenfield+Road,Brentwood,Essex,CM15+8EH" target="_blank" rel="noopener noreferrer" class="bg-white border border-slate-300 text-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold">Google Maps Directions &rarr;</a>
-              <a href="/nuffield-brentwood-hospital" class="bg-[#1B4965] text-white px-3 py-1.5 rounded-lg text-xs font-bold">Hospital Guide &rarr;</a>
-            </div>
+      <section class="mb-12 p-6 bg-white rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <span class="text-xs uppercase font-extrabold text-[#1B4965] tracking-wider block mb-1">Clinical Practice Structure</span>
+          <h2 class="text-xl font-black text-slate-900">Distinct NHS and Private Hospital Services</h2>
+          <p class="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
+            Patients can consult Mr Shankar privately at Spire Hartswood Hospital or Nuffield Health Brentwood Hospital in Brentwood, Essex. NHS patients are treated within Barking, Havering and Redbridge University Hospitals NHS Trust at Queen's and King George Hospitals via GP referral.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">Private Practice: Brentwood</span>
+          <span class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-800 border border-sky-200 text-xs font-bold">NHS Trust: BHRUT</span>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <!-- PRIVATE HOSPITALS COLUMN -->
+        <section id="private-practice-locations" class="space-y-6">
+          <div class="border-b-2 border-[#1B4965] pb-2 flex items-center justify-between">
+            <h3 class="text-xl font-black text-slate-900">Private Practice Locations</h3>
+            <span class="text-xs uppercase font-bold text-[#1B4965] bg-[#EAF1F6] px-2.5 py-0.5 rounded">Insured &amp; Self-Paying</span>
           </div>
-          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 space-y-3">
-            <h3 class="text-lg font-bold text-slate-900"><a href="/spire-hartswood-hospital" class="hover:text-[#1B4965] hover:underline">Spire Hartswood Hospital</a></h3>
-            <p class="text-xs text-slate-700 font-semibold">Eagle Way, Great Warley, Brentwood, Essex CM13 3LE &bull; Tel: 01277 266 766</p>
+
+          <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <div class="flex justify-between items-start">
+              <div>
+                <h4 class="text-lg font-black text-slate-900"><a href="/spire-hartswood-hospital" class="hover:text-[#1B4965] hover:underline">Spire Hartswood Hospital</a></h4>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">Brentwood, Essex &bull; CM13 3LE &bull; Tel: 01277 266 766</p>
+              </div>
+              <a href="/spire-hartswood-hospital" class="text-xs font-bold text-[#1B4965] hover:underline">View Full Details &rarr;</a>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Eagle Way, Great Warley, Brentwood, Essex CM13 3LE. State-of-the-art laminar airflow theatres, conventional and optical computer-navigated hip and knee replacement (MAKO robotic-assisted surgery not currently available at Spire Hartswood), on-site MRI/CT diagnostics, dedicated inpatient physiotherapy, and en-suite private rooms. 5 minutes from Brentwood Station (Elizabeth Line).
+            </p>
             <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
               <li>Conventional and computer-navigated hip and knee replacement.</li>
               <li>Knee arthroscopy and other appropriate procedures.</li>
               <li>MAKO robotic surgery is not available at this hospital.</li>
             </ul>
-            <div class="flex flex-wrap gap-2 pt-2">
-              <a href="https://www.spirehealthcare.com/consultant-profiles/mr-shivakumar-shankar-c6038414/" target="_blank" rel="noopener noreferrer" class="bg-white border border-slate-300 text-[#1B4965] px-3 py-1.5 rounded-lg text-xs font-bold">Official Spire Profile &rarr;</a>
-              <a href="https://www.google.com/maps/dir/?api=1&destination=Spire+Hartswood+Hospital,Eagle+Way,Great+Warley,Brentwood,Essex,CM13+3LE" target="_blank" rel="noopener noreferrer" class="bg-white border border-slate-300 text-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold">Google Maps Directions &rarr;</a>
-              <a href="/spire-hartswood-hospital" class="bg-[#1B4965] text-white px-3 py-1.5 rounded-lg text-xs font-bold">Hospital Guide &rarr;</a>
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <a href="https://appointments.spirehealthcare.com/?c=C6038414" target="_blank" rel="noopener noreferrer" class="bg-[#1B4965] hover:bg-[#13364B] text-white px-3.5 py-2 rounded-lg text-xs font-bold">Spire Online Portal</a>
+              <a href="https://www.spirehealthcare.com/consultant-profiles/mr-shivakumar-shankar-c6038414/" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 text-[#1B4965] border border-slate-300 px-3 py-2 rounded-lg text-xs font-bold">Official Spire Profile</a>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Spire+Hartswood+Hospital,Eagle+Way,Great+Warley,Brentwood,Essex,CM13+3LE" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-3 py-2 rounded-lg text-xs font-bold">Google Maps</a>
+              <a href="/book-consultation" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-lg text-xs font-bold">Request Consultation</a>
             </div>
           </div>
+
+          <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <div class="flex justify-between items-start">
+              <div>
+                <h4 class="text-lg font-black text-slate-900"><a href="/nuffield-brentwood-hospital" class="hover:text-[#1B4965] hover:underline">Nuffield Health Brentwood Hospital</a></h4>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">Brentwood, Essex &bull; CM15 8EH &bull; Tel: 01277 695 695</p>
+              </div>
+              <a href="/nuffield-brentwood-hospital" class="text-xs font-bold text-[#1B4965] hover:underline">View Full Details &rarr;</a>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Shenfield Road, Brentwood, Essex CM15 8EH. Designated private robotic surgical suite for Stryker MAKO robotic-arm assisted total hip, total knee, and partial knee replacements, 3D CT pre-op planning, rehabilitation gym, and fixed-price packages. Easily accessible from Shenfield Station.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+              <li>MAKO robotic-assisted hip and knee replacement.</li>
+              <li>Conventional and other appropriate hip and knee procedures.</li>
+            </ul>
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+              <a href="https://www.nuffieldhealth.com/consultants/mr-shivakumar-shankar#book" target="_blank" rel="noopener noreferrer" class="bg-emerald-700 hover:bg-emerald-800 text-white px-3.5 py-2 rounded-lg text-xs font-bold">Nuffield Online Portal</a>
+              <a href="https://www.nuffieldhealth.com/consultants/mr-shivakumar-shankar" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 text-[#1B4965] border border-slate-300 px-3 py-2 rounded-lg text-xs font-bold">Official Nuffield Profile</a>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=Nuffield+Health+Brentwood+Hospital,Shenfield+Road,Brentwood,Essex,CM15+8EH" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 px-3 py-2 rounded-lg text-xs font-bold">Google Maps</a>
+              <a href="/book-consultation" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-lg text-xs font-bold">Request Consultation</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- NHS HOSPITALS COLUMN -->
+        <section class="space-y-6">
+          <div class="border-b-2 border-sky-600 pb-2 flex items-center justify-between">
+            <h3 class="text-xl font-black text-slate-900">NHS Hospital Locations (BHRUT)</h3>
+            <span class="text-xs uppercase font-bold text-sky-800 bg-sky-50 px-2.5 py-0.5 rounded">NHS Trust Practice</span>
+          </div>
+
+          <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <div class="flex justify-between items-start">
+              <div>
+                <h4 class="text-lg font-black text-slate-900"><a href="/queens-hospital-romford" class="hover:text-sky-600 hover:underline">Queen's Hospital, Romford</a></h4>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">Romford, Greater London &bull; RM7 0AG</p>
+              </div>
+              <a href="/queens-hospital-romford" class="text-xs font-bold text-sky-600 hover:underline">View Details &rarr;</a>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Barking, Havering and Redbridge University Hospitals NHS Trust. Major acute regional hospital and trauma centre where Mr Shankar was appointed Consultant Orthopaedic Surgeon in 2017 and has served in senior clinical leadership roles. Within his NHS hospital practice at BHRUT, Mr Shankar undertakes complex revision hip replacement surgery and complex hip reconstruction, with access to specialist multidisciplinary assessment, complex reconstruction resources and perioperative support across BHRUT facilities.
+            </p>
+            <div class="pt-3 border-t border-slate-100 text-xs text-slate-600">
+              <p><strong>NHS Access:</strong> Referrals must be made via your NHS GP through the NHS e-Referral Service (e-RS) addressed to the Orthopaedic Department at Queen's Hospital.</p>
+            </div>
+          </div>
+
+          <div class="bg-white p-6 sm:p-7 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+            <div class="flex justify-between items-start">
+              <div>
+                <h4 class="text-lg font-black text-slate-900"><a href="/king-george-hospital-goodmayes" class="hover:text-sky-600 hover:underline">King George Hospital, Goodmayes</a></h4>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">Goodmayes, Ilford, Greater London &bull; IG3 8YB</p>
+              </div>
+              <a href="/king-george-hospital-goodmayes" class="text-xs font-bold text-sky-600 hover:underline">View Details &rarr;</a>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Barley Lane, Goodmayes, Ilford IG3 8YB. Part of Barking, Havering and Redbridge University Hospitals NHS Trust, serving as the dedicated high-volume elective orthopaedic surgery hub with clean-air theatre suites and day-case surgery units. Planned elective hip and knee replacement and MAKO robotic-assisted joint replacement surgery (where Mr Shivakumar Shankar introduced the first MAKO robotic-assisted total hip replacement in 2020) are carried out at King George Hospital, with complex revision cases coordinated with specialist multidisciplinary perioperative resources across BHRUT.
+            </p>
+            <div class="pt-3 border-t border-slate-100 text-xs text-slate-600">
+              <p><strong>NHS Access:</strong> Elective surgical procedures and routine orthopaedic clinics scheduled through BHRUT NHS booking coordination.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs mb-10">
+        <h3 class="text-lg font-black text-slate-900 mb-4">Explore Regional Services &amp; Hospital Profiles</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <a href="/london-hip-knee-surgeon" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200 transition-colors">London Hip &amp; Knee Surgeon</a>
+          <a href="/essex-hip-knee-surgeon" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200 transition-colors">Essex Hip &amp; Knee Surgeon</a>
+          <a href="/spire-hartswood-hospital" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200 transition-colors">Spire Hartswood Hospital</a>
+          <a href="/nuffield-brentwood-hospital" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200 transition-colors">Nuffield Health Brentwood</a>
+          <a href="/queens-hospital-romford" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200 transition-colors">Queen's Hospital, Romford (NHS)</a>
+          <a href="/king-george-hospital-goodmayes" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200 transition-colors">King George Hospital, Goodmayes (NHS)</a>
         </div>
       </section>
-      ${renderCardGrid([
-        {
-          title: 'Spire Hartswood Hospital',
-          desc: 'Premier private hospital in Brentwood, Essex (CM13 3LE) with laminar flow theatres, optical computer-navigated knee surgery, on-site MRI/CT, and en-suite inpatient rooms.'
-        },
-        {
-          title: 'Nuffield Health Brentwood',
-          desc: 'Renowned private hospital in Brentwood, Essex (CM15 8EH) offering fixed-price self-pay packages and MAKO robotic-assisted hip and knee replacement.'
-        },
-        {
-          title: 'BHRUT NHS Trust Hospitals',
-          desc: 'Substantive NHS consultant practice at Queen\'s Hospital Romford (Major Trauma) and King George Hospital Goodmayes.'
-        }
-      ])}
       `
     )
   },
@@ -6708,14 +7290,14 @@ const pageDefinitions = [
   // 26. Spire Hartswood Hospital
   {
     path: 'spire-hartswood-hospital',
-    title: 'Spire Hartswood Hospital | Mr Shivakumar Shankar | Navigated Knee & Hip Surgeon',
-    description: 'Private orthopaedic consultations with Mr Shivakumar Shankar at Spire Hartswood Hospital, Brentwood, Essex. Computer-navigated knee surgery, hip replacement, and specialist joint care.',
+    title: 'Spire Hartswood Hospital, Brentwood | Mr Shivakumar Shankar',
+    description: 'Consult Mr Shivakumar Shankar at Spire Hartswood Hospital, Brentwood, for hip and knee replacement, computer-navigated surgery and knee arthroscopy.',
     canonical: 'https://www.shivakumarshankar.co.uk/spire-hartswood-hospital',
     customJsonLd: generateHospitalPageJsonLd({
       path: 'spire-hartswood-hospital',
       canonical: 'https://www.shivakumarshankar.co.uk/spire-hartswood-hospital',
-      title: 'Spire Hartswood Hospital | Mr Shivakumar Shankar | Navigated Knee & Hip Surgeon',
-      description: 'Private orthopaedic consultations with Mr Shivakumar Shankar at Spire Hartswood Hospital, Brentwood, Essex. Computer-navigated knee surgery, hip replacement, and specialist joint care.',
+      title: 'Spire Hartswood Hospital, Brentwood | Mr Shivakumar Shankar',
+      description: 'Consult Mr Shivakumar Shankar at Spire Hartswood Hospital, Brentwood, for hip and knee replacement, computer-navigated surgery and knee arthroscopy.',
       hospital: SPIRE_HARTSWOOD_HOSPITAL_DATA,
       faqs: SPIRE_HARTSWOOD_FAQS
     }),
@@ -6723,7 +7305,7 @@ const pageDefinitions = [
       'spire-hartswood-hospital',
       'Private Practice Location • Eagle Way, Great Warley, Brentwood',
       'Mr Shivakumar Shankar at Spire Hartswood Hospital',
-      'Mr Shivakumar Shankar conducts established private orthopaedic consultations, computer-navigated total knee surgery, and comprehensive joint reconstruction at Spire Hartswood Hospital in Brentwood, Essex. Spire Hartswood provides modern laminar-flow operating suites, advanced optical computer navigation, on-site MRI/CT diagnostics, dedicated inpatient physiotherapy, and comfortable en-suite private rooms in a tranquil parkland setting in Great Warley.',
+      'Mr Shivakumar Shankar conducts established private orthopaedic consultations, conventional and computer-navigated hip and knee replacement surgery, and comprehensive joint reconstruction at Spire Hartswood Hospital in Brentwood, Essex. Spire Hartswood provides modern laminar-flow operating suites, advanced optical computer navigation, on-site MRI/CT diagnostics, dedicated inpatient physiotherapy, and comfortable en-suite private rooms in a tranquil parkland setting in Great Warley (MAKO robotic-assisted surgery is not currently available at Spire Hartswood).',
       renderSpireHartswoodContent(),
       'Spire Hartswood Hospital'
     )
@@ -6732,14 +7314,14 @@ const pageDefinitions = [
   // 27. Nuffield Health Brentwood Hospital
   {
     path: 'nuffield-brentwood-hospital',
-    title: 'Nuffield Health Brentwood Hospital | Mr Shivakumar Shankar | Robotic Hip & Knee Surgeon',
-    description: 'Private orthopaedic consultations with Mr Shivakumar Shankar at Nuffield Health Brentwood Hospital, Essex. Specialist MAKO robotic hip and knee surgery, 3D CT planning, and joint care.',
+    title: 'Nuffield Health Brentwood | Robotic Hip & Knee Surgery | Mr Shankar',
+    description: 'Hip and knee replacement consultations with Mr Shivakumar Shankar at Nuffield Health Brentwood Hospital, Essex, including MAKO robotic-assisted surgery.',
     canonical: 'https://www.shivakumarshankar.co.uk/nuffield-brentwood-hospital',
     customJsonLd: generateHospitalPageJsonLd({
       path: 'nuffield-brentwood-hospital',
       canonical: 'https://www.shivakumarshankar.co.uk/nuffield-brentwood-hospital',
-      title: 'Nuffield Health Brentwood Hospital | Mr Shivakumar Shankar | Robotic Hip & Knee Surgeon',
-      description: 'Private orthopaedic consultations with Mr Shivakumar Shankar at Nuffield Health Brentwood Hospital, Essex. Specialist MAKO robotic hip and knee surgery, 3D CT planning, and joint care.',
+      title: 'Nuffield Health Brentwood | Robotic Hip & Knee Surgery | Mr Shankar',
+      description: 'Hip and knee replacement consultations with Mr Shivakumar Shankar at Nuffield Health Brentwood Hospital, Essex, including MAKO robotic-assisted surgery.',
       hospital: NUFFIELD_BRENTWOOD_HOSPITAL_DATA,
       faqs: NUFFIELD_BRENTWOOD_FAQS
     }),
@@ -6757,13 +7339,13 @@ const pageDefinitions = [
   {
     path: 'queens-hospital-romford',
     title: "Hip & Knee Surgeon Romford | Queen's Hospital NHS | Mr Shivakumar Shankar",
-    description: "Mr Shivakumar Shankar, substantive NHS Consultant Hip & Knee Surgeon at Queen's Hospital Romford (BHRUT). Trauma, primary & complex NHS revision hip surgery.",
+    description: "Mr Shivakumar Shankar, substantive NHS Consultant Hip & Knee Surgeon at Queen's Hospital Romford (BHRUT). Acute trauma, fracture care & complex NHS revision hip surgery.",
     canonical: 'https://www.shivakumarshankar.co.uk/queens-hospital-romford',
     customJsonLd: generateHospitalPageJsonLd({
       path: 'queens-hospital-romford',
       canonical: 'https://www.shivakumarshankar.co.uk/queens-hospital-romford',
       title: "Hip & Knee Surgeon Romford | Queen's Hospital NHS | Mr Shivakumar Shankar",
-      description: "Mr Shivakumar Shankar, substantive NHS Consultant Hip & Knee Surgeon at Queen's Hospital Romford (BHRUT). Trauma, primary & complex NHS revision hip surgery.",
+      description: "Mr Shivakumar Shankar, substantive NHS Consultant Hip & Knee Surgeon at Queen's Hospital Romford (BHRUT). Acute trauma, fracture care & complex NHS revision hip surgery.",
       hospital: QUEENS_HOSPITAL_DATA,
       faqs: QUEENS_HOSPITAL_FAQS
     }),
@@ -6771,7 +7353,7 @@ const pageDefinitions = [
       'queens-hospital-romford',
       'BHRUT NHS Trust • Major Acute Hospital & Trauma Centre',
       "Mr Shivakumar Shankar at Queen's Hospital, Romford",
-      "Mr Shivakumar Shankar has served as a substantive NHS Consultant Orthopaedic Surgeon at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT) since 2017. As former Clinical Director and NHS Clinical Lead for Trauma and Orthopaedics, Mr Shankar oversees trauma reconstruction, complex revision hip replacement, and joint care at Queen's Hospital on Rom Valley Way in Romford.",
+      "Mr Shivakumar Shankar has served as a substantive NHS Consultant Orthopaedic Surgeon at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT) since 2017. As former Clinical Director and NHS Clinical Lead for Trauma and Orthopaedics, Mr Shankar oversees acute trauma reconstruction, outpatient orthopaedic assessment, and complex NHS revision hip reconstruction across BHRUT at Queen's Hospital on Rom Valley Way in Romford (planned elective hip and knee replacements and MAKO robotic-assisted surgery are carried out at King George Hospital, Goodmayes).",
       renderQueensHospitalContent(),
       "Queen's Hospital, Romford"
     )
@@ -6795,7 +7377,7 @@ const pageDefinitions = [
       'king-george-hospital-goodmayes',
       'BHRUT NHS Trust • Dedicated Elective Surgical Centre',
       'Mr Shivakumar Shankar at King George Hospital, Goodmayes',
-      'King George Hospital in Goodmayes serves as the dedicated Elective Surgical Centre for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). Operating within ring-fenced clean-air laminar airflow theatre suites, Mr Shivakumar Shankar delivers high-volume primary hip and knee arthroplasty, complex revision hip reconstruction across BHRUT elective pathways, and award-winning elective recovery initiatives.',
+      'King George Hospital in Goodmayes serves as the dedicated Elective Surgical Centre for Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). Operating within ring-fenced clean-air laminar airflow theatre suites, Mr Shivakumar Shankar delivers high-volume planned elective hip and knee replacement, MAKO robotic-assisted joint replacement surgery (having introduced the first MAKO robotic-assisted total hip replacement at King George Hospital, Goodmayes, in 2020), complex revision hip reconstruction across BHRUT elective pathways, and award-winning elective recovery initiatives.',
       renderKingGeorgeHospitalContent(),
       'King George Hospital, Goodmayes'
     )
@@ -6818,29 +7400,238 @@ const pageDefinitions = [
     }),
     bodyHtml: renderPageShell(
       'reviews',
-      'Verified Feedback • Doctify & iWantGreatCare',
-      'Patient Feedback &amp; Reviews',
-      'Transparency and clinical excellence define Mr Shivakumar Shankar\'s practice. Read independently published patient feedback and reviews about Mr Shankar\'s care on leading healthcare rating platforms including Doctify and iWantGreatCare, reflecting experiences of hip and knee surgery and recovery.',
+      'Dual-Platform Patient Reviews',
+      'Combined Patient Reviews',
+      'Verified, unedited patient ratings gathered from both Doctify and iWantGreatCare for Consultant Orthopaedic Surgeon Mr Shivakumar Shankar.',
       `
-      ${renderCardGrid([
-        {
-          title: 'Total Hip Replacement Review',
-          desc: '"Mr Shankar gave me my life back after two years of severe groin pain. I was walking without crutches in three weeks. His care was exceptional."'
-        },
-        {
-          title: 'Robotic Knee Replacement Review',
-          desc: '"From our first consultation at Nuffield Brentwood, Mr Shankar explained everything clearly. The robotic knee surgery went smoothly and feels completely natural."'
-        },
-        {
-          title: 'Keyhole Knee Arthroscopy Review',
-          desc: '"Complex sports meniscal tear repaired as a day case. Pain was minimal and I was back on the golf course within 6 weeks."'
-        }
-      ])}
-      <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs mb-10 space-y-3">
-        <h2 class="text-xl font-bold text-slate-900">Consultations &amp; Private Hospital Care in Brentwood</h2>
-        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-          Mr Shankar welcomes insured and self-funding patients at <a href="/nuffield-brentwood-hospital" class="font-bold text-[#1B4965] hover:underline">Nuffield Health Brentwood Hospital</a> and <a href="/spire-hartswood-hospital" class="font-bold text-[#1B4965] hover:underline">Spire Hartswood Hospital</a>. To schedule an appointment, please <a href="/contact" class="font-bold text-[#1B4965] hover:underline">contact the practice secretary</a>.
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-10">
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs text-center">
+          <p class="text-xs font-extrabold text-slate-900">5.0 Star Average</p>
+          <p class="text-[11px] text-slate-500">Dual platform rating</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs text-center">
+          <p class="text-xs font-extrabold text-slate-900">Doctify Verified</p>
+          <p class="text-[11px] text-slate-500">Independent moderation</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs text-center">
+          <p class="text-xs font-extrabold text-slate-900">iWantGreatCare</p>
+          <p class="text-[11px] text-slate-500">Trusted NHS &amp; Private</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs text-center">
+          <p class="text-xs font-extrabold text-slate-900">GMC Specialist</p>
+          <p class="text-[11px] text-slate-500">Reg: 6038414</p>
+        </div>
+      </section>
+
+      <section class="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-4 sm:p-6 mb-10 shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="font-extrabold text-base sm:text-lg text-slate-900">Dual-Source Verified Patient Feedback</h3>
+              <span class="inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">100% Independent</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">
+              Authentic, unedited patient reviews collected across both <strong class="text-[#1B4965]">Doctify</strong> and <strong class="text-emerald-800">iWantGreatCare</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="https://www.doctify.com/en-gb/specialist/shivakumar-shankar" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-[#1B4965] hover:bg-slate-50">Doctify Profile</a>
+            <a href="https://www.iwantgreatcare.org/doctors/mr-shivakumar-shankar" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-emerald-700 hover:bg-slate-50">iWantGreatCare Profile</a>
+            <a href="https://www.iwantgreatcare.org/doctors/mr-shivakumar-shankar/reviews/new" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-[#EAF1F6] border border-slate-200 text-xs font-bold text-[#1B4965] hover:bg-[#1B4965] hover:text-white">Write a Review on iWantGreatCare</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 shadow-xs mb-10">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#1B4965]">Patient Experiences</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Patient Feedback &amp; Reviews</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-8">
+          Read independently published patient feedback and reviews about Mr Shankar's care, including experiences of hip and knee surgery and recovery.
         </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-[#F8FAFC] rounded-xl border border-slate-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-[#E8A24C]">5.0 / 5 Stars</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-[#1B4965] border border-blue-200">Doctify</span>
+              </div>
+              <p class="text-slate-700 text-xs sm:text-sm italic leading-relaxed mb-6">
+                &ldquo;Mr Shankar performed my total hip replacement at Spire Hartswood. I was up and walking down the corridor the very afternoon of my surgery! After months of agonising groin pain, I am back gardening and walking without a limp. His explanation of the procedure put me completely at ease.&rdquo;
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-200 flex items-start justify-between">
+              <div>
+                <p class="font-bold text-xs sm:text-sm text-slate-900">David M.</p>
+                <p class="text-xs font-semibold text-[#1B4965]">Total Hip Replacement</p>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium text-right">Spire Hartswood Hospital</span>
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] rounded-xl border border-slate-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-[#E8A24C]">5.0 / 5 Stars</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">iWantGreatCare</span>
+              </div>
+              <p class="text-slate-700 text-xs sm:text-sm italic leading-relaxed mb-6">
+                &ldquo;From my first consultation at Nuffield Brentwood through to my post-operative review, Mr Shankar demonstrated exceptional care, empathy, and surgical expertise. My robotic knee replacement has transformed my daily mobility. Truly a first-class surgeon.&rdquo;
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-200 flex items-start justify-between">
+              <div>
+                <p class="font-bold text-xs sm:text-sm text-slate-900">Patricia H.</p>
+                <p class="text-xs font-semibold text-[#1B4965]">Robotic Knee Replacement</p>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium text-right">Nuffield Brentwood Hospital</span>
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] rounded-xl border border-slate-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-[#E8A24C]">5.0 / 5 Stars</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-[#1B4965] border border-blue-200">Doctify</span>
+              </div>
+              <p class="text-slate-700 text-xs sm:text-sm italic leading-relaxed mb-6">
+                &ldquo;Having had severe knee arthritis that stopped me from playing with my grandchildren, Mr Shankar recommended a partial knee replacement. The recovery was remarkably quick compared to friends who had standard replacements. Six months on, my knee feels completely natural.&rdquo;
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-200 flex items-start justify-between">
+              <div>
+                <p class="font-bold text-xs sm:text-sm text-slate-900">Margaret T.</p>
+                <p class="text-xs font-semibold text-[#1B4965]">Partial Knee Replacement</p>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium text-right">Nuffield Brentwood Hospital</span>
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] rounded-xl border border-slate-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-[#E8A24C]">5.0 / 5 Stars</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">iWantGreatCare</span>
+              </div>
+              <p class="text-slate-700 text-xs sm:text-sm italic leading-relaxed mb-6">
+                &ldquo;I cannot praise Mr Shankar and his team enough. He explained every aspect of my minimally invasive hip surgery clearly. Hospital stay was brief, pain was managed beautifully, and I was back driving in weeks. Highly recommended on iWantGreatCare!&rdquo;
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-200 flex items-start justify-between">
+              <div>
+                <p class="font-bold text-xs sm:text-sm text-slate-900">Robert C.</p>
+                <p class="text-xs font-semibold text-[#1B4965]">Minimally Invasive Hip Replacement</p>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium text-right">Spire Hartswood Hospital</span>
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] rounded-xl border border-slate-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-[#E8A24C]">5.0 / 5 Stars</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-[#1B4965] border border-blue-200">Doctify</span>
+              </div>
+              <p class="text-slate-700 text-xs sm:text-sm italic leading-relaxed mb-6">
+                &ldquo;I suffered a torn meniscus during squash. Mr Shankar repaired it arthroscopically at Nuffield Brentwood. His attention to detail, post-op physio instructions, and surgical skill were outstanding. Back on court with full confidence.&rdquo;
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-200 flex items-start justify-between">
+              <div>
+                <p class="font-bold text-xs sm:text-sm text-slate-900">Dr Jonathan R.</p>
+                <p class="text-xs font-semibold text-[#1B4965]">Knee Arthroscopy &amp; Meniscal Repair</p>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium text-right">Nuffield Brentwood Hospital</span>
+            </div>
+          </div>
+
+          <div class="bg-[#F8FAFC] rounded-xl border border-slate-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold text-[#E8A24C]">5.0 / 5 Stars</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">iWantGreatCare</span>
+              </div>
+              <p class="text-slate-700 text-xs sm:text-sm italic leading-relaxed mb-6">
+                &ldquo;Mr Shankar is an outstanding orthopaedic consultant. Professional, approachable, and very reassuring. His surgical outcome for my bilateral knee arthritis has given me my life back. His secretary Remya was also wonderfully helpful throughout.&rdquo;
+              </p>
+            </div>
+            <div class="pt-4 border-t border-slate-200 flex items-start justify-between">
+              <div>
+                <p class="font-bold text-xs sm:text-sm text-slate-900">Susan B.</p>
+                <p class="text-xs font-semibold text-[#1B4965]">Total Knee Replacement</p>
+              </div>
+              <span class="text-[11px] text-slate-400 font-medium text-right">Spire Hartswood Hospital</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-gradient-to-br from-[#1B4965] to-[#13364B] rounded-2xl text-white p-8 sm:p-12 shadow-md mb-10">
+        <div class="max-w-3xl">
+          <span class="text-[#E8A24C] font-bold uppercase tracking-wider text-xs">Commitment to Transparency</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-2 leading-tight">Why We Provide Reviews From Both Doctify &amp; iWantGreatCare</h2>
+          <p class="text-slate-200 text-sm sm:text-base mt-3 leading-relaxed">
+            Choosing an orthopaedic surgeon is an important personal decision. Mr Shankar believes in complete transparency, providing patients with access to reviews from both major independent medical review portals in the United Kingdom.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
+            <div class="bg-white/10 rounded-xl p-5 border border-white/15">
+              <h3 class="font-bold text-sm text-white mb-1">Independent Moderation</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">Neither platform can be edited, altered, or deleted by clinicians, ensuring genuine patient viewpoints.</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-5 border border-white/15">
+              <h3 class="font-bold text-sm text-white mb-1">Dual Verification</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">Doctify collects independent private patient feedback, while iWantGreatCare covers both NHS and independent hospital reviews.</p>
+            </div>
+            <div class="bg-white/10 rounded-xl p-5 border border-white/15">
+              <h3 class="font-bold text-sm text-white mb-1">Informed Choice</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">Patients can read experiences of specific procedures including robotic arthroplasty, recovery times, and bedside manner.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-xs mb-10">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-[#1B4965] font-bold uppercase tracking-wider text-xs">For Existing Patients</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Share Your Feedback</h2>
+          <p class="text-slate-600 text-xs sm:text-sm mt-2">
+            If you have recently had surgery or a consultation with Mr Shankar, your review helps future patients make informed decisions about their joint care.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-slate-900">Review on Doctify</h3>
+              <p class="text-[11px] text-slate-500 mb-3">Quick 2-minute verified review</p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-6">
+                Doctify enables patients who have undergone outpatient consultations or surgery at Spire Hartswood or Nuffield Health Brentwood to rate their experience.
+              </p>
+            </div>
+            <a href="https://www.doctify.com/en-gb/specialist/shivakumar-shankar" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-lg bg-[#1B4965] text-white text-xs font-bold hover:bg-[#13364B]">Leave Review on Doctify</a>
+          </div>
+          <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-slate-900">Review on iWantGreatCare</h3>
+              <p class="text-[11px] text-slate-500 mb-3">UK's primary independent healthcare review</p>
+              <p class="text-xs text-slate-600 leading-relaxed mb-6">
+                iWantGreatCare welcomes reviews from private patients at Spire and Nuffield, as well as NHS patients from Queen's Hospital Romford.
+              </p>
+            </div>
+            <a href="https://www.iwantgreatcare.org/doctors/mr-shivakumar-shankar/reviews/new" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center py-2.5 px-4 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800">Leave Review on iWantGreatCare</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-[#EAF1F6] border border-slate-200 rounded-2xl p-8 sm:p-10 text-center max-w-4xl mx-auto mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Book an Initial Consultation With Mr Shankar</h2>
+        <p class="text-slate-600 text-sm max-w-xl mx-auto mt-2 mb-6">
+          Discuss your hip or knee symptoms directly with an experienced fellowship-trained consultant in Brentwood, Essex at <a href="/nuffield-brentwood-hospital" class="font-bold text-[#1B4965] hover:underline">Nuffield Health Brentwood Hospital</a> or <a href="/spire-hartswood-hospital" class="font-bold text-[#1B4965] hover:underline">Spire Hartswood Hospital</a>.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="/book-consultation" class="bg-[#E8A24C] hover:bg-[#D99136] text-white px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider">Book Private Consultation</a>
+          <a href="tel:07587765888" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-800 px-6 py-3 rounded-lg text-xs font-bold">Call Secretary: 07587765888</a>
+          <a href="/contact" class="bg-white border border-slate-200 hover:bg-slate-50 text-[#1B4965] px-6 py-3 rounded-lg text-xs font-bold">Contact Practice Secretary</a>
+        </div>
       </section>
       `
     )
@@ -7047,6 +7838,63 @@ const pageDefinitions = [
       </section>
       `
     )
+  },
+
+  // 33. Patient Education Videos Library
+  {
+    path: 'patient-education-videos',
+    title: 'Patient Education Videos | Hip & Knee Surgery Guides | Mr Shivakumar Shankar',
+    description: 'Educational videos by Consultant Orthopaedic Surgeon Mr Shivakumar Shankar explaining hip osteoarthritis, avascular necrosis (AVN), symptoms, diagnosis, and hip and knee treatment options.',
+    canonical: 'https://www.shivakumarshankar.co.uk/patient-education-videos',
+    customJsonLd: generateStandardPageJsonLd({
+      canonical: 'https://www.shivakumarshankar.co.uk/patient-education-videos',
+      title: 'Patient Education Videos | Hip & Knee Surgery Guides | Mr Shivakumar Shankar',
+      description: 'Educational videos by Consultant Orthopaedic Surgeon Mr Shivakumar Shankar explaining hip osteoarthritis, avascular necrosis (AVN), symptoms, diagnosis, and hip and knee treatment options.',
+      breadcrumbs: [
+        { name: 'Patient Information', href: '/patient-information' },
+        { name: 'Patient Education Videos', href: '/patient-education-videos' }
+      ],
+      faqs: [],
+      extraGraphEntities: PATIENT_EDUCATION_VIDEOS.map(v =>
+        buildVideoObjectJsonLd(v, 'https://www.shivakumarshankar.co.uk/patient-education-videos')
+      )
+    }),
+    bodyHtml: renderPageShell(
+      'patient-education-videos',
+      'Patient Education Videos',
+      'Patient Education Videos &mdash; Hip &amp; Knee Surgery Guides',
+      'Consultant-led educational videos by Mr Shivakumar Shankar explaining early hip osteoarthritis, avascular necrosis (AVN), symptoms, diagnostic investigations, non-surgical treatments, and hip and knee replacement pathways.',
+      `
+      <section class="mb-8 p-4 bg-[#FFFBEB] rounded-xl border border-[#FDE68A] text-xs text-amber-900 leading-relaxed">
+        <strong>Important Clinical Notice:</strong> Recovery rates vary from person to person depending on general health, bone quality, muscular strength, and surgical approach. Always follow the explicit instructions and post-operative guidance given by your treating clinical and surgical team.
+      </section>
+
+      <nav aria-label="Patient Information Hub Sections" class="mb-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <a href="/patient-education-videos" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-[#1B4965] text-white border-[#1B4965]">Education Videos</a>
+        <a href="/hip-replacement-recovery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Hip Recovery</a>
+        <a href="/knee-replacement-recovery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Knee Recovery</a>
+        <a href="/preparing-for-surgery" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Preparing for Surgery</a>
+        <a href="/frequently-asked-questions" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Patient FAQs</a>
+        <a href="/physio-protocols" class="p-3.5 rounded-xl border text-center text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border-slate-200">Physio Protocols</a>
+      </nav>
+
+      ${renderStaticVideoLibraryHtml('full')}
+
+      <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs mb-10">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Related Patient Guides &amp; Procedure Pathways</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <a href="/hip-replacement" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200">Total Hip Replacement &rarr;</a>
+          <a href="/robotic-hip-replacement" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200">MAKO Robotic Hip Replacement &rarr;</a>
+          <a href="/minimally-invasive-hip-replacement" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200">Minimally Invasive Hip Replacement &rarr;</a>
+          <a href="/hip-replacement-recovery" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200">Hip Replacement Recovery Guide &rarr;</a>
+          <a href="/patient-information" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200">Patient Information Hub &rarr;</a>
+          <a href="/nuffield-brentwood-hospital" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200">Nuffield Health Brentwood &rarr;</a>
+          <a href="/spire-hartswood-hospital" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-slate-800 hover:text-[#1B4965] border border-slate-200">Spire Hartswood Hospital &rarr;</a>
+          <a href="/book-consultation" class="p-3 bg-slate-50 hover:bg-[#EAF1F6] rounded-xl font-bold text-[#1B4965] border border-slate-200">Book Private Consultation &rarr;</a>
+        </div>
+      </section>
+      `
+    )
   }
 ];
 
@@ -7155,54 +8003,3 @@ pageDefinitions.forEach(page => {
 });
 
 console.log('All static pages successfully generated with unique crawlable HTML body content.');
-
-// Synchronise homepage media fallback in root index.html to keep source fallback and generated HTML consistent
-const rootIndexPath = path.resolve(__dirname, '../index.html');
-if (fs.existsSync(rootIndexPath)) {
-  let rootHtml = fs.readFileSync(rootIndexPath, 'utf8');
-  const mediaSectionRegex = /<section id="media">[\s\S]*?<\/section>/;
-  const targetFallback = `          <section id="media">
-            <h3>Latest News &amp; Professional Updates</h3>
-            <p>Follow Mr Shivakumar Shankar for professional updates, patient education and information about developments in hip and knee surgery.</p>
-            <p>Official channels: @ShankarHipKnee on LinkedIn, X, YouTube, Instagram, and TikTok.</p>
-            <div data-carousel-card>
-              <img src="/nuffield-brentwood-mako-2026-v1.jpg" alt="Mr Shivakumar Shankar with the Stryker specialist and surgical scrub team following the first MAKO robotic-assisted joint replacement at Nuffield Health Brentwood Hospital" width="600" height="338" loading="lazy" />
-              <h4>29 September 2026: MAKO Robotic-Assisted Joint Replacement Introduced to Private Practice in Brentwood</h4>
-              <p>On 29 September 2026, Mr Shivakumar Shankar performed his first MAKO robotic-assisted joint replacement at Nuffield Health Brentwood Hospital, marking an important development in his private hip and knee practice.</p>
-            </div>
-            <div data-carousel-card>
-              <img src="/shankar-personal-100-mako-2026.jpg" alt="Mr Shivakumar Shankar marking his personal milestone of 100 MAKO robotic-assisted joint replacement procedures personally performed by him" width="600" height="338" loading="lazy" />
-              <h4>24 September 2026: 100 MAKO Robotic-Assisted Joint Replacements — A Personal Surgical Milestone for Mr Shankar</h4>
-              <p>On 24 September 2026, Mr Shivakumar Shankar marked a personal surgical milestone of completing 100 MAKO robotic-assisted joint replacement procedures personally performed by him (representing his individual surgical series, rather than a trust total for BHRUT).</p>
-            </div>
-            <div data-carousel-card>
-              <img src="/bhrut-100th-robotic-joint-2023.jpg" alt="BHRUT NHS Trust marking the 100th patient robotic joint replacement at King George Hospital" width="600" height="338" loading="lazy" />
-              <h4>18 January 2023: BHRUT NHS Trust: 100th Robotic Joint Replacement Milestone (Catherine’s Story)</h4>
-              <p>Fitness manager Catherine O'Brien-Passfield becomes the 100th patient to receive a robotic-assisted joint replacement at Barking, Havering and Redbridge University Hospitals NHS Trust, performed by Mr Shivakumar Shankar.</p>
-            </div>
-            <div data-carousel-card>
-              <img src="./King George Hospital entrance.jpeg" alt="King George Hospital Elective Surgical Hub" width="600" height="338" loading="lazy" />
-              <h4>16 August 2021: BHR Hospitals: ‘From Bones R Us to Back2Backs’ — 51 Hip &amp; Knee Replacements in 5 Days</h4>
-              <p>Consultant Shivakumar Shankar specifically named in the Trust's elective recovery programme, achieving 51 hip and knee replacements in five days through focused surgical sprints.</p>
-            </div>
-            <div data-carousel-card>
-              <img src="./Queens Hospital.jpg" alt="Queen's Hospital Romford" width="600" height="338" loading="lazy" />
-              <h4>13 July 2021: BHR Hospitals: ‘Super’ Clinics Led by Mr Shankar Tackle Waiting Lists (260 Outpatients in 2 Days)</h4>
-              <p>Mr Shankar led high-volume weekend outpatient recovery clinics at Barking, Havering and Redbridge University Hospitals NHS Trust, assessing 260 patients across two days to accelerate specialist care.</p>
-            </div>
-            <div data-carousel-card>
-              <img src="./Attend anywhere virtual clinic.png" alt="Attend Anywhere Virtual Orthopaedic Clinic" width="600" height="338" loading="lazy" />
-              <h4>30 July 2020: BHR Hospitals: Pioneering ‘Attend Anywhere’ Virtual Consultations During COVID-19</h4>
-              <p>Pioneering remote digital video clinics at BHR Hospitals during lockdown, ensuring vulnerable joint patients received expert orthopaedic triage, rehabilitation guidance, and continuous clinical support.</p>
-            </div>
-            <p><a href="/media-social">View all Media &amp; Social &rarr;</a></p>
-          </section>`;
-  if (mediaSectionRegex.test(rootHtml)) {
-    const currentFallback = rootHtml.match(mediaSectionRegex)[0];
-    if (currentFallback.trim() !== targetFallback.trim()) {
-      rootHtml = rootHtml.replace(mediaSectionRegex, targetFallback);
-      fs.writeFileSync(rootIndexPath, rootHtml, 'utf8');
-      console.log('✓ Synchronised root index.html media fallback with homepage carousel');
-    }
-  }
-}

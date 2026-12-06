@@ -57,6 +57,7 @@ import { RoboticComparisonPage } from './components/RoboticComparisonPage';
 import { LocationsHub, LocationPageMode } from './components/LocationsHub';
 import { PatientInfoHub, PatientInfoMode } from './components/PatientInfoHub';
 import { BookConsultationPage } from './components/BookConsultationPage';
+import { PATIENT_EDUCATION_VIDEOS, buildVideoObjectJsonLd } from './patientEducationVideosData';
 
 const SecretarialPortalModal = React.lazy(() => 
   import('./components/SecretarialPortalModal').then(m => ({ default: m.SecretarialPortalModal }))
@@ -87,6 +88,7 @@ export type AppPage =
   | 'conventional-vs-computer-assisted-vs-robotic-surgery'
   | 'patient-guides' 
   | 'patient-information'
+  | 'patient-education-videos'
   | 'hip-replacement-recovery'
   | 'knee-replacement-recovery'
   | 'preparing-for-surgery'
@@ -122,6 +124,7 @@ export const getPageFromPath = (path: string): AppPage => {
   if (clean === '/robotic-surgery' || clean === '/robotic-computer-assisted-surgery') return 'robotic-computer-assisted-surgery';
   if (clean === '/conventional-vs-computer-assisted-vs-robotic-surgery') return 'conventional-vs-computer-assisted-vs-robotic-surgery';
   if (clean === '/patient-guides' || clean === '/patient-information') return 'patient-information';
+  if (clean === '/patient-education-videos') return 'patient-education-videos';
   if (clean === '/hip-replacement-recovery') return 'hip-replacement-recovery';
   if (clean === '/knee-replacement-recovery') return 'knee-replacement-recovery';
   if (clean === '/preparing-for-surgery') return 'preparing-for-surgery';
@@ -177,8 +180,8 @@ const PAGE_METADATA: Record<string, { title: string; desc: string; canonical: st
     canonical: 'https://www.shivakumarshankar.co.uk/minimally-invasive-hip-replacement'
   },
   'revision-hip-replacement': {
-    title: 'Revision Hip Surgeon & Replacement Essex & London | Mr Shivakumar Shankar',
-    desc: 'Specialist Revision Hip Surgeon in Essex & London. Mr Shivakumar Shankar undertakes private revision hip surgery in Brentwood & complex NHS revision at BHRUT.',
+    title: 'Revision Hip Replacement Surgeon in Essex | Mr Shivakumar Shankar',
+    desc: 'Revision hip surgery with Mr Shivakumar Shankar in Essex and London. Suitable revision procedures are undertaken privately; complex cases are treated in the NHS.',
     canonical: 'https://www.shivakumarshankar.co.uk/revision-hip-replacement'
   },
   'knee-replacement': {
@@ -187,8 +190,8 @@ const PAGE_METADATA: Record<string, { title: string; desc: string; canonical: st
     canonical: 'https://www.shivakumarshankar.co.uk/knee-replacement'
   },
   'robotic-knee-replacement': {
-    title: 'Robotic Knee Replacement London & Essex | MAKO Surgery | Mr Shivakumar Shankar',
-    desc: 'Consultant-led MAKO robotic total & partial knee replacement in Brentwood, Essex, Romford & London with Mr Shivakumar Shankar at Nuffield Health Brentwood.',
+    title: 'MAKO Robotic Knee Replacement in Brentwood, Essex | Mr Shivakumar Shankar',
+    desc: 'MAKO robotic-assisted total and partial knee replacement with Mr Shivakumar Shankar at Nuffield Health Brentwood Hospital, Essex. Learn about planning and treatment.',
     canonical: 'https://www.shivakumarshankar.co.uk/robotic-knee-replacement'
   },
   'computer-assisted-knee-replacement': {
@@ -236,14 +239,19 @@ const PAGE_METADATA: Record<string, { title: string; desc: string; canonical: st
     desc: 'Comprehensive patient resources, surgical preparations, informed consent, and rehabilitation pathways for hip and knee operations.',
     canonical: 'https://www.shivakumarshankar.co.uk/patient-information'
   },
+  'patient-education-videos': {
+    title: 'Patient Education Videos | Hip & Knee Surgery Guides | Mr Shivakumar Shankar',
+    desc: 'Educational videos by Consultant Orthopaedic Surgeon Mr Shivakumar Shankar explaining hip osteoarthritis, avascular necrosis (AVN), symptoms, diagnosis, and hip and knee treatment options.',
+    canonical: 'https://www.shivakumarshankar.co.uk/patient-education-videos'
+  },
   'hip-replacement-recovery': {
-    title: 'Hip Replacement Recovery & Rehabilitation Guide | Mr Shivakumar Shankar',
-    desc: 'Evidence-based hip replacement recovery and rehabilitation guide by Mr Shivakumar Shankar in London & Essex: walking milestones, physiotherapy, driving, and return to work.',
+    title: 'Hip Replacement Recovery Timeline & Guide | Mr Shivakumar Shankar',
+    desc: 'Hip replacement recovery guide by Mr Shivakumar Shankar, covering walking, physiotherapy, recovery milestones, driving and returning to everyday activities.',
     canonical: 'https://www.shivakumarshankar.co.uk/hip-replacement-recovery'
   },
   'knee-replacement-recovery': {
-    title: 'Knee Replacement Rehabilitation & Recovery Guide | Mr Shivakumar Shankar',
-    desc: 'Comprehensive knee replacement rehabilitation and recovery timeline by Mr Shivakumar Shankar in London & Essex: knee extension, flexion exercises, swelling control, and driving.',
+    title: 'Knee Replacement Recovery Timeline & Guide | Mr Shivakumar Shankar',
+    desc: 'Knee replacement recovery guide by Mr Shivakumar Shankar, covering rehabilitation milestones, swelling, knee movement, physiotherapy and returning to daily activities.',
     canonical: 'https://www.shivakumarshankar.co.uk/knee-replacement-recovery'
   },
   'preparing-for-surgery': {
@@ -277,18 +285,18 @@ const PAGE_METADATA: Record<string, { title: string; desc: string; canonical: st
     canonical: 'https://www.shivakumarshankar.co.uk/essex-hip-knee-surgeon'
   },
   'spire-hartswood-hospital': {
-    title: 'Spire Hartswood Hospital | Mr Shivakumar Shankar | Navigated Knee & Hip Surgeon',
-    desc: 'Private orthopaedic consultations with Mr Shivakumar Shankar at Spire Hartswood Hospital, Brentwood, Essex. Computer-navigated knee surgery, hip replacement, and specialist joint care.',
+    title: 'Spire Hartswood Hospital, Brentwood | Mr Shivakumar Shankar',
+    desc: 'Consult Mr Shivakumar Shankar at Spire Hartswood Hospital, Brentwood, for hip and knee replacement, computer-navigated surgery and knee arthroscopy.',
     canonical: 'https://www.shivakumarshankar.co.uk/spire-hartswood-hospital'
   },
   'nuffield-brentwood-hospital': {
-    title: 'Nuffield Health Brentwood Hospital | Mr Shivakumar Shankar | Robotic Hip & Knee Surgeon',
-    desc: 'Private orthopaedic consultations with Mr Shivakumar Shankar at Nuffield Health Brentwood Hospital, Essex. Specialist MAKO robotic hip and knee surgery, 3D CT planning, and joint care.',
+    title: 'Nuffield Health Brentwood | Robotic Hip & Knee Surgery | Mr Shankar',
+    desc: 'Hip and knee replacement consultations with Mr Shivakumar Shankar at Nuffield Health Brentwood Hospital, Essex, including MAKO robotic-assisted surgery.',
     canonical: 'https://www.shivakumarshankar.co.uk/nuffield-brentwood-hospital'
   },
   'queens-hospital-romford': {
     title: "Hip & Knee Surgeon Romford | Queen's Hospital NHS | Mr Shivakumar Shankar",
-    desc: "Mr Shivakumar Shankar, substantive NHS Consultant Hip & Knee Surgeon at Queen's Hospital Romford (BHRUT). Trauma, primary & complex NHS revision hip surgery.",
+    desc: "Mr Shivakumar Shankar, substantive NHS Consultant Hip & Knee Surgeon at Queen's Hospital Romford (BHRUT). Acute trauma, fracture care & complex NHS revision hip surgery.",
     canonical: 'https://www.shivakumarshankar.co.uk/queens-hospital-romford'
   },
   'king-george-hospital-goodmayes': {
@@ -412,6 +420,30 @@ function App() {
 
     const twitterDesc = document.querySelector('meta[name="twitter:description"]');
     if (twitterDesc) twitterDesc.setAttribute('content', desc);
+
+    // Ensure non-conflicting VideoObject JSON-LD parity during client-side navigation
+    const videoRoutes: AppPage[] = ['patient-education-videos', 'patient-information', 'patient-guides', 'hip-replacement'];
+    const existingDynamicScript = document.getElementById('dynamic-video-jsonld');
+    const staticScripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]:not(#dynamic-video-jsonld)'));
+    const staticHasVideoObject = staticScripts.some(s => s.textContent?.includes('"@type": "VideoObject"') || s.textContent?.includes('"@type":"VideoObject"'));
+
+    if (videoRoutes.includes(currentPage) && !staticHasVideoObject && PATIENT_EDUCATION_VIDEOS.length > 0) {
+      const videoJsonLd = {
+        '@context': 'https://schema.org',
+        '@graph': PATIENT_EDUCATION_VIDEOS.map(v => buildVideoObjectJsonLd(v, canonical || 'https://www.shivakumarshankar.co.uk/patient-education-videos'))
+      };
+      if (existingDynamicScript) {
+        existingDynamicScript.textContent = JSON.stringify(videoJsonLd);
+      } else {
+        const script = document.createElement('script');
+        script.id = 'dynamic-video-jsonld';
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify(videoJsonLd);
+        document.head.appendChild(script);
+      }
+    } else if (existingDynamicScript) {
+      existingDynamicScript.remove();
+    }
   }, [currentPage]);
 
   useEffect(() => {
@@ -656,9 +688,10 @@ function App() {
           onBook={(hospital) => openBookingModal(hospital)}
           onNavigate={handleNavigate}
         />
-      ) : ['patient-information', 'patient-guides', 'hip-replacement-recovery', 'knee-replacement-recovery', 'preparing-for-surgery', 'frequently-asked-questions', 'physio-protocols'].includes(currentPage) ? (
+      ) : ['patient-information', 'patient-guides', 'patient-education-videos', 'hip-replacement-recovery', 'knee-replacement-recovery', 'preparing-for-surgery', 'frequently-asked-questions', 'physio-protocols'].includes(currentPage) ? (
         <PatientInfoHub 
           mode={
+            currentPage === 'patient-education-videos' ? 'videos' :
             currentPage === 'hip-replacement-recovery' ? 'hip-recovery' :
             currentPage === 'knee-replacement-recovery' ? 'knee-recovery' :
             currentPage === 'preparing-for-surgery' ? 'preparing' :
@@ -1297,7 +1330,7 @@ function App() {
           </section>
 
           {/* SURGICAL RISKS & PATIENT INFORMATION GUIDES HUB */}
-          <PatientGuidesHub onOpenBooking={() => openBookingModal()} />
+          <PatientGuidesHub onOpenBooking={() => openBookingModal()} onNavigate={handleNavigate} />
 
           {/* PHYSIO PROTOCOLS & RECOVERY */}
           <section id="protocols" className="py-20 bg-gradient-to-b from-white via-[#F8FAFC] to-[#F1F5F9] text-slate-800 border-b border-slate-200">

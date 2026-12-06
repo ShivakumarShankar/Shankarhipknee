@@ -14,6 +14,7 @@ import {
   SPIRE_HARTSWOOD_BOOKING_URL, 
   NUFFIELD_BRENTWOOD_BOOKING_URL 
 } from '../constants';
+import { PatientEducationVideoLibrary } from './PatientEducationVideoLibrary';
 
 export interface ProcedurePageData {
   slug: string;
@@ -200,6 +201,15 @@ export const ClinicalProcedurePage: React.FC<ClinicalProcedurePageProps> = ({
                   </ul>
                 </div>
               </div>
+
+              {/* Consultant Patient Education Video Callout on Total Hip Replacement Page */}
+              {data.slug === 'hip-replacement' && (
+                <PatientEducationVideoLibrary
+                  mode="callout"
+                  onNavigate={onNavigate}
+                  onBook={onBook}
+                />
+              )}
 
               {/* 3. EXPLANATION OF THE PROCEDURE */}
               <div id="procedure-details" className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5">

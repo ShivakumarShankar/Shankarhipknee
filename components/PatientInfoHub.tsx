@@ -13,9 +13,11 @@ import {
   EMAIL, 
   SECRETARY_NAME 
 } from '../constants';
+import { PatientEducationVideoLibrary } from './PatientEducationVideoLibrary';
 
 export type PatientInfoMode = 
   | 'overview' 
+  | 'videos'
   | 'hip-recovery' 
   | 'knee-recovery' 
   | 'preparing' 
@@ -51,6 +53,12 @@ export const PatientInfoHub: React.FC<PatientInfoHubProps> = ({
 
   const getHeaderInfo = () => {
     switch (mode) {
+      case 'videos':
+        return {
+          badge: 'Patient Education Videos',
+          h1: 'Patient Education Videos — Hip & Knee Surgery Guides',
+          lead: 'Consultant-led educational videos by Mr Shivakumar Shankar explaining early hip osteoarthritis, avascular necrosis (AVN), symptoms, diagnostic investigations, non-surgical treatments, and hip and knee replacement pathways.'
+        };
       case 'hip-recovery':
         return {
           badge: 'Recovery Pathway • Hip Arthroplasty',
@@ -163,8 +171,9 @@ export const PatientInfoHub: React.FC<PatientInfoHubProps> = ({
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           {/* Quick Hub Navigation Cards */}
-          <div className="mb-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div className="mb-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {[
+              { title: 'Education Videos', href: '/patient-education-videos', modeKey: 'videos' },
               { title: 'Hip Recovery', href: '/hip-replacement-recovery', modeKey: 'hip-recovery' },
               { title: 'Knee Recovery', href: '/knee-replacement-recovery', modeKey: 'knee-recovery' },
               { title: 'Preparing for Surgery', href: '/preparing-for-surgery', modeKey: 'preparing' },
@@ -175,7 +184,7 @@ export const PatientInfoHub: React.FC<PatientInfoHubProps> = ({
                 key={idx}
                 href={btn.href}
                 onClick={(e) => { e.preventDefault(); onNavigate(btn.href); }}
-                className={`p-3.5 rounded-xl border text-center text-xs font-bold transition-all last:col-span-2 sm:last:col-span-1 ${
+                className={`p-3.5 rounded-xl border text-center text-xs font-bold transition-all ${
                   mode === btn.modeKey 
                     ? 'bg-[#1B4965] text-white border-[#1B4965] shadow-xs' 
                     : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-200'
@@ -185,6 +194,15 @@ export const PatientInfoHub: React.FC<PatientInfoHubProps> = ({
               </a>
             ))}
           </div>
+
+          {/* PATIENT EDUCATION VIDEOS MODE */}
+          {(mode === 'videos' || mode === 'overview') && (
+            <PatientEducationVideoLibrary
+              mode={mode === 'videos' ? 'full' : 'embedded'}
+              onNavigate={onNavigate}
+              onBook={onBook}
+            />
+          )}
 
           {/* HIP RECOVERY MODE */}
           {(mode === 'hip-recovery' || mode === 'overview') && (

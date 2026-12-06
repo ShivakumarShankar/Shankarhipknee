@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Award, GraduationCap, ChevronRight, 
   Shield, CheckCircle, 
@@ -15,9 +15,6 @@ import {
   FELLOWSHIPS, 
   LEADERSHIP_ROLES, 
   WHY_CHOOSE_POINTS,
-  MOBILE_PHONE,
-  SECRETARY_NAME,
-  LOCATIONS,
   SLOGAN,
   BUPA_PROFILE_URL,
   LINKEDIN_URL,
@@ -25,7 +22,7 @@ import {
   X_HANDLE,
   ABOUT_PAGE_FAQS
 } from '../constants';
-import { SurgeonPortrait, SurgeonPortraitCard } from './SurgeonPortrait';
+import { SurgeonPortraitCard } from './SurgeonPortrait';
 
 interface AboutProps {
   onBook?: () => void;
@@ -34,6 +31,16 @@ interface AboutProps {
 
 const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (window.location.hash) {
+      const targetId = window.location.hash.replace(/^#/, '');
+      setTimeout(() => {
+        const el = document.getElementById(targetId);
+        el?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+  }, []);
 
   const toggleFaq = (index: number) => {
     setOpenFaqIndex(openFaqIndex === index ? null : index);
@@ -85,7 +92,7 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
 
               <div className="p-4 rounded-xl bg-white border border-slate-200 shadow-xs">
                 <p className="text-xs uppercase font-mono tracking-wider text-slate-500 mb-1 font-semibold">
-                  Accreditations & Credentials
+                  Accreditations &amp; Credentials
                 </p>
                 <p className="text-sm font-semibold text-slate-900">
                   {QUALIFICATIONS}
@@ -113,10 +120,10 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
                   Book Private Consultation
                 </button>
                 <a 
-                  href="#credentials"
+                  href="#fellowships"
                   className="px-6 py-3.5 rounded-lg font-bold text-[#1B4965] bg-white border border-slate-200 hover:bg-slate-50 transition-all text-sm flex items-center gap-2 shadow-xs"
                 >
-                  View Fellowships & Leadership <ChevronRight size={16} />
+                  View Fellowships &amp; Leadership <ChevronRight size={16} />
                 </a>
               </div>
             </div>
@@ -135,10 +142,10 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
                   <Award size={14} /> Regional Pioneer
                 </div>
                 <p className="text-xs text-slate-700 leading-relaxed">
-                  Mr Shivakumar Shankar has stated that he was the first surgeon to perform computer-assisted and robotic total hip replacement in Essex and North East London.
+                  Mr Shivakumar Shankar introduced the first MAKO robotic-assisted total hip replacement at King George Hospital, Goodmayes, in 2020, and introduced MAKO robotic-assisted joint replacement to his private practice at Nuffield Health Brentwood Hospital in September 2026.
                 </p>
                 <div className="mt-2.5 pt-2.5 border-t border-slate-200 flex justify-between items-center text-xs text-slate-500">
-                  <span>NHS: Queen's & King George Hospitals</span>
+                  <span>NHS: Queen's &amp; King George Hospitals</span>
                   <span className="text-slate-900 font-semibold">BHRUT NHS Trust</span>
                 </div>
               </div>
@@ -172,7 +179,7 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
           <div className="text-center mb-12">
             <span className="text-[#1B4965] font-bold uppercase tracking-wider text-xs">Consultant Profile</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
-              Extensive Experience & Surgical Innovation
+              Extensive Experience &amp; Surgical Innovation
             </h2>
             <div className="w-16 h-1 bg-[#1B4965] mx-auto mt-4 rounded"></div>
           </div>
@@ -180,7 +187,7 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
           <div className="space-y-6 text-base sm:text-lg text-slate-700 leading-relaxed">
             <p>
               Mr Shivakumar Shankar is a Consultant Orthopaedic Surgeon specialising in hip and knee surgery, with particular expertise 
-              in hip replacement, knee replacement, robotic-assisted surgery and computer-assisted joint replacement. He has performed 
+              in <a href="/hip-replacement" className="text-[#1B4965] font-bold underline hover:text-[#0A192F]">hip replacement</a>, <a href="/knee-replacement" className="text-[#1B4965] font-bold underline hover:text-[#0A192F]">knee replacement</a>, robotic-assisted surgery and computer-assisted joint replacement. He has performed 
               manual and computer-assisted hip and knee replacement surgery for approximately 9 years in consultant and senior arthroplasty practice, 
               establishing an extensive foundation in joint reconstruction before more recently adopting MAKO robotic-assisted surgery into his practice.
             </p>
@@ -193,43 +200,81 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
               Drawing on his Stanmore tertiary training, Mr Shankar provides dedicated assessment and reconstruction for patients with failing or painful previous joint replacements (<a href="/revision-hip-replacement" className="text-[#1B4965] font-bold underline hover:text-[#0A192F]">learn about revision hip replacement</a>).
             </p>
 
-            <div className="p-6 bg-[#F8FAFC] rounded-xl border border-slate-200 my-8">
-              <h3 className="font-bold text-lg text-slate-900 mb-2 flex items-center gap-2">
-                <Shield size={20} className="text-[#1B4965]" />
-                Regional Surgical Innovation & Robotic Experience
-              </h3>
-              <p className="text-sm text-slate-600 leading-relaxed">
-                Mr Shivakumar Shankar was the first surgeon to perform computer-assisted and robotic total hip replacement in Essex and North East London. Building upon his longstanding conventional and computer-assisted surgical background, he has personally performed over 100 MAKO robotic-assisted joint replacements—a personal milestone achieved through his individual surgical series, rather than the total performed by BHRUT NHS Trust. He routinely performs robotic-assisted and computer-navigated knee and hip replacement surgery alongside conventional techniques, enhancing component positioning and joint biomechanics.
-              </p>
-            </div>
-
-            <p>
-              Mr Shankar holds a substantive NHS Consultant appointment at <strong>Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT)</strong>, 
-              based at <strong>Queen's Hospital, Romford</strong> and <strong>King George Hospital, Goodmayes</strong>. 
-              His private practice is conducted at <strong>Spire Hartswood Hospital</strong> and <strong>Nuffield Health Brentwood Hospital</strong> in Brentwood, Essex.
-            </p>
-
-            <div className="p-6 bg-slate-50 rounded-xl border border-slate-200 my-6">
-              <h3 className="font-bold text-base text-slate-900 mb-2 flex items-center gap-2">
-                <Shield size={18} className="text-[#1B4965]" />
-                Revision Hip Surgery — Scope of Practice Across Private and NHS Settings
-              </h3>
-              <p className="text-sm text-slate-700 leading-relaxed mb-3">
-                Mr Shivakumar Shankar performs revision hip replacement surgery in both private and NHS hospital settings, ensuring each patient is treated in the environment best suited to their clinical complexity:
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700">
-                <div className="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1">
-                  <strong className="text-slate-900 block text-xs">Private Practice — Nuffield &amp; Spire Brentwood</strong>
-                  Revision hip procedures suitable for the facilities and perioperative support available at private hospitals are undertaken by Mr Shankar following individual clinical assessment and appropriate pre-operative investigations. These may include selected revision hip replacement procedures for implant loosening, wear, instability or other mechanical problems, depending on the complexity of the case and suitability for the hospital.
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+              <div className="p-6 bg-[#F8FAFC] rounded-xl border border-slate-200 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-bold text-base sm:text-lg text-slate-900 mb-2 flex items-center gap-2">
+                    <Shield size={20} className="text-[#1B4965] shrink-0" />
+                    Regional Surgical Innovation &amp; Robotic Experience
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Mr Shivakumar Shankar introduced the first MAKO robotic-assisted total hip replacement at King George Hospital, Goodmayes, in 2020, and introduced MAKO robotic-assisted joint replacement to his private practice at Nuffield Health Brentwood Hospital in September 2026. Building upon his Golden Jubilee Glasgow fellowship, Postgraduate Diploma in Computer-Assisted and Robotic Orthopaedic Surgery, and longstanding conventional and computer-navigated surgical background, he has personally performed over 100 MAKO robotic-assisted joint replacements—a personal milestone achieved through his individual surgical series, rather than the total performed by BHRUT NHS Trust.
+                  </p>
                 </div>
-                <div className="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1">
-                  <strong className="text-slate-900 block text-xs">NHS Practice — BHRUT</strong>
-                  Mr Shankar also undertakes complex revision hip replacement surgery and complex hip reconstruction within his NHS hospital practice at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT). Complex revision procedures are managed within the appropriate NHS surgical setting, with access to specialist multidisciplinary assessment, complex reconstruction resources and perioperative support as clinically required.
+                <div className="mt-4 pt-3 border-t border-slate-200/80">
+                  <a
+                    href="/robotic-computer-assisted-surgery"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#1B4965] hover:underline"
+                  >
+                    <span>Explore Robotic &amp; Computer-Assisted Surgery</span>
+                    <ChevronRight size={14} />
+                  </a>
                 </div>
               </div>
-              <p className="text-xs text-slate-500 mt-3 italic">
-                The decision regarding the appropriate hospital and surgical pathway depends on the complexity of the revision, patient comorbidities, anticipated reconstructive requirements and available hospital resources.
+
+              <div className="p-6 bg-[#F8FAFC] rounded-xl border border-slate-200 flex flex-col justify-between">
+                <div>
+                  <h3 className="font-bold text-base sm:text-lg text-slate-900 mb-2 flex items-center gap-2">
+                    <Award size={20} className="text-[#1B4965] shrink-0" />
+                    Minimally Invasive Hip Replacement Training
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    Mr Shankar completed specialist European fellowship training in muscle-sparing hip arthroplasty, including the true muscle-sparing Rottinger anterolateral approach at the CABPS Centre, Centre Hospitalier de Haguenau in France, and the Direct Anterior Approach (DAA) at Rummelsberg Hospital in Germany. These techniques work through natural inter-muscular planes to preserve key abductor muscles.
+                  </p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-slate-200/80">
+                  <a
+                    href="/minimally-invasive-hip-replacement"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#1B4965] hover:underline"
+                  >
+                    <span>Explore Minimally Invasive Hip Replacement</span>
+                    <ChevronRight size={14} />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6 bg-slate-50 rounded-xl border border-slate-200 my-6">
+              <h3 className="font-bold text-base sm:text-lg text-slate-900 mb-2 flex items-center gap-2">
+                <Shield size={18} className="text-[#1B4965] shrink-0" />
+                Revision Hip Replacement — Private and NHS Practice
+              </h3>
+              <p className="text-sm text-slate-700 leading-relaxed mb-4">
+                Mr Shankar undertakes suitable revision hip replacement procedures in private hospitals following individual clinical assessment and consideration of available facilities and perioperative support. Complex revision hip replacement and reconstruction requiring specialist multidisciplinary resources are undertaken within his NHS practice at BHRUT.
               </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-slate-200/80 text-xs">
+                <a
+                  href="/revision-hip-replacement"
+                  className="font-bold text-[#1B4965] hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Revision Hip Replacement Guide</span>
+                  <ChevronRight size={14} />
+                </a>
+                <a
+                  href="/king-george-hospital-goodmayes"
+                  className="font-bold text-slate-700 hover:text-[#1B4965] hover:underline inline-flex items-center gap-1"
+                >
+                  <span>King George Hospital, Goodmayes (NHS Elective Hub)</span>
+                  <ChevronRight size={14} />
+                </a>
+                <a
+                  href="/queens-hospital-romford"
+                  className="font-bold text-slate-700 hover:text-[#1B4965] hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Queen's Hospital, Romford (NHS BHRUT)</span>
+                  <ChevronRight size={14} />
+                </a>
+              </div>
             </div>
 
             <p>
@@ -243,13 +288,13 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
       </section>
 
       {/* 3. FELLOWSHIPS & SPECIALIST TRAINING */}
-      <section id="credentials" className="py-20 bg-[#F8FAFC] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="fellowships" className="py-20 bg-[#F8FAFC] border-b border-slate-200 scroll-mt-32">
+        <div id="credentials" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center max-w-3xl mx-auto mb-16">
-            <span className="text-[#1B4965] font-bold uppercase tracking-wider text-xs">UK & International Excellence</span>
+            <span className="text-[#1B4965] font-bold uppercase tracking-wider text-xs">UK &amp; International Excellence</span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
-              Fellowship & Subspecialist Training
+              Fellowship &amp; Subspecialist Training
             </h2>
             <p className="text-slate-600 text-sm mt-3">
               Rigorous, world-renowned subspecialty fellowships in lower limb arthroplasty, robotic navigation, and muscle-sparing approaches.
@@ -297,7 +342,7 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
       </section>
 
       {/* 4. NHS LEADERSHIP & MEDICAL EDUCATION */}
-      <section className="py-20 bg-white border-b border-slate-100">
+      <section id="leadership" className="py-20 bg-white border-b border-slate-100 scroll-mt-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
@@ -335,9 +380,9 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
             {/* Research & Teaching */}
             <div className="lg:col-span-6 space-y-6">
               <div>
-                <span className="text-[#1B4965] font-bold uppercase tracking-wider text-xs">Education & Evidence</span>
+                <span className="text-[#1B4965] font-bold uppercase tracking-wider text-xs">Education &amp; Evidence</span>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
-                  Research & Academic Interests
+                  Research &amp; Academic Interests
                 </h2>
                 <p className="text-sm text-slate-600 mt-2">
                   Actively committed to advancing orthopaedic practice, surgical peer review, and training the next generation of surgeons.
@@ -358,7 +403,7 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
                 <div className="p-5 rounded-xl bg-[#F8FAFC] border border-slate-200">
                   <div className="flex items-center gap-3 mb-2">
                     <GraduationCap size={20} className="text-[#1B4965]" />
-                    <h4 className="font-bold text-base text-slate-900">Medical Student & Trainee Education</h4>
+                    <h4 className="font-bold text-base text-slate-900">Medical Student &amp; Trainee Education</h4>
                   </div>
                   <p className="text-sm text-slate-600 leading-relaxed mb-3">
                     Regularly instructs medical students from <strong>Queen Mary University of London (QMUL)</strong>, post-graduate orthopaedic surgical trainees, and primary care general practitioners.
@@ -377,7 +422,7 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
                     <h4 className="font-bold text-base text-slate-900">Academic Focus Areas</h4>
                   </div>
                   <p className="text-xs text-slate-700 leading-relaxed">
-                    Primary & revision hip replacement • Complex revision hip surgery &amp; reconstruction (NHS) • Robotic-assisted knee arthroplasty • Computer navigation kinetics • Minimally invasive tissue-sparing approaches • Meniscal and biological knee preservation.
+                    Primary &amp; revision hip replacement • Complex revision hip surgery &amp; reconstruction (NHS) • Robotic-assisted knee arthroplasty • Computer navigation kinetics • Minimally invasive tissue-sparing approaches • Meniscal and biological knee preservation.
                   </p>
                 </div>
               </div>
@@ -402,7 +447,7 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
 
             <div className="space-y-3 text-center md:text-left">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#EAF1F6] text-[#1B4965] text-xs font-bold uppercase tracking-wider border border-slate-200">
-                Practice Identity & Mission
+                Practice Identity &amp; Mission
               </div>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
                 London Essex Hip and Knee Surgeon
@@ -411,7 +456,7 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
                 "Restoring your active lifestyle"
               </p>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
-                Founded and directed by Mr Shivakumar Shankar, London Essex Hip & Knee Surgeon is dedicated to a singular objective: returning each patient to their active, pain-free daily life through technical excellence, minimally invasive tissue preservation, and patient-specific joint reconstruction.
+                Founded and directed by Mr Shivakumar Shankar, London Essex Hip &amp; Knee Surgeon is dedicated to a singular objective: returning each patient to their active, pain-free daily life through technical excellence, minimally invasive tissue preservation, and patient-specific joint reconstruction.
               </p>
             </div>
           </div>
@@ -425,10 +470,10 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6 pb-4 border-b border-white/15">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-wider bg-white/15 text-cyan-300 px-2.5 py-1 rounded-full inline-block mb-1.5">
-                  Verified Online Profiles & Insurer Credentials
+                  Verified Online Profiles &amp; Insurer Credentials
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-                  Connect & Verify Mr Shankar Across Official Platforms
+                  Connect &amp; Verify Mr Shankar Across Official Platforms
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
                   Review direct fee-assured insurance recognition, clinical operative posts, recent academic updates, and patient recovery milestones.
@@ -599,87 +644,108 @@ const About: React.FC<AboutProps> = ({ onBook, onNavigateHome }) => {
         </div>
       </section>
 
-      {/* 7. PRIVATE PRACTICE LOCATIONS */}
+      {/* 7. HOSPITAL GATEWAY SECTION */}
       <section className="py-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="max-w-3xl mx-auto text-center mb-14">
-            <span className="text-[#1B4965] font-bold uppercase tracking-wider text-xs">Private Practice</span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">
-              Consulting & Operating Hospitals
+          <div className="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xs">
+            <span className="text-[#1B4965] font-bold uppercase tracking-wider text-xs bg-[#EAF1F6] px-3 py-1 rounded-full inline-block mb-3">
+              Hospital Practice &amp; Locations
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-5">
+              Where Mr Shankar Practises
             </h2>
-            <p className="text-slate-600 text-sm mt-3">
-              Mr Shankar provides private consultations and surgical care at premier private hospitals in Brentwood, Essex.
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {LOCATIONS.filter(l => l.type === 'Private Hospital').map((loc, idx) => (
-              <div 
-                key={idx} 
-                className="bg-white rounded-2xl p-8 border border-slate-200 flex flex-col justify-between hover:border-[#1B4965] transition-colors shadow-xs"
+            <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed mb-8">
+              <p>
+                Mr Shivakumar Shankar provides private hip and knee consultations and surgery at Nuffield Health Brentwood Hospital and Spire Hartswood Hospital in Essex.
+              </p>
+              <p>
+                Nuffield Health Brentwood offers MAKO robotic-assisted hip and knee replacement, while Spire Hartswood offers conventional and computer-navigated joint replacement surgery.
+              </p>
+              <p>
+                He also holds a substantive NHS Consultant appointment at Barking, Havering and Redbridge University Hospitals NHS Trust, practising at Queen's Hospital, Romford, and King George Hospital, Goodmayes.
+              </p>
+              <p>
+                For hospital facilities, available treatments, locations and appointment information, visit the <a href="/hospitals-locations" className="font-bold text-[#1B4965] underline hover:text-[#0A192F]">Hospitals &amp; Locations</a> page.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+              <a
+                href="/hospitals-locations"
+                className="p-4 rounded-xl bg-slate-50 hover:bg-[#EAF1F6] border border-slate-200 hover:border-[#1B4965] transition-colors flex flex-col justify-between group"
               >
-                <div>
-                  <div className="flex justify-between items-start mb-4">
-                    <span className="text-xs font-bold uppercase px-2.5 py-1 rounded bg-[#EAF1F6] text-[#1B4965]">
-                      {loc.type}
-                    </span>
-                    <span className="text-xs font-semibold text-slate-500">{loc.area}</span>
-                  </div>
+                <span className="font-bold text-slate-900 group-hover:text-[#1B4965] flex items-center justify-between">
+                  <span>Hospitals &amp; Locations</span>
+                  <ChevronRight size={14} className="text-slate-400 group-hover:text-[#1B4965]" />
+                </span>
+                <span className="text-[11px] text-slate-500 mt-1">Compare all private and NHS hospitals</span>
+              </a>
 
-                  <h3 className="text-2xl font-bold text-slate-900 mb-2">{loc.name}</h3>
-                  <p className="text-sm text-slate-600 mb-4">{loc.address}, {loc.postcode}</p>
+              <a
+                href="/nuffield-brentwood-hospital"
+                className="p-4 rounded-xl bg-slate-50 hover:bg-[#EAF1F6] border border-slate-200 hover:border-[#1B4965] transition-colors flex flex-col justify-between group"
+              >
+                <span className="font-bold text-slate-900 group-hover:text-[#1B4965] flex items-center justify-between">
+                  <span>Nuffield Health Brentwood</span>
+                  <ChevronRight size={14} className="text-slate-400 group-hover:text-[#1B4965]" />
+                </span>
+                <span className="text-[11px] text-slate-500 mt-1">Private MAKO robotic &amp; conventional surgery</span>
+              </a>
 
-                  {/* Surgical Technology & Robotics Distinction */}
-                  <div className="mb-5 p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <p className="text-[11px] font-bold text-[#1B4965] uppercase tracking-wider mb-1">
-                      {loc.name.includes('Nuffield') ? 'Robotic Technology Available' : 'Surgical Technology Available'}
-                    </p>
-                    <p className="text-xs text-slate-700 leading-relaxed">
-                      {loc.name.includes('Nuffield') 
-                        ? 'MAKO Robotic-Assisted Surgery (Total Hip, Total Knee & Partial Knee Arthroplasty) with pre-operative 3D CT planning and haptic boundary guidance.'
-                        : 'Conventional and Computer-Navigated Joint Replacement using infra-red optical alignment tracking. (Please note: Spire Hartswood does not operate a MAKO robot; patients seeking MAKO surgery are treated at Nuffield Health Brentwood or BHRUT NHS Trust).'
-                      }
-                    </p>
-                  </div>
+              <a
+                href="/spire-hartswood-hospital"
+                className="p-4 rounded-xl bg-slate-50 hover:bg-[#EAF1F6] border border-slate-200 hover:border-[#1B4965] transition-colors flex flex-col justify-between group"
+              >
+                <span className="font-bold text-slate-900 group-hover:text-[#1B4965] flex items-center justify-between">
+                  <span>Spire Hartswood Hospital</span>
+                  <ChevronRight size={14} className="text-slate-400 group-hover:text-[#1B4965]" />
+                </span>
+                <span className="text-[11px] text-slate-500 mt-1">Private optical navigation &amp; joint surgery</span>
+              </a>
 
-                  <div className="space-y-2 mb-6">
-                    <p className="text-xs font-bold text-slate-700 uppercase tracking-wider">Hospital Facilities:</p>
-                    <ul className="space-y-1 text-xs text-slate-600">
-                      {loc.facilities.map((fac, fidx) => (
-                        <li key={fidx} className="flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#1B4965]"></span>
-                          <span>{fac}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
+              <a
+                href="/queens-hospital-romford"
+                className="p-4 rounded-xl bg-slate-50 hover:bg-[#EAF1F6] border border-slate-200 hover:border-[#1B4965] transition-colors flex flex-col justify-between group"
+              >
+                <span className="font-bold text-slate-900 group-hover:text-[#1B4965] flex items-center justify-between">
+                  <span>Queen's Hospital, Romford</span>
+                  <ChevronRight size={14} className="text-slate-400 group-hover:text-[#1B4965]" />
+                </span>
+                <span className="text-[11px] text-slate-500 mt-1">BHRUT NHS trauma &amp; complex reconstruction</span>
+              </a>
 
-                <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
-                  <div>
-                    <span className="text-[11px] text-slate-500 block">Secretary ({SECRETARY_NAME})</span>
-                    <a href={`tel:${MOBILE_PHONE.replace(/\s+/g, '')}`} className="text-sm font-bold text-slate-900 hover:text-[#1B4965]">
-                      {MOBILE_PHONE}
-                    </a>
-                  </div>
-                  <button 
-                    onClick={onBook} 
-                    className="bg-[#E8A24C] hover:bg-[#D99136] text-white px-4 py-2 rounded-lg text-xs font-bold transition-colors shadow-2xs"
-                  >
-                    Book at this Clinic
-                  </button>
-                </div>
-              </div>
-            ))}
+              <a
+                href="/king-george-hospital-goodmayes"
+                className="p-4 rounded-xl bg-slate-50 hover:bg-[#EAF1F6] border border-slate-200 hover:border-[#1B4965] transition-colors flex flex-col justify-between group"
+              >
+                <span className="font-bold text-slate-900 group-hover:text-[#1B4965] flex items-center justify-between">
+                  <span>King George Hospital, Goodmayes</span>
+                  <ChevronRight size={14} className="text-slate-400 group-hover:text-[#1B4965]" />
+                </span>
+                <span className="text-[11px] text-slate-500 mt-1">BHRUT NHS elective surgical hub</span>
+              </a>
+
+              <a
+                href="/book-consultation"
+                className="p-4 rounded-xl bg-[#EAF1F6] hover:bg-[#1B4965] border border-[#1B4965]/20 hover:border-[#1B4965] transition-colors flex flex-col justify-between group"
+              >
+                <span className="font-bold text-[#1B4965] group-hover:text-white flex items-center justify-between">
+                  <span>Book Consultation</span>
+                  <ChevronRight size={14} className="text-[#1B4965] group-hover:text-white" />
+                </span>
+                <span className="text-[11px] text-slate-600 group-hover:text-slate-200 mt-1">Arrange a private appointment in Brentwood</span>
+              </a>
+            </div>
           </div>
 
           <div className="mt-12 text-center">
             <button 
               onClick={onNavigateHome}
-              className="text-slate-700 font-bold hover:text-[#1B4965] inline-flex items-center gap-2 text-sm"
+              className="text-slate-700 font-bold hover:text-[#1B4965] inline-flex items-center gap-2 text-sm cursor-pointer"
             >
-              Back to Home & Treatments <ChevronRight size={16} />
+              Back to Home &amp; Treatments <ChevronRight size={16} />
             </button>
           </div>
 

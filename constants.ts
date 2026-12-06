@@ -303,7 +303,7 @@ export const TREATMENTS: Treatment[] = [
       "No surgical downtime, allowing rapid resumption of normal daily activities"
     ],
     fullDetails: [
-      "Platelet-Rich Plasma (PRP) is prepared from a small sample of your own blood, concentrating platelets and associated natural signaling growth factors.",
+      "Platelet-Rich Plasma (PRP) is prepared from a small sample of your own blood, concentrating platelets and associated natural signalling growth factors.",
       "Presented as a balanced non-surgical option for selected patients; does not replace surgery in cases of advanced bone-on-bone arthritis."
     ]
   },
@@ -491,7 +491,7 @@ export const LOCATIONS: Location[] = [
     consultationDays: "Regular outpatient clinics & dedicated operating lists",
     facilities: [
       "Ultra-clean laminar airflow orthopaedic operating theatres",
-      "Optical computer-navigated knee replacement suite (MAKO robotics not offered at Spire)",
+      "Optical computer-navigated hip and knee replacement suite (MAKO robotic-assisted surgery not currently available at Spire Hartswood)",
       "On-site MRI, CT, and digital weight-bearing X-ray diagnostics",
       "Dedicated inpatient physiotherapy and outpatient rehabilitation gym",
       "Private en-suite patient bedrooms with 24/7 nursing care"
@@ -531,7 +531,7 @@ export const LOCATIONS: Location[] = [
     phone: "01708 435 000",
     facilities: [
       "Substantive NHS Consultant in Trauma & Orthopaedics at BHRUT",
-      "Major regional acute trauma and joint reconstruction centre",
+      "Major regional acute hospital and trauma centre (acute trauma, fracture care & outpatient clinics; no elective hip or knee replacement or MAKO robotic surgery is performed at Queen's Hospital)",
       "Barking, Havering and Redbridge University Hospitals NHS Trust"
     ],
     transport: "Accessible via Romford Station (Elizabeth Line / Overground / National Rail), local bus networks, and A12.",
@@ -546,9 +546,9 @@ export const LOCATIONS: Location[] = [
     postcode: "IG3 8YB",
     phone: "020 8970 8000",
     facilities: [
-      "High-volume elective orthopaedic surgery centre for BHRUT",
-      "Dedicated clean-air orthopaedic surgical theatres and day surgery unit",
-      "Barking, Havering and Redbridge University Hospitals NHS Trust"
+      "High-volume elective orthopaedic surgery centre for BHRUT (planned hip and knee replacement & MAKO robotic-assisted surgery)",
+      "Mr Shivakumar Shankar introduced the first MAKO robotic-assisted total hip replacement at King George Hospital, Goodmayes, in 2020",
+      "Dedicated clean-air orthopaedic surgical theatres and day surgery unit (BHRUT)"
     ],
     transport: "Located on Barley Lane, Goodmayes, accessible via Goodmayes and Newbury Park stations.",
     mapQuery: "King George Hospital Goodmayes"
@@ -823,17 +823,17 @@ export const ABOUT_PAGE_FAQS: FAQ[] = [
   {
     question: "What is the difference between robotic surgery at Nuffield Brentwood and computer navigation at Spire Hartswood?",
     category: "Technology",
-    answer: "Mr Shankar offers distinct, advanced technologies depending on the hospital facility: At Nuffield Health Brentwood Hospital, he provides MAKO robotic-assisted total hip, total knee, and partial knee replacements utilizing pre-operative 3D CT virtual planning and haptic robotic boundary protection. At Spire Hartswood Hospital in Brentwood, he provides conventional and computer-navigated hip and knee replacements using optical infra-red tracking for real-time limb alignment. Spire Hartswood does not operate a MAKO robotic system; patients specifically seeking MAKO robotic joint replacement are seen for surgery at Nuffield Health Brentwood Hospital or within his NHS practice at BHRUT."
+    answer: "Mr Shankar offers distinct, advanced technologies depending on the hospital facility: At Nuffield Health Brentwood Hospital, he provides MAKO robotic-assisted total hip, total knee, and partial knee replacements utilising pre-operative 3D CT virtual planning and haptic robotic boundary protection. At Spire Hartswood Hospital in Brentwood, he provides conventional and computer-navigated hip and knee replacements using optical infra-red tracking for real-time limb alignment. Spire Hartswood does not operate a MAKO robotic system; patients specifically seeking MAKO robotic joint replacement are seen for surgery at Nuffield Health Brentwood Hospital or within his NHS practice at BHRUT."
   },
   {
     question: "What minimally invasive approaches does Mr Shankar use for hip replacement?",
     category: "Hip",
-    answer: "Mr Shankar has completed specialist international fellowship training in muscle-sparing hip arthroplasty. He utilises the true muscle-preserving Rottinger approach (trained at CABPS Centre, Centre Hospitalier de Haguenau, France) and the direct anterior approach (trained at Rummelsberg Hospital, Germany). These approaches work through natural inter-muscular and inter-nervous planes without detaching key abductor or posterior stabilizing muscles, promoting reduced post-operative discomfort, less soft-tissue trauma, and accelerated early rehabilitation."
+    answer: "Mr Shankar has completed specialist international fellowship training in muscle-sparing hip arthroplasty. He utilises the true muscle-preserving Rottinger approach (trained at CABPS Centre, Centre Hospitalier de Haguenau, France) and the direct anterior approach (trained at Rummelsberg Hospital, Germany). These approaches work through natural inter-muscular and inter-nervous planes without detaching key abductor or posterior stabilising muscles, promoting reduced post-operative discomfort, less soft-tissue trauma, and accelerated early rehabilitation."
   },
   {
     question: "What NHS appointments and clinical leadership roles does Mr Shankar hold?",
     category: "Leadership",
-    answer: "Mr Shankar holds a substantive NHS Consultant appointment at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT), operating at Queen's Hospital in Romford and King George Hospital in Goodmayes. He has served as the NHS Clinical Lead and Clinical Director for Trauma and Orthopaedics, Clinical Lead for Femur Fracture Management, Clinical Audit Lead, and Lead for Infection Control within the department. He also leads high-efficiency joint replacement throughput at the trust's Elective Surgical Hub (HULK-10 initiative)."
+    answer: "Mr Shankar holds a substantive NHS Consultant appointment at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT) across Queen's Hospital in Romford (acute trauma, fracture care and outpatient clinics) and King George Hospital in Goodmayes (BHRUT's dedicated Elective Surgical Centre for planned hip and knee replacement and MAKO robotic-assisted surgery). He has served as the NHS Clinical Lead and Clinical Director for Trauma and Orthopaedics, Clinical Lead for Femur Fracture Management, Clinical Audit Lead, and Lead for Infection Control within the department. He also leads high-efficiency joint replacement throughput at the trust's Elective Surgical Hub (HULK-10 initiative)."
   },
   {
     question: "Which private hospitals does Mr Shankar consult and operate at?",
@@ -844,6 +844,11 @@ export const ABOUT_PAGE_FAQS: FAQ[] = [
     question: "How can I book a private consultation, and is health insurance accepted?",
     category: "Appointments",
     answer: "Private appointments can be booked directly online via Spire Healthcare or Nuffield Health booking portals, or by contacting Mr Shankar's private medical secretary on 07587 765888 or 020 3523 0621 (email: hip.knee_specialist@yahoo.com). Mr Shankar is fee-assured and recognised by all major UK private medical insurers including Bupa, AXA Health, Aviva, Vitality, WPA, and Cigna. Self-funding patients are also welcomed, with transparent consultation fees (£250 initial consultation, £200 follow-up)."
+  },
+  {
+    question: "Does Mr Shankar perform revision hip replacement surgery?",
+    category: "Revision",
+    answer: "Yes. Having completed subspecialty fellowship training in complex joint reconstruction at the Royal National Orthopaedic Hospital (RNOH), Stanmore, Mr Shankar performs revision hip replacement surgery across both private and NHS hospital settings. Selected revision hip procedures suitable for the facilities and perioperative support available at private hospitals are undertaken by Mr Shankar at Nuffield Health Brentwood Hospital and Spire Hartswood Hospital following individual clinical assessment (including procedures for implant loosening, wear, instability or other mechanical problems). Mr Shankar also undertakes complex revision hip replacement surgery and complex hip reconstruction within his NHS hospital practice at Barking, Havering and Redbridge University Hospitals NHS Trust (BHRUT), where complex cases have access to specialist multidisciplinary assessment, complex reconstruction resources and dedicated perioperative support."
   }
 ];
 
